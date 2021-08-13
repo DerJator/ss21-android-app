@@ -12,40 +12,44 @@
         android:orientation="vertical"
         android:weightSum="100">
 
-        <ListView
-            android:id="@+id/name_listview"
+        <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
-            android:layout_height="3000dp"
-            android:layout_weight="80">
-
-        </ListView>
+            android:layout_height="0dp"
+            android:layout_weight="90" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
             android:orientation="horizontal"
-            android:layout_weight="20">
+            android:layout_weight="10"
+            android:weightSum="90">
 
             <Button
-                android:id="@+id/button4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:id="@+id/button_addDebt"
                 style="@style/Widget.AppCompat.ButtonBar"
-                android:text="Button" />
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="3dp"
+                android:layout_weight="30"
+                android:text="@string/addDebtButton" />
 
             <Button
-                android:id="@+id/button5"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:id="@+id/button_balance"
                 style="@style/Widget.AppCompat.ButtonBar"
-                android:text="Button" />
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="3dp"
+                android:layout_weight="30"
+                android:text="@string/balanceButtonText" />
 
             <Button
-                android:id="@+id/button6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:id="@+id/button_debtoverview"
                 style="@style/Widget.AppCompat.ButtonBar"
-                android:text="Button" />
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="3dp"
+                android:layout_weight="30"
+                android:text="@string/debtOverviewButtonText" />
         </LinearLayout>
     </LinearLayout>
 

@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Schuldenmanager</string>
+
+    <string name="debtOverviewButtonText">Schulden Liste</string>
+    <string name="balanceButtonText">Überblick</string>
+    <string name="addDebtButton">+</string>
 </resources>
