@@ -32,7 +32,8 @@ public class DebtOverviewViewholder extends RecyclerView.ViewHolder{
             debtInCents *= -1;
             result = "-";
         }
-        result = result + String.valueOf(debtInCents / 100) + "," + String.valueOf(debtInCents % 100);
+        result += String.valueOf(debtInCents / 100) + "," + String.valueOf(debtInCents % 100);
+        result += "€";
         return result;
     }
 
