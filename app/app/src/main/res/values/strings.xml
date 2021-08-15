@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Schuldenmanager</string>
+    <string name="eigene_andere_schulden">eigene / andere Schulden</string>
+    <string name="schulden_hinzufuegen">Schulden hinzufügen</string>
 </resources>

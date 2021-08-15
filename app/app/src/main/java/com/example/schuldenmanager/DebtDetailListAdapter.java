@@ -1,2 +1,55 @@
-package com.example.schuldenmanager;public class DebtDetailListAdapter {
+package com.example.schuldenmanager;
+
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Color;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.ImageButton;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+
+public class DebtDetailListAdapter extends ArrayAdapter {
+    private ArrayList<DebtEntry> data;
+    public DebtDetailListAdapter(Activity activity, int xmlID, ArrayList<DebtEntry> data){
+        super(activity, xmlID, data);
+        this.data = data;
+    }
+
+    @NonNull
+    @Override
+    public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+        LayoutInflater inflater = (LayoutInflater) getContext().getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        View customItem =inflater.inflate(R.layout.list_item_debt_detail_activity, parent, false);
+
+        DebtEntry entry = data.get(position);
+        TextView amountTV = customItem.findViewById(R.id.debt_detail_list_item_amount);
+        TextView reasonTV = customItem.findViewById(R.id.debt_detail_list_item_reason);
+        TextView dateTV = customItem.findViewById(R.id.debt_detail_list_item_date);
+        ImageButton deleteBtn = customItem.findViewById(R.id.debt_detail_list_item_delete_btn);
+
+        amountTV.setText(String.valueOf(entry.amount / 100));
+        if(entry.amount < 0){
+            amountTV.setTextColor(Color.RED);
+        }else{
+            amountTV.setTextColor(Color.GREEN);
+        }
+        reasonTV.setText(entry.reason);
+        DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+        dateTV.setText(dateFormat.format(entry.date));
+        deleteBtn.setOnClickListener(v -> {
+            // TODO
+            Log.d("DebtDetailListItem", "deletebtn clicked for position " + position);
+        });
+        return customItem;
+    }
 }
