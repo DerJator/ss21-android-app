@@ -19,10 +19,18 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
 public class DebtDetailListAdapter extends ArrayAdapter {
+    public interface DebtEntryDeleteButtonListener{
+        void onDeleteBtnClicked(int position);
+    }
+    private DebtEntryDeleteButtonListener debtEntryDeleteButtonListener = null;
     private ArrayList<DebtEntry> data;
     public DebtDetailListAdapter(Activity activity, int xmlID, ArrayList<DebtEntry> data){
         super(activity, xmlID, data);
         this.data = data;
+    }
+
+    public void setListener(DebtEntryDeleteButtonListener listener){
+        this.debtEntryDeleteButtonListener = listener;
     }
 
     @NonNull
@@ -49,6 +57,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         deleteBtn.setOnClickListener(v -> {
             // TODO
             Log.d("DebtDetailListItem", "deletebtn clicked for position " + position);
+            debtEntryDeleteButtonListener.onDeleteBtnClicked(position);
         });
         return customItem;
     }

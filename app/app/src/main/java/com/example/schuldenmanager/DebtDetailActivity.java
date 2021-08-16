@@ -3,6 +3,7 @@ package com.example.schuldenmanager;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.graphics.Color;
+import android.location.GnssAntennaInfo;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -16,7 +17,7 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Date;
 
-public class DebtDetailActivity extends AppCompatActivity {
+public class DebtDetailActivity extends AppCompatActivity implements DebtDetailListAdapter.DebtEntryDeleteButtonListener{
 
     private ArrayList<DebtEntry> debtEntries = new ArrayList<>();
     private DebtDetailListAdapter debtEntryArrayAdapter;
@@ -65,6 +66,7 @@ public class DebtDetailActivity extends AppCompatActivity {
         nameTV.setText(name);
 
         debtEntryArrayAdapter = new DebtDetailListAdapter(this, R.layout.list_item_debt_detail_activity, debtEntries);
+        debtEntryArrayAdapter.setListener(this);
         debtEntriesLV.setAdapter(debtEntryArrayAdapter);
         update();
 
@@ -81,7 +83,7 @@ public class DebtDetailActivity extends AppCompatActivity {
 
     private void update() {
         TextView sumTV = findViewById(R.id.debt_detail_amount);
-        sumTV.setText(String.valueOf(getSum()));
+        sumTV.setText(String.valueOf(getSum() / 100));
         if(getSum() < 0){
             sumTV.setTextColor(Color.RED);
         }else{
@@ -96,5 +98,11 @@ public class DebtDetailActivity extends AppCompatActivity {
             sum += debtEntry.amount;
         }
         return sum;
+    }
+
+    @Override
+    public void onDeleteBtnClicked(int position) {
+        debtEntries.remove(position);
+        update();
     }
 }
