@@ -104,7 +104,7 @@
         <CalendarView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:id="@+id/add_debt_toggle_calendar_view"/>
+            android:id="@+id/add_debt_calendar_view"/>
 
     </LinearLayout>
 
