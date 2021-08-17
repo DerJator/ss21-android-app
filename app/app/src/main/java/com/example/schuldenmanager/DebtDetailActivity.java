@@ -2,6 +2,7 @@ package com.example.schuldenmanager;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.location.GnssAntennaInfo;
 import android.os.Bundle;
@@ -21,6 +22,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     private ArrayList<DebtEntry> debtEntries = new ArrayList<>();
     private DebtDetailListAdapter debtEntryArrayAdapter;
+    public static final String ADD_DEBT_EXTRA_KEY = "AddDebtName";
     // spaeter von intent bekommen
     private final String name = "Jo";
 
@@ -78,6 +80,9 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         addBtn.setOnClickListener(v -> {
             // TODO...
             Log.d("DebtDetailActivity", "Addbtn clicked");
+            Intent i = new Intent(DebtDetailActivity.this, AddDebtActivity.class);
+            i.putExtra(ADD_DEBT_EXTRA_KEY, name);
+            startActivity(i);
         });
     }
 

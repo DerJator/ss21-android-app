@@ -2,4 +2,10 @@
     <string name="app_name">Schuldenmanager</string>
     <string name="eigene_andere_schulden">eigene / andere Schulden</string>
     <string name="schulden_hinzufuegen">Schulden hinzufügen</string>
+    <string name="add_debt_name_tv">Name</string>
+    <string name="betrag">Betrag</string>
+    <string name="betrag_in_cent">Betrag in Cent</string>
+    <string name="grund">Grund</string>
+    <string name="datum">Datum</string>
+    <string name="hinzuf_gen">Hinzufügen</string>
 </resources>

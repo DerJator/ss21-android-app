@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <TextView
@@ -12,19 +13,106 @@
         android:textSize="30sp"
         android:textAlignment="center"/>
 
-    <TextView
-        android:id="@+id/add_debt_toggle_btn_tv"
-        android:text="@string/eigene_andere_schulden"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/add_debt_ueberschrift"/>
+        android:orientation="horizontal">
 
-    <androidx.appcompat.widget.SwitchCompat
-        android:layout_width="wrap_content"
+        <TextView
+            android:id="@+id/add_debt_toggle_btn_tv"
+            android:text="@string/eigene_andere_schulden"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/add_debt_toggle_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="10dp"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/add_debt_name_tv"
+            android:id="@+id/add_debt_name_tv"
+            app:layout_constraintTop_toBottomOf="@id/add_debt_toggle_btn_tv"/>
+
+        <Spinner
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="10dp"
+            android:id="@+id/add_debt_name_spinner"
+            app:layout_constraintLeft_toRightOf="@id/add_debt_name_tv"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/betrag_in_cent"
+            android:id="@+id/add_debt_betrag_tv"/>
+
+        <EditText
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:inputType="number"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/add_debt_betrag_edit_text"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/add_debt_grund_tv"
+            android:text="@string/grund"/>
+
+        <EditText
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/add_debt_grund_edit_text"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/add_debt_datum_tv"
+            android:text="@string/datum"/>
+
+        <CalendarView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/add_debt_toggle_calendar_view"/>
+
+    </LinearLayout>
+
+    <Button
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintLeft_toRightOf="@+id/add_debt_toggle_btn_tv"
-        app:layout_constraintTop_toBottomOf="@id/add_debt_ueberschrift"/>
+        android:text="@string/hinzuf_gen"
+        android:layout_marginTop="50dp"
+        android:id="@+id/add_debt_hinzufuegen_btn"/>
 
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
