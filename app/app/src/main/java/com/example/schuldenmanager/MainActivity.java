@@ -13,6 +13,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         Intent testi = new Intent(MainActivity.this, DebtDetailActivity.class);
+        testi.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, "Jo");
         startActivity(testi);
     }
 }

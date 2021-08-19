@@ -4,47 +4,46 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.graphics.Color;
-import android.location.GnssAntennaInfo;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Date;
 
 public class DebtDetailActivity extends AppCompatActivity implements DebtDetailListAdapter.DebtEntryDeleteButtonListener{
 
     private ArrayList<DebtEntry> debtEntries = new ArrayList<>();
     private DebtDetailListAdapter debtEntryArrayAdapter;
+    private final DataManager dataManager = new DataManager();
+
     public static final String ADD_DEBT_EXTRA_KEY = "AddDebtName";
     // spaeter von intent bekommen
-    private final String name = "Jo";
-
-    // testing
-    DebtEntry de0 = new DebtEntry(100, "aaaaa", new Date(2020,11,1), "Jo");
-    DebtEntry de1 = new DebtEntry(100, "bbb", new Date(2020,10,1), "Jo");
-    DebtEntry de2 = new DebtEntry(100, "c", new Date(2020,19,1), "Stefan");
-    DebtEntry de3 = new DebtEntry(100, "ddddddddddddd", new Date(2020,18,1), "Jo");
+    private String name;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_debt_detail);
 
-        // testing
-        debtEntries.add(de0);
-        debtEntries.add(de1);
-        debtEntries.add(de2);
-        debtEntries.add(de3);
-
+        debtEntries = dataManager.getData();
+        name = getName();
         initDebtEntries();
         initUI();
+    }
+
+    // Nach neustart der Activity von AddDebtActivity aus wird immer Fehler angezeigt, egal ob ich
+    // onResume, onRestart, onStart oder was auch immer nehme. Code ist 1:1 gleich wie der Intent
+    // am Anfang, aber da geht alles. Warum???
+    @Override
+    protected void onStart() {
+        super.onStart();
+        //debtEntries = dataManager.getData();
+        name = getName();
+        //initDebtEntries();
+        //initUI();
     }
 
     private void initDebtEntries() {
@@ -70,15 +69,17 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         debtEntryArrayAdapter = new DebtDetailListAdapter(this, R.layout.list_item_debt_detail_activity, debtEntries);
         debtEntryArrayAdapter.setListener(this);
         debtEntriesLV.setAdapter(debtEntryArrayAdapter);
-        update();
+        updateUI();
 
         deleteBtn.setOnClickListener(v -> {
+            for(DebtEntry debtEntry : debtEntries){
+                dataManager.remove(debtEntry);
+            }
             debtEntries.clear();
-            update();
+            updateUI();
         });
 
         addBtn.setOnClickListener(v -> {
-            // TODO...
             Log.d("DebtDetailActivity", "Addbtn clicked");
             Intent i = new Intent(DebtDetailActivity.this, AddDebtActivity.class);
             i.putExtra(ADD_DEBT_EXTRA_KEY, name);
@@ -86,7 +87,20 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         });
     }
 
-    private void update() {
+    private String getName() {
+        String retVal;
+        Intent intent = getIntent();
+        if(intent.getExtras() != null){
+            Bundle extras = intent.getExtras();
+            retVal = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
+        } else{
+            // sollte nicht passieren
+            retVal = "Fehler";
+        }
+        return retVal;
+    }
+
+    private void updateUI() {
         TextView sumTV = findViewById(R.id.debt_detail_amount);
         sumTV.setText(String.valueOf(getSum() / 100));
         if(getSum() < 0){
@@ -107,7 +121,9 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     @Override
     public void onDeleteBtnClicked(int position) {
+        DebtEntry remEntry = debtEntries.get(position);
         debtEntries.remove(position);
-        update();
+        dataManager.remove(remEntry);
+        updateUI();
     }
 }
