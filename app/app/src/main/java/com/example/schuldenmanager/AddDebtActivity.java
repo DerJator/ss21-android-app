@@ -14,6 +14,8 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
+
 import java.util.Calendar;
 import java.util.Date;
 public class AddDebtActivity extends AppCompatActivity {
@@ -71,7 +73,7 @@ public class AddDebtActivity extends AppCompatActivity {
 
             Intent i = new Intent(AddDebtActivity.this, DebtDetailActivity.class);
             //intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, "Jo"); // geht auch nicht
-            intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
+            i.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
             Log.d("AddDebtActivity", "hinzufuegen clicked, name = " + name);
             startActivity(i);
         });
@@ -86,8 +88,8 @@ public class AddDebtActivity extends AppCompatActivity {
         });
 
         toOverviewBtn.setOnClickListener(v -> {
-            //Intent i = new Intent(AddDebtActivity.this, DebtOverviewActivity.class);
-            //startActivity(i);
+            Intent i = new Intent(AddDebtActivity.this, DebtOverviewActivity.class);
+            startActivity(i);
         });
     }
 }

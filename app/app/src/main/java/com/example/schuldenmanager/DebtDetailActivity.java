@@ -91,7 +91,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         Intent intent = getIntent();
         if(intent.getExtras() != null){
             Bundle extras = intent.getExtras();
-            retVal = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
+            retVal = extras.getString(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
         } else{
             // sollte nicht passieren, passiert beim starten von AddDebtActivity aus.
             retVal = "Fehler";

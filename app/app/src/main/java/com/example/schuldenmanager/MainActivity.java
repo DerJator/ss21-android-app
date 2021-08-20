@@ -21,13 +21,15 @@ public class MainActivity extends AppCompatActivity {
 
     private void initUI() {
         Button mainToAdd = findViewById(R.id.main_to_add_btn);
-        mainToAdd.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, DebtDetailActivity.class);
-                i.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, "Jo");
-                startActivity(i);
-            }
+        mainToAdd.setOnClickListener(v -> {
+            Intent i = new Intent(MainActivity.this, AddDebtActivity.class);
+            startActivity(i);
+        });
+
+        Button mainToOverview = findViewById(R.id.main_to_overview_btn);
+        mainToOverview.setOnClickListener(v -> {
+            Intent i = new Intent(MainActivity.this, DebtOverviewActivity.class);
+            startActivity(i);
         });
     }
 }
