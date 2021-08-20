@@ -15,8 +15,6 @@ public class DataManager {
 
     public DataManager(Context context){
         // get data from Database
-        // fake data for testing:
-        createFakeData();
         initDatabase(context);
     }
 
@@ -24,20 +22,9 @@ public class DataManager {
         DebtEntryDatabase db = Room.databaseBuilder(context,
                 DebtEntryDatabase.class,
                 "debt-entry-database")
-                .build();
+                .allowMainThreadQueries().build();
 
         debtEntryDAO = db.debtEntryDAO();
-    }
-
-    private void createFakeData() {
-        DebtEntry de0 = new DebtEntry(100, "aaaaa", new Date(2020,11,1), "Jo");
-        DebtEntry de1 = new DebtEntry(100, "bbb", new Date(2020,10,1), "Jo");
-        DebtEntry de2 = new DebtEntry(100, "c", new Date(2020,19,1), "Stefan");
-        DebtEntry de3 = new DebtEntry(100, "ddddddddddddd", new Date(2020,18,1), "Jo");
-        data.add(de0);
-        data.add(de1);
-        data.add(de2);
-        data.add(de3);
     }
 
     public void add(DebtEntry newDebt){

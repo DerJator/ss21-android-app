@@ -74,7 +74,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         updateUI();
 
         deleteBtn.setOnClickListener(v -> {
-            for(DebtEntry debtEntry : debtEntries){
+            for(DebtEntry debtEntry : new ArrayList<>(debtEntries)){
                 dataManager.remove(debtEntry);
             }
             debtEntries.clear();

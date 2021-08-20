@@ -13,7 +13,7 @@ public class DebtEntry {
 
     @NonNull
     @PrimaryKey
-    public final UUID uuid;
+    public UUID uuid;
 
     @ColumnInfo(name = "amount")
     public final int amount;
