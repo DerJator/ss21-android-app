@@ -37,4 +37,9 @@ public class DataManager {
     public ArrayList<DebtEntry> getData(){
         return data;
     }
+
+    public ArrayList<DebtEntry> getDataForName(String name){
+        // TODO
+        return data;
+    }
 }
