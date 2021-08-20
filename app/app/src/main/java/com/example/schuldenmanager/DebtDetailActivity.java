@@ -20,7 +20,6 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
     private final DataManager dataManager = new DataManager();
 
     public static final String ADD_DEBT_EXTRA_KEY = "AddDebtName";
-    // spaeter von intent bekommen
     private String name;
 
     @Override
@@ -94,7 +93,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
             Bundle extras = intent.getExtras();
             retVal = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
         } else{
-            // sollte nicht passieren
+            // sollte nicht passieren, passiert beim starten von AddDebtActivity aus.
             retVal = "Fehler";
         }
         return retVal;
