@@ -19,4 +19,7 @@ public interface DebtEntryDAO {
 
     @Query("SELECT * FROM debtentries WHERE name = :name")
     List<DebtEntry> getDataForName(String name);
+
+    @Query("SELECT * FROM debtentries")
+    List<DebtEntry> getAll();
 }

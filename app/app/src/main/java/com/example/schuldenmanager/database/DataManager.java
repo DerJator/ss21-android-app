@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Date;
 
 public class DataManager {
-    private final ArrayList<DebtEntry> data = new ArrayList<>();
+    private ArrayList<DebtEntry> data;
     // TODO: Datenbank
 
     private DebtEntryDAO debtEntryDAO;
@@ -25,6 +25,7 @@ public class DataManager {
                 .allowMainThreadQueries().build();
 
         debtEntryDAO = db.debtEntryDAO();
+        data = new ArrayList<>(debtEntryDAO.getAll());
     }
 
     public void add(DebtEntry newDebt){
