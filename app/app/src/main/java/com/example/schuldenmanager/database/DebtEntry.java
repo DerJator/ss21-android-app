@@ -1,5 +1,6 @@
 package com.example.schuldenmanager.database;
 
+import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
@@ -7,9 +8,10 @@ import androidx.room.PrimaryKey;
 import java.util.Date;
 import java.util.UUID;
 
-@Entity
+@Entity(tableName = "debtentries")
 public class DebtEntry {
 
+    @NonNull
     @PrimaryKey
     public final UUID uuid;
 

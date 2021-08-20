@@ -17,6 +17,6 @@ public interface DebtEntryDAO {
     @Delete
     void delete(DebtEntry debtEntry);
 
-    @Query("SELECT * FROM debtentry WHERE name = :name")
+    @Query("SELECT * FROM debtentries WHERE name = :name")
     List<DebtEntry> getDataForName(String name);
 }
