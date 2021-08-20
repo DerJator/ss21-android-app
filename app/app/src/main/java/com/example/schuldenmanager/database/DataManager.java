@@ -1,16 +1,32 @@
 package com.example.schuldenmanager.database;
 
+import android.content.Context;
+
+import androidx.room.Room;
+
 import java.util.ArrayList;
 import java.util.Date;
 
 public class DataManager {
-    private ArrayList<DebtEntry> data = new ArrayList<>();
+    private final ArrayList<DebtEntry> data = new ArrayList<>();
     // TODO: Datenbank
 
-    public DataManager(){
+    private DebtEntryDAO debtEntryDAO;
+
+    public DataManager(Context context){
         // get data from Database
         // fake data for testing:
         createFakeData();
+        initDatabase(context);
+    }
+
+    private void initDatabase(Context context) {
+        DebtEntryDatabase db = Room.databaseBuilder(context,
+                DebtEntryDatabase.class,
+                "debt-entry-database")
+                .build();
+
+        debtEntryDAO = db.debtEntryDAO();
     }
 
     private void createFakeData() {
@@ -26,12 +42,12 @@ public class DataManager {
 
     public void add(DebtEntry newDebt){
         data.add(newDebt);
-        // TODO: Datenbank
+        debtEntryDAO.insert(newDebt);
     }
 
     public void remove(DebtEntry remDebt){
         data.remove(remDebt);
-        // TODO: Datenbank
+        debtEntryDAO.delete(remDebt);
     }
 
     public ArrayList<DebtEntry> getData(){
@@ -39,7 +55,6 @@ public class DataManager {
     }
 
     public ArrayList<DebtEntry> getDataForName(String name){
-        // TODO
-        return data;
+        return new ArrayList<>(debtEntryDAO.getDataForName(name));
     }
 }

@@ -12,7 +12,7 @@ import java.util.List;
 public interface DebtEntryDAO {
 
     @Insert
-    void insertDebtEntry(DebtEntry debtEntry);
+    void insert(DebtEntry debtEntry);
 
     @Delete
     void delete(DebtEntry debtEntry);

@@ -20,7 +20,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     private ArrayList<DebtEntry> debtEntries = new ArrayList<>();
     private DebtDetailListAdapter debtEntryArrayAdapter;
-    private final DataManager dataManager = new DataManager();
+    private final DataManager dataManager = MainActivity.dataManager;
 
     public static final String ADD_DEBT_EXTRA_KEY = "AddDebtName";
     private String name;

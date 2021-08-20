@@ -20,7 +20,7 @@ import java.util.Date;
 public class AddDebtActivity extends AppCompatActivity {
 
     private String name = "";
-    private final DataManager dataManager = new DataManager();
+    private final DataManager dataManager = MainActivity.dataManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
