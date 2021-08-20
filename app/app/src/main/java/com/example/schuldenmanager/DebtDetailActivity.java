@@ -11,6 +11,9 @@ import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import com.example.schuldenmanager.database.DataManager;
+import com.example.schuldenmanager.database.DebtEntry;
+
 import java.util.ArrayList;
 
 public class DebtDetailActivity extends AppCompatActivity implements DebtDetailListAdapter.DebtEntryDeleteButtonListener{

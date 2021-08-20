@@ -1,4 +1,4 @@
-package com.example.schuldenmanager;
+package com.example.schuldenmanager.database;
 
 import java.util.Date;
 
