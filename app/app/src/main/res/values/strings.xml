@@ -8,4 +8,7 @@
     <string name="grund">Grund</string>
     <string name="datum">Datum</string>
     <string name="hinzuf_gen">Hinzufügen</string>
+    <string name="debtOverviewButtonText">Schulden Liste</string>
+    <string name="balanceButtonText">Überblick</string>
+    <string name="addDebtButton">+</string>
 </resources>
