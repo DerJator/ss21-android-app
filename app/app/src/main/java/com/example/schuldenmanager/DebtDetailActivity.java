@@ -36,16 +36,10 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         initUI();
     }
 
-    // Nach neustart der Activity von AddDebtActivity aus wird immer Fehler angezeigt, egal ob ich
-    // onResume, onRestart, onStart oder was auch immer nehme. Code ist 1:1 gleich wie der Intent
-    // am Anfang, aber da geht alles. Warum???
     @Override
     protected void onStart() {
         super.onStart();
-        //debtEntries = dataManager.getData();
         name = getName();
-        //initDebtEntries();
-        //initUI();
     }
 
     private void initDebtEntries() {
