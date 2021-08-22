@@ -71,7 +71,6 @@ public class AddDebtActivity extends AppCompatActivity {
             dataManager.add(newDebt);
 
             Intent i = new Intent(AddDebtActivity.this, DebtDetailActivity.class);
-            //intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, "Jo"); // geht auch nicht
             i.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
             Log.d("AddDebtActivity", "hinzufuegen clicked, name = " + name);
             startActivity(i);

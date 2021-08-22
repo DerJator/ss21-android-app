@@ -98,7 +98,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     private void updateUI() {
         TextView sumTV = findViewById(R.id.debt_detail_amount);
-        sumTV.setText(String.valueOf(getSum() / 100));
+        sumTV.setText(String.valueOf(getSum() / 100.0f));
         if(getSum() < 0){
             sumTV.setTextColor(Color.RED);
         }else{
