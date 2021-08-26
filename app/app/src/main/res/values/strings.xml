@@ -11,4 +11,6 @@
     <string name="debtOverviewButtonText">Schulden Liste</string>
     <string name="balanceButtonText">Überblick</string>
     <string name="addDebtButton">+</string>
+    <string name="own_debts">Eigene Schulden</string>
+    <string name="others_debts">Schulden anderer</string>
 </resources>
