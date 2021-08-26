@@ -9,6 +9,7 @@
         android:id="@+id/add_debt_ueberschrift"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
         android:text="@string/schulden_hinzufuegen"
         android:textSize="30sp"
         android:textAlignment="center"/>
@@ -55,6 +56,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
             android:text="@string/add_debt_name_tv"
             android:id="@+id/add_debt_name_tv"/>
 
@@ -76,6 +78,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
             android:text="@string/betrag_in_cent"
             android:id="@+id/add_debt_betrag_tv"/>
 
@@ -97,6 +100,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
             android:id="@+id/add_debt_grund_tv"
             android:text="@string/grund"/>
 
@@ -117,6 +121,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
             android:id="@+id/add_debt_datum_tv"
             android:text="@string/datum"/>
 
@@ -131,32 +136,36 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/hinzuf_gen"
-        android:layout_margin="10dp"
+        android:layout_marginHorizontal="10dp"
         android:id="@+id/add_debt_hinzufuegen_btn"/>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
         android:weightSum="3">
 
         <Button
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_marginHorizontal="5dp"
             android:id="@+id/add_debt_to_debt_overview_btn"
-            android:text="overview"
+            android:text="@string/addDebtButton"
             android:layout_weight="1"/>
 
         <Button
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_marginHorizontal="5dp"
             android:id="@+id/add_debt_to_main_btn"
-            android:text="main"
+            android:text="@string/balanceButtonText"
             android:layout_weight="1"/>
 
         <Button
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:text="addDebt"
+            android:layout_marginHorizontal="5dp"
+            android:text="@string/debtOverviewButtonText"
             android:layout_weight="1"/>
 
     </LinearLayout>
