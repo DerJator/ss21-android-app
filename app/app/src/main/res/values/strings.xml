@@ -14,4 +14,6 @@
     <string name="own_debts">Eigene Schulden</string>
     <string name="others_debts">Schulden anderer</string>
     <string name="cent">ct</string>
+    <string name="name_glaeubiger">Gläubiger</string>
+    <string name="name_schuldner">Schuldner</string>
 </resources>

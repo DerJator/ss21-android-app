@@ -65,15 +65,15 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="15"
+            android:layout_weight="20"
             android:layout_marginHorizontal="5dp"
-            android:text="@string/add_debt_name_tv"
+            android:text="@string/name_glaeubiger"
             android:id="@+id/add_debt_name_tv" />
 
         <EditText
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="85"
+            android:layout_weight="80"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:gravity="end"
@@ -93,18 +93,18 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="20"
             android:layout_marginHorizontal="5dp"
-            android:layout_weight="15"
             android:text="@string/betrag_in_cent"
             android:id="@+id/add_debt_betrag_tv" />
 
         <EditText
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="75"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:inputType="number"
-            android:layout_width="0dp"
-            android:layout_weight="80"
-            android:layout_height="wrap_content"
             android:gravity="end"
             android:id="@+id/add_debt_betrag_edit_text" />
 
@@ -128,7 +128,7 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="15"
+            android:layout_weight="20"
             android:layout_marginHorizontal="5dp"
             android:id="@+id/add_debt_grund_tv"
             android:text="@string/grund" />
@@ -138,7 +138,7 @@
             android:paddingRight="10dp"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="85"
+            android:layout_weight="80"
             android:gravity="end"
             android:id="@+id/add_debt_grund_edit_text" />
 
