@@ -51,20 +51,24 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:weightSum="100"
         android:layout_margin="5dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="15"
             android:layout_marginHorizontal="5dp"
             android:text="@string/add_debt_name_tv"
             android:id="@+id/add_debt_name_tv"/>
 
         <EditText
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="85"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
+            android:gravity="end"
             android:id="@+id/add_debt_name_edit_text"
             app:layout_constraintLeft_toRightOf="@id/add_debt_name_tv"/>
 
@@ -73,12 +77,14 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:weightSum="100"
         android:layout_margin="5dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="5dp"
+            android:layout_weight="15"
             android:text="@string/betrag_in_cent"
             android:id="@+id/add_debt_betrag_tv"/>
 
@@ -86,20 +92,31 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:inputType="number"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
+            android:layout_weight="80"
             android:layout_height="wrap_content"
+            android:gravity="end"
             android:id="@+id/add_debt_betrag_edit_text"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="5"
+            android:layout_marginHorizontal="5dp"
+            android:text="@string/cent"/>
 
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:weightSum="100"
         android:layout_margin="5dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="15"
             android:layout_marginHorizontal="5dp"
             android:id="@+id/add_debt_grund_tv"
             android:text="@string/grund"/>
@@ -107,8 +124,10 @@
         <EditText
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="85"
+            android:gravity="end"
             android:id="@+id/add_debt_grund_edit_text"/>
 
     </LinearLayout>
@@ -128,7 +147,7 @@
         <CalendarView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:id="@+id/add_debt_calendar_view"/>
+            android:id="@+id/add_debt_calendar_view" />
 
     </LinearLayout>
 

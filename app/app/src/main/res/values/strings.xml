@@ -4,7 +4,7 @@
     <string name="schulden_hinzufuegen">Schulden hinzufügen</string>
     <string name="add_debt_name_tv">Name</string>
     <string name="betrag">Betrag</string>
-    <string name="betrag_in_cent">Betrag in Cent</string>
+    <string name="betrag_in_cent">Betrag</string>
     <string name="grund">Grund</string>
     <string name="datum">Datum</string>
     <string name="hinzuf_gen">Hinzufügen</string>
@@ -13,4 +13,5 @@
     <string name="addDebtButton">+</string>
     <string name="own_debts">Eigene Schulden</string>
     <string name="others_debts">Schulden anderer</string>
+    <string name="cent">ct</string>
 </resources>
