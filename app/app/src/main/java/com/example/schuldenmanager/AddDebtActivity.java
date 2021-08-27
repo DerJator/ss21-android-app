@@ -47,9 +47,7 @@ public class AddDebtActivity extends AppCompatActivity {
 
         name_et.setText(name);
 
-        final Date[] date = {Calendar.getInstance().getTime()};
-        Log.d("currentDate: ", date[0].toString());
-        calendarView.setOnDateChangeListener((view, y, m, d) -> date[0] = new Date(y - 1900, m, d));
+        final Date date = setCurrentDate( calendarView );
 
         addBtn.setOnClickListener(v -> {
             if(amount_et.getText().toString().matches("") || reason_et.getText().toString().matches("") || name_et.getText().toString().matches("")){
@@ -68,7 +66,7 @@ public class AddDebtActivity extends AppCompatActivity {
             int amount = Integer.parseInt(amount_et.getText().toString());
             String reason = reason_et.getText().toString();
             name = name_et.getText().toString();
-            DebtEntry newDebt = new DebtEntry(sign * amount, reason, date[0], name);
+            DebtEntry newDebt = new DebtEntry(sign * amount, reason, date, name);
             dataManager.add(newDebt);
 
             Intent i = new Intent(AddDebtActivity.this, DebtDetailActivity.class);
@@ -91,5 +89,13 @@ public class AddDebtActivity extends AppCompatActivity {
             Intent i = new Intent(AddDebtActivity.this, DebtOverviewActivity.class);
             startActivity(i);
         });
+    }
+
+    //Methode, die das aktuelle Datum als Default im CalendarView setzt, und es ausgibt
+    private Date setCurrentDate( CalendarView calendarView){
+        final Date[] date = {Calendar.getInstance().getTime()};
+        Log.d("currentDate: ", date[0].toString());
+        calendarView.setOnDateChangeListener((view, y, m, d) -> date[0] = new Date(y - 1900, m, d));
+        return date[0];
     }
 }
