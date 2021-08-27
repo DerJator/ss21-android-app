@@ -10,6 +10,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CalendarView;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -42,12 +43,13 @@ public class AddDebtActivity extends AppCompatActivity {
         EditText name_et = findViewById(R.id.add_debt_name_edit_text);
         EditText amount_et = findViewById(R.id.add_debt_betrag_edit_text);
         EditText reason_et = findViewById(R.id.add_debt_grund_edit_text);
-        CalendarView calendarView = findViewById(R.id.add_debt_calendar_view);
+        //CalendarView calendarView = findViewById(R.id.add_debt_calendar_view);
+        DatePicker datePicker = findViewById(R.id.date_picker);
         Button addBtn = findViewById(R.id.add_debt_hinzufuegen_btn);
 
         name_et.setText(name);
 
-        final Date date = setCurrentDate( calendarView );
+        final Date date = setCurrentDate( datePicker );
 
         addBtn.setOnClickListener(v -> {
             if(amount_et.getText().toString().matches("") || reason_et.getText().toString().matches("") || name_et.getText().toString().matches("")){
@@ -91,13 +93,15 @@ public class AddDebtActivity extends AppCompatActivity {
         });
     }
 
-    //Methode, die das aktuelle Datum als Default im CalendarView setzt, und es ausgibt
-    private Date setCurrentDate( CalendarView calendarView){
+    //Methode, die das aktuelle Datum als Default und Max im DatePicker setzt, und es ausgibt
+    private Date setCurrentDate( DatePicker picker ){
         Calendar calendar = Calendar.getInstance();
         final Date[] date = {calendar.getTime()};
-        Log.d("currentDate: ", date[0].toString());
-        calendarView.setOnDateChangeListener((view, y, m, d) -> date[0] = new Date(y - 1900, m, d));
-        calendarView.setMaxDate(date[0].getTime());
+        picker.setOnDateChangedListener(
+                (view, year, monthOfYear, dayOfMonth) ->
+                { date[0] = new Date(year - 1900, monthOfYear, dayOfMonth); }
+        );
+        picker.setMaxDate(date[0].getTime());
         return date[0];
     }
 }
