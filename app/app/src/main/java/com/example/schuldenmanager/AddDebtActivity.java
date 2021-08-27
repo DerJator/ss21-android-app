@@ -7,8 +7,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
-import android.widget.CalendarView;
+import android.widget.CompoundButton;
+import android.widget.DatePicker;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
@@ -20,7 +22,9 @@ import java.util.Date;
 public class AddDebtActivity extends AppCompatActivity {
 
     private String name = "";
+    private EditText[] editTexts;
     private final DataManager dataManager = MainActivity.dataManager;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +34,7 @@ public class AddDebtActivity extends AppCompatActivity {
         initUI();
     }
 
+
     private void initUI() {
         Intent intent = getIntent();
         if(intent.getExtras() != null){
@@ -37,25 +42,37 @@ public class AddDebtActivity extends AppCompatActivity {
             name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
         }
 
-        SwitchCompat eigene_andere_schulden_btn = findViewById(R.id.add_debt_toggle_btn);
+        SwitchCompat ownOrOtherDebtSwitch = findViewById(R.id.add_debt_toggle_btn);
         EditText name_et = findViewById(R.id.add_debt_name_edit_text);
         EditText amount_et = findViewById(R.id.add_debt_betrag_edit_text);
         EditText reason_et = findViewById(R.id.add_debt_grund_edit_text);
-        CalendarView calendarView = findViewById(R.id.add_debt_calendar_view);
+        editTexts = new EditText[]{name_et, amount_et, reason_et};
+        DatePicker datePicker = findViewById(R.id.date_picker);
         Button addBtn = findViewById(R.id.add_debt_hinzufuegen_btn);
+        TextView textForName = findViewById(R.id.add_debt_name_tv);
 
         name_et.setText(name);
 
-        final Date date = setCurrentDate( calendarView );
+        final Date date = setCurrentDate( datePicker );
+
+        ownOrOtherDebtSwitch.setOnCheckedChangeListener(
+                new CompoundButton.OnCheckedChangeListener() {
+                    @Override
+                    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                        if(ownOrOtherDebtSwitch.isChecked()) {
+                            textForName.setText(R.string.name_schuldner);
+                        } else {
+                            textForName.setText(R.string.name_glaeubiger);
+                        }
+                    }
+                }
+        );
+
 
         addBtn.setOnClickListener(v -> {
-            if(amount_et.getText().toString().matches("") || reason_et.getText().toString().matches("") || name_et.getText().toString().matches("")){
-                Toast.makeText(getApplicationContext(), "Bitte alle Felder ausfüllen!", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
+            if( anyHasEmptyText() ) {return;} //If any EditText is empty, stop
             int sign;
-            if (eigene_andere_schulden_btn.isChecked()){
+            if (ownOrOtherDebtSwitch.isChecked()){
                 // jemand anders schuldet einem was
                 sign = 1;
             } else {
@@ -89,11 +106,25 @@ public class AddDebtActivity extends AppCompatActivity {
         });
     }
 
-    //Methode, die das aktuelle Datum als Default im CalendarView setzt, und es ausgibt
-    private Date setCurrentDate( CalendarView calendarView){
-        final Date[] date = {Calendar.getInstance().getTime()};
-        Log.d("currentDate: ", date[0].toString());
-        calendarView.setOnDateChangeListener((view, y, m, d) -> date[0] = new Date(y - 1900, m, d));
+    //Methode, die das aktuelle Datum als Default und Max im DatePicker setzt, und es ausgibt
+    private Date setCurrentDate( DatePicker picker ){
+        Calendar calendar = Calendar.getInstance();
+        final Date[] date = {calendar.getTime()};
+        picker.setOnDateChangedListener(
+                (view, year, monthOfYear, dayOfMonth) ->
+                { date[0] = new Date(year - 1900, monthOfYear, dayOfMonth); }
+        );
+        picker.setMaxDate(date[0].getTime());
         return date[0];
+    }
+
+    private boolean anyHasEmptyText(){
+        for( EditText textField : editTexts) {
+            if( textField.getText().toString().matches("") ) {
+                Toast.makeText(getApplicationContext(), "Bitte alle Felder ausfüllen!", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        }
+        return false;
     }
 }
