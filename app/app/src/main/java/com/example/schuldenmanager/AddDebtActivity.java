@@ -93,9 +93,11 @@ public class AddDebtActivity extends AppCompatActivity {
 
     //Methode, die das aktuelle Datum als Default im CalendarView setzt, und es ausgibt
     private Date setCurrentDate( CalendarView calendarView){
-        final Date[] date = {Calendar.getInstance().getTime()};
+        Calendar calendar = Calendar.getInstance();
+        final Date[] date = {calendar.getTime()};
         Log.d("currentDate: ", date[0].toString());
         calendarView.setOnDateChangeListener((view, y, m, d) -> date[0] = new Date(y - 1900, m, d));
+        calendarView.setMaxDate(date[0].getTime());
         return date[0];
     }
 }
