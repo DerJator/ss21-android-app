@@ -1,18 +1,14 @@
 package com.example.schuldenmanager;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
-import android.widget.CalendarView;
 import android.widget.DatePicker;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
@@ -23,6 +19,7 @@ public class AddDebtActivity extends AppCompatActivity {
 
     private String name = "";
     private final DataManager dataManager = new DataManager();
+    private EditText[] editTexts;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +28,7 @@ public class AddDebtActivity extends AppCompatActivity {
 
         initUI();
     }
+
 
     private void initUI() {
         Intent intent = getIntent();
@@ -43,7 +41,7 @@ public class AddDebtActivity extends AppCompatActivity {
         EditText name_et = findViewById(R.id.add_debt_name_edit_text);
         EditText amount_et = findViewById(R.id.add_debt_betrag_edit_text);
         EditText reason_et = findViewById(R.id.add_debt_grund_edit_text);
-        //CalendarView calendarView = findViewById(R.id.add_debt_calendar_view);
+        editTexts = new EditText[]{name_et, amount_et, reason_et};
         DatePicker datePicker = findViewById(R.id.date_picker);
         Button addBtn = findViewById(R.id.add_debt_hinzufuegen_btn);
 
@@ -52,11 +50,7 @@ public class AddDebtActivity extends AppCompatActivity {
         final Date date = setCurrentDate( datePicker );
 
         addBtn.setOnClickListener(v -> {
-            if(amount_et.getText().toString().matches("") || reason_et.getText().toString().matches("") || name_et.getText().toString().matches("")){
-                Toast.makeText(getApplicationContext(), "Bitte alle Felder ausfüllen!", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
+            if( anyHasEmptyText() ) {return;} //If any EditText is empty, stop
             int sign;
             if (eigene_andere_schulden_btn.isChecked()){
                 // jemand anders schuldet einem was
@@ -103,5 +97,15 @@ public class AddDebtActivity extends AppCompatActivity {
         );
         picker.setMaxDate(date[0].getTime());
         return date[0];
+    }
+
+    private boolean anyHasEmptyText(){
+        for( EditText textField : editTexts) {
+            if( textField.getText().toString().matches("") ) {
+                Toast.makeText(getApplicationContext(), "Bitte alle Felder ausfüllen!", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        }
+        return false;
     }
 }
