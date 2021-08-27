@@ -14,6 +14,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.example.schuldenmanager.database.DebtEntry;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -45,7 +47,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         TextView dateTV = customItem.findViewById(R.id.debt_detail_list_item_date);
         ImageButton deleteBtn = customItem.findViewById(R.id.debt_detail_list_item_delete_btn);
 
-        amountTV.setText(String.valueOf(entry.amount / 100));
+        amountTV.setText(String.valueOf(entry.amount / 100.0f));
         if(entry.amount < 0){
             amountTV.setTextColor(Color.RED);
         }else{

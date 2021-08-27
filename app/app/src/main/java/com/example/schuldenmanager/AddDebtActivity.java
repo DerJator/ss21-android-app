@@ -1,19 +1,18 @@
 package com.example.schuldenmanager;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
 import android.widget.CalendarView;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.example.schuldenmanager.database.DataManager;
+import com.example.schuldenmanager.database.DebtEntry;
 import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
 
 import java.util.Calendar;
@@ -21,7 +20,7 @@ import java.util.Date;
 public class AddDebtActivity extends AppCompatActivity {
 
     private String name = "";
-    private final DataManager dataManager = new DataManager();
+    private final DataManager dataManager = MainActivity.dataManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,7 +69,6 @@ public class AddDebtActivity extends AppCompatActivity {
             dataManager.add(newDebt);
 
             Intent i = new Intent(AddDebtActivity.this, DebtDetailActivity.class);
-            //intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, "Jo"); // geht auch nicht
             i.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
             Log.d("AddDebtActivity", "hinzufuegen clicked, name = " + name);
             startActivity(i);
