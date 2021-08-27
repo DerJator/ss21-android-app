@@ -1,0 +1,48 @@
+package com.example.schuldenmanager.database;
+
+import android.content.Context;
+
+import androidx.room.Room;
+
+import java.util.ArrayList;
+import java.util.Date;
+
+public class DataManager {
+    private ArrayList<DebtEntry> data;
+    // TODO: Datenbank
+
+    private DebtEntryDAO debtEntryDAO;
+
+    public DataManager(Context context){
+        // get data from Database
+        initDatabase(context);
+    }
+
+    private void initDatabase(Context context) {
+        DebtEntryDatabase db = Room.databaseBuilder(context,
+                DebtEntryDatabase.class,
+                "debt-entry-database")
+                .allowMainThreadQueries().build();
+
+        debtEntryDAO = db.debtEntryDAO();
+        data = new ArrayList<>(debtEntryDAO.getAll());
+    }
+
+    public void add(DebtEntry newDebt){
+        data.add(newDebt);
+        debtEntryDAO.insert(newDebt);
+    }
+
+    public void remove(DebtEntry remDebt){
+        data.remove(remDebt);
+        debtEntryDAO.delete(remDebt);
+    }
+
+    public ArrayList<DebtEntry> getData(){
+        return data;
+    }
+
+    public ArrayList<DebtEntry> getDataForName(String name){
+        return new ArrayList<>(debtEntryDAO.getDataForName(name));
+    }
+}

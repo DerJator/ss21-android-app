@@ -7,9 +7,12 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
+import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
 
 public class MainActivity extends AppCompatActivity {
+
+    public static DataManager dataManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -17,6 +20,11 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         initUI();
+        initDataManager();
+    }
+
+    private void initDataManager() {
+        dataManager = new DataManager(getApplicationContext());
     }
 
     private void initUI() {

@@ -11,13 +11,16 @@ import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import com.example.schuldenmanager.database.DataManager;
+import com.example.schuldenmanager.database.DebtEntry;
+
 import java.util.ArrayList;
 
 public class DebtDetailActivity extends AppCompatActivity implements DebtDetailListAdapter.DebtEntryDeleteButtonListener{
 
     private ArrayList<DebtEntry> debtEntries = new ArrayList<>();
     private DebtDetailListAdapter debtEntryArrayAdapter;
-    private final DataManager dataManager = new DataManager();
+    private final DataManager dataManager = MainActivity.dataManager;
 
     public static final String ADD_DEBT_EXTRA_KEY = "AddDebtName";
     private String name;
@@ -33,16 +36,10 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         initUI();
     }
 
-    // Nach neustart der Activity von AddDebtActivity aus wird immer Fehler angezeigt, egal ob ich
-    // onResume, onRestart, onStart oder was auch immer nehme. Code ist 1:1 gleich wie der Intent
-    // am Anfang, aber da geht alles. Warum???
     @Override
     protected void onStart() {
         super.onStart();
-        //debtEntries = dataManager.getData();
         name = getName();
-        //initDebtEntries();
-        //initUI();
     }
 
     private void initDebtEntries() {
@@ -71,7 +68,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         updateUI();
 
         deleteBtn.setOnClickListener(v -> {
-            for(DebtEntry debtEntry : debtEntries){
+            for(DebtEntry debtEntry : new ArrayList<>(debtEntries)){
                 dataManager.remove(debtEntry);
             }
             debtEntries.clear();
@@ -101,7 +98,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     private void updateUI() {
         TextView sumTV = findViewById(R.id.debt_detail_amount);
-        sumTV.setText(String.valueOf(getSum() / 100));
+        sumTV.setText(String.valueOf(getSum() / 100.0f));
         if(getSum() < 0){
             sumTV.setTextColor(Color.RED);
         }else{
