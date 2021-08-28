@@ -30,17 +30,12 @@ public class AddDebtActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_debt);
-
         initUI();
     }
 
 
     private void initUI() {
-        Intent intent = getIntent();
-        if(intent.getExtras() != null){
-            Bundle extras = intent.getExtras();
-            name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
-        }
+
 
         SwitchCompat ownOrOtherDebtSwitch = findViewById(R.id.add_debt_toggle_btn);
         EditText name_et = findViewById(R.id.add_debt_name_edit_text);
@@ -49,9 +44,15 @@ public class AddDebtActivity extends AppCompatActivity {
         editTexts = new EditText[]{name_et, amount_et, reason_et};
         DatePicker datePicker = findViewById(R.id.date_picker);
         Button addBtn = findViewById(R.id.add_debt_hinzufuegen_btn);
-        TextView textForName = findViewById(R.id.add_debt_name_tv);
+        TextView nameLabel = findViewById(R.id.add_debt_name_tv);
 
-        name_et.setText(name);
+        Intent intent = getIntent();
+        if(intent.getExtras() != null){
+            Bundle extras = intent.getExtras();
+            String name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
+            name_et.setText(name);
+        }
+
 
         final Date date = setCurrentDate( datePicker );
 
@@ -59,11 +60,7 @@ public class AddDebtActivity extends AppCompatActivity {
                 new CompoundButton.OnCheckedChangeListener() {
                     @Override
                     public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                        if(ownOrOtherDebtSwitch.isChecked()) {
-                            textForName.setText(R.string.name_schuldner);
-                        } else {
-                            textForName.setText(R.string.name_glaeubiger);
-                        }
+                        handleSwitchClick( nameLabel, isChecked );
                     }
                 }
         );
@@ -104,6 +101,14 @@ public class AddDebtActivity extends AppCompatActivity {
             Intent i = new Intent(AddDebtActivity.this, DebtOverviewActivity.class);
             startActivity(i);
         });
+    }
+
+    private void handleSwitchClick( TextView nameLabel, boolean isChecked ) {
+        if(isChecked) {
+            nameLabel.setText(R.string.name_schuldner);
+        } else {
+            nameLabel.setText(R.string.name_glaeubiger);
+        }
     }
 
     //Methode, die das aktuelle Datum als Default und Max im DatePicker setzt, und es ausgibt
