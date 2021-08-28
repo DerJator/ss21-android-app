@@ -70,14 +70,16 @@
             android:text="@string/name_glaeubiger"
             android:id="@+id/add_debt_name_tv" />
 
-        <EditText
+        <AutoCompleteTextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="80"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:gravity="end"
-            android:id="@+id/add_debt_name_edit_text"
+            android:hint="@string/insert_name_hint"
+            android:completionThreshold="1"
+            android:id="@+id/add_debt_name_view"
             app:layout_constraintLeft_toRightOf="@id/add_debt_name_tv" />
 
     </LinearLayout>
@@ -105,6 +107,7 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:inputType="number"
+            android:hint="@string/insert_debt_hint"
             android:gravity="end"
             android:id="@+id/add_debt_betrag_edit_text" />
 
@@ -133,14 +136,15 @@
             android:id="@+id/add_debt_grund_tv"
             android:text="@string/grund" />
 
-        <EditText
+        <AutoCompleteTextView
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="80"
             android:gravity="end"
-            android:id="@+id/add_debt_grund_edit_text" />
+            android:hint="@string/insert_reason_hint"
+            android:id="@+id/add_debt_reason_view" />
 
     </LinearLayout>
 
