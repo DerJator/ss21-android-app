@@ -88,7 +88,6 @@ public class AddDebtActivity extends AppCompatActivity {
                 debtorCreditorNames.add( currName );
             }
             if(!oldDebtReasons.contains( currReason )) {
-                Log.d("Autocomplete", currReason);
                 oldDebtReasons.add( currReason );
             }
         }
