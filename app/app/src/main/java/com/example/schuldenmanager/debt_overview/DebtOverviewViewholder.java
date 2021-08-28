@@ -28,6 +28,15 @@ public class DebtOverviewViewholder extends RecyclerView.ViewHolder{
         debtAmountView.setTextColor(chooseTextColor(debtInCents));
     }
 
+    public void setClickListener(OverviewListListener listener, String name){
+        itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                listener.onListElementClicked(name);
+            }
+        });
+    }
+
     private String convertDebtToString(int debtInCents){
         String result = "";
         if (debtInCents < 0){

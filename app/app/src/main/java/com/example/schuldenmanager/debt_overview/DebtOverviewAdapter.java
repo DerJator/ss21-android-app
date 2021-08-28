@@ -43,6 +43,7 @@ public class DebtOverviewAdapter extends RecyclerView.Adapter<DebtOverviewViewho
     @Override
     public void onBindViewHolder(@NonNull DebtOverviewViewholder holder, int position) {
         holder.setTextViews(names.get(position), debts.get(position));
+        holder.setClickListener(overviewListListener, names.get(position));
     }
 
     @Override
