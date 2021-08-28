@@ -12,18 +12,29 @@ import com.example.schuldenmanager.R;
 public class DebtOverviewViewholder extends RecyclerView.ViewHolder{
 
     private final TextView debtorNameView, debtAmountView;
+    private final View itemView;
 
     public DebtOverviewViewholder(View itemView) {
         super(itemView);
 
         debtorNameView = itemView.findViewById(R.id.debtor_name_textview);
         debtAmountView = itemView.findViewById(R.id.debtor_debt_amount);
+        this.itemView = itemView;
     }
 
     public void setTextViews(String debtorName, int debtInCents){
         debtorNameView.setText(debtorName);
         debtAmountView.setText(convertDebtToString(debtInCents));
         debtAmountView.setTextColor(chooseTextColor(debtInCents));
+    }
+
+    public void setClickListener(OverviewListListener listener, String name){
+        itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                listener.onListElementClicked(name);
+            }
+        });
     }
 
     private String convertDebtToString(int debtInCents){
@@ -47,5 +58,10 @@ public class DebtOverviewViewholder extends RecyclerView.ViewHolder{
         else {
             return Color.GRAY;
         }
+    }
+
+
+    public interface OverviewListListener {
+        void onListElementClicked(String name);
     }
 }

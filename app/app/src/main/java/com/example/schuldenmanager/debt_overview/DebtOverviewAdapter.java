@@ -9,17 +9,26 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.schuldenmanager.DebtDetailActivity;
+import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
+import com.example.schuldenmanager.database.DebtEntry;
+import com.example.schuldenmanager.database.NameSumContainer;
 
-public class DebtOverviewAdapter extends RecyclerView.Adapter<DebtOverviewViewholder>{
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-    String[] names = {"Jannis", "Stefan", "Jo"};
-    int[] debts = {510, 4746, -10};
+public class DebtOverviewAdapter extends RecyclerView.Adapter<DebtOverviewViewholder> implements Runnable{
+
+    public ArrayList<NameSumContainer> namesAndDebtSums;
 
     private final LayoutInflater layoutInflater;
+    private final DebtOverviewActivity debtOverviewActivity;
 
-    public DebtOverviewAdapter(Context context){
-        layoutInflater = LayoutInflater.from(context);
+    public DebtOverviewAdapter(DebtOverviewActivity activity){
+        layoutInflater = LayoutInflater.from(activity);
+        this.debtOverviewActivity = activity;
     }
 
     @NonNull
@@ -27,17 +36,30 @@ public class DebtOverviewAdapter extends RecyclerView.Adapter<DebtOverviewViewho
     public DebtOverviewViewholder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
         View view = layoutInflater.inflate(R.layout.debtoverview_listelement_layout, parent, false);
-
         return new DebtOverviewViewholder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull DebtOverviewViewholder holder, int position) {
-        holder.setTextViews(names[position], debts[position]);
+        NameSumContainer nameAndSum = namesAndDebtSums.get(position);
+        holder.setTextViews(nameAndSum.name, nameAndSum.sumOfDebts);
+        holder.setClickListener(debtOverviewActivity, nameAndSum.name);
     }
 
     @Override
     public int getItemCount() {
-        return names.length;
+        return namesAndDebtSums.size();
+    }
+
+    public void updateData(){
+        new Thread(() -> {
+            namesAndDebtSums = MainActivity.dataManager.getNamesAndSumsOfDebts();
+            debtOverviewActivity.runOnUiThread(this);
+        }).start();
+    }
+
+    @Override
+    public void run() {
+        notifyDataSetChanged();
     }
 }

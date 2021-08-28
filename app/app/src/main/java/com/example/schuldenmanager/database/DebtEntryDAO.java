@@ -20,6 +20,12 @@ public interface DebtEntryDAO {
     @Query("SELECT * FROM debtentries WHERE name = :name")
     List<DebtEntry> getDataForName(String name);
 
+    @Query("SELECT DISTINCT name FROM debtentries")
+    List<String> getNameList();
+
     @Query("SELECT * FROM debtentries")
     List<DebtEntry> getAll();
+
+    @Query("SELECT name, SUM(amount) AS sumOfDebts FROM debtentries GROUP BY name")
+    List<NameSumContainer> getNamesAndSums();
 }

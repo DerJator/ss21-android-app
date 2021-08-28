@@ -6,6 +6,7 @@ import androidx.room.Room;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.jar.Attributes;
 
 public class DataManager {
     private ArrayList<DebtEntry> data;
@@ -44,5 +45,13 @@ public class DataManager {
 
     public ArrayList<DebtEntry> getDataForName(String name){
         return new ArrayList<>(debtEntryDAO.getDataForName(name));
+    }
+
+    public ArrayList<String> getNames(){
+        return new ArrayList<>(debtEntryDAO.getNameList());
+    }
+
+    public ArrayList<NameSumContainer> getNamesAndSumsOfDebts(){
+        return new ArrayList<>(debtEntryDAO.getNamesAndSums());
     }
 }
