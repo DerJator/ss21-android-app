@@ -6,8 +6,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
+import com.example.schuldenmanager.AddDebtActivity;
 import com.example.schuldenmanager.DebtDetailActivity;
+import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 
 
@@ -34,6 +38,12 @@ public class DebtOverviewActivity extends AppCompatActivity implements DebtOverv
 
         adapter = new DebtOverviewAdapter(this);
         recyclerView.setAdapter(adapter);
+
+        Button buttonAddDebt = findViewById(R.id.button_addDebt);
+        Button buttonBalance = findViewById(R.id.button_balance);
+
+        buttonAddDebt.setOnClickListener(v -> startActivity(new Intent(DebtOverviewActivity.this, AddDebtActivity.class)));
+        buttonBalance.setOnClickListener(v -> startActivity(new Intent(DebtOverviewActivity.this, MainActivity.class)));
     }
 
     @Override
