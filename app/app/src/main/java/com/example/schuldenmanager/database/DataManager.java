@@ -45,4 +45,8 @@ public class DataManager {
     public ArrayList<DebtEntry> getDataForName(String name){
         return new ArrayList<>(debtEntryDAO.getDataForName(name));
     }
+
+    public ArrayList<String> getNames(){
+        return new ArrayList<>(debtEntryDAO.getNameList());
+    }
 }
