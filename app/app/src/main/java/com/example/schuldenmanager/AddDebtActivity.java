@@ -6,8 +6,9 @@ import androidx.appcompat.widget.SwitchCompat;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -17,6 +18,7 @@ import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
 import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
 
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 public class AddDebtActivity extends AppCompatActivity {
@@ -24,9 +26,9 @@ public class AddDebtActivity extends AppCompatActivity {
     private String name = "";
     private Date debtDate;
     TextView nameLabel;
-    EditText name_et;
-    EditText amount_et;
-    EditText reason_et;
+    AutoCompleteTextView nameInput;
+    EditText amountInput;
+    AutoCompleteTextView reasonInput;
     DatePicker datePicker;
     Button addBtn;
     SwitchCompat ownOrOtherDebtSwitch;
@@ -46,10 +48,10 @@ public class AddDebtActivity extends AppCompatActivity {
     private void initUI() {
         ownOrOtherDebtSwitch = findViewById(R.id.add_debt_toggle_btn);
         nameLabel = findViewById(R.id.add_debt_name_tv);
-        name_et = findViewById(R.id.add_debt_name_edit_text);
-        amount_et = findViewById(R.id.add_debt_betrag_edit_text);
-        reason_et = findViewById(R.id.add_debt_grund_edit_text);
-        editTexts = new EditText[]{name_et, amount_et, reason_et};
+        nameInput = findViewById(R.id.add_debt_name_view);
+        amountInput = findViewById(R.id.add_debt_betrag_edit_text);
+        reasonInput = findViewById(R.id.add_debt_reason_view);
+        editTexts = new EditText[]{nameInput, amountInput, reasonInput};
         datePicker = findViewById(R.id.date_picker);
         addBtn = findViewById(R.id.add_debt_hinzufuegen_btn);
         Button toMainBtn = findViewById(R.id.add_debt_to_main_btn);
@@ -57,6 +59,7 @@ public class AddDebtActivity extends AppCompatActivity {
 
         handleIntentExtra();
         setupCalendar( datePicker );
+        setupAutocompletion();
         ownOrOtherDebtSwitch.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
         );
@@ -74,6 +77,27 @@ public class AddDebtActivity extends AppCompatActivity {
         });
     }
 
+    private void setupAutocompletion() {
+        ArrayList<DebtEntry> debtEntries = MainActivity.dataManager.getData();
+        ArrayList<String> debtorCreditorNames = new ArrayList<String>();
+        ArrayList<String> oldDebtReasons = new ArrayList<String>();
+        for(DebtEntry entry : debtEntries) {
+            String currName = entry.name;
+            String currReason = entry.reason;
+            if(!debtorCreditorNames.contains( currName )) {
+                debtorCreditorNames.add( currName );
+            }
+            if(!oldDebtReasons.contains( currReason )) {
+                Log.d("Autocomplete", currReason);
+                oldDebtReasons.add( currReason );
+            }
+        }
+        ArrayAdapter<String> namesAdapter = new ArrayAdapter<>(this, R.layout.support_simple_spinner_dropdown_item, debtorCreditorNames);
+        nameInput.setAdapter( namesAdapter );
+        ArrayAdapter<String> reasonsAdapter = new ArrayAdapter<>(this, R.layout.support_simple_spinner_dropdown_item, oldDebtReasons);
+        reasonInput.setAdapter( reasonsAdapter );
+    }
+
 
     //Fill in name if previous activity knows it already
     private void handleIntentExtra() {
@@ -81,7 +105,7 @@ public class AddDebtActivity extends AppCompatActivity {
         if(intent.getExtras() != null){
             Bundle extras = intent.getExtras();
             name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
-            name_et.setText(name);
+            nameInput.setText(name);
         }
     }
 
@@ -101,9 +125,9 @@ public class AddDebtActivity extends AppCompatActivity {
 
         if ( ownOrOtherDebtSwitch.isChecked() ) { sign = 1; } // jemand anders schuldet einem was
         else { sign = -1; } // man selbst schuldet jemandem was
-        int amount = Integer.parseInt( amount_et.getText().toString() );
-        String reason = reason_et.getText().toString();
-        name = name_et.getText().toString();
+        int amount = Integer.parseInt( amountInput.getText().toString() );
+        String reason = reasonInput.getText().toString();
+        name = nameInput.getText().toString();
 
         DebtEntry newDebt = new DebtEntry(sign * amount, reason, debtDate, name);
         dataManager.add(newDebt);
