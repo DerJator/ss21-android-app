@@ -22,7 +22,16 @@ import java.util.Date;
 public class AddDebtActivity extends AppCompatActivity {
 
     private String name = "";
+    private Date debtDate;
+    TextView nameLabel;
+    EditText name_et;
+    EditText amount_et;
+    EditText reason_et;
+    DatePicker datePicker;
+    Button addBtn;
+    SwitchCompat ownOrOtherDebtSwitch;
     private EditText[] editTexts;
+
     private final DataManager dataManager = MainActivity.dataManager;
 
 
@@ -35,74 +44,73 @@ public class AddDebtActivity extends AppCompatActivity {
 
 
     private void initUI() {
-
-
-        SwitchCompat ownOrOtherDebtSwitch = findViewById(R.id.add_debt_toggle_btn);
-        EditText name_et = findViewById(R.id.add_debt_name_edit_text);
-        EditText amount_et = findViewById(R.id.add_debt_betrag_edit_text);
-        EditText reason_et = findViewById(R.id.add_debt_grund_edit_text);
+        ownOrOtherDebtSwitch = findViewById(R.id.add_debt_toggle_btn);
+        nameLabel = findViewById(R.id.add_debt_name_tv);
+        name_et = findViewById(R.id.add_debt_name_edit_text);
+        amount_et = findViewById(R.id.add_debt_betrag_edit_text);
+        reason_et = findViewById(R.id.add_debt_grund_edit_text);
         editTexts = new EditText[]{name_et, amount_et, reason_et};
-        DatePicker datePicker = findViewById(R.id.date_picker);
-        Button addBtn = findViewById(R.id.add_debt_hinzufuegen_btn);
-        TextView nameLabel = findViewById(R.id.add_debt_name_tv);
-
-        Intent intent = getIntent();
-        if(intent.getExtras() != null){
-            Bundle extras = intent.getExtras();
-            String name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
-            name_et.setText(name);
-        }
-
-
-        final Date date = setCurrentDate( datePicker );
-
-        ownOrOtherDebtSwitch.setOnCheckedChangeListener(
-                new CompoundButton.OnCheckedChangeListener() {
-                    @Override
-                    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                        handleSwitchClick( nameLabel, isChecked );
-                    }
-                }
-        );
-
-
-        addBtn.setOnClickListener(v -> {
-            if( anyHasEmptyText() ) {return;} //If any EditText is empty, stop
-            int sign;
-            if (ownOrOtherDebtSwitch.isChecked()){
-                // jemand anders schuldet einem was
-                sign = 1;
-            } else {
-                // man selbst schuldet jemandem was
-                sign = -1;
-            }
-            int amount = Integer.parseInt(amount_et.getText().toString());
-            String reason = reason_et.getText().toString();
-            name = name_et.getText().toString();
-            DebtEntry newDebt = new DebtEntry(sign * amount, reason, date, name);
-            dataManager.add(newDebt);
-
-            Intent i = new Intent(AddDebtActivity.this, DebtDetailActivity.class);
-            i.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
-            Log.d("AddDebtActivity", "hinzufuegen clicked, name = " + name);
-            startActivity(i);
-        });
-
-        // geht schöner wenn alles in einem Listener ist und die id abgefragt wird denke aber so ist vlt auch in Ordnung, kA
+        datePicker = findViewById(R.id.date_picker);
+        addBtn = findViewById(R.id.add_debt_hinzufuegen_btn);
         Button toMainBtn = findViewById(R.id.add_debt_to_main_btn);
         Button toOverviewBtn = findViewById(R.id.add_debt_to_debt_overview_btn);
 
+        handleIntentExtra();
+        setupCalendar( datePicker );
+        ownOrOtherDebtSwitch.setOnCheckedChangeListener(
+                (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
+        );
+        addBtn.setOnClickListener(v -> {
+            evalInput();
+            setupIntent();
+        });
         toMainBtn.setOnClickListener(v -> {
             Intent i = new Intent(AddDebtActivity.this, MainActivity.class);
             startActivity(i);
         });
-
         toOverviewBtn.setOnClickListener(v -> {
             Intent i = new Intent(AddDebtActivity.this, DebtOverviewActivity.class);
             startActivity(i);
         });
     }
 
+
+    //Fill in name if previous activity knows it already
+    private void handleIntentExtra() {
+        Intent intent = getIntent();
+        if(intent.getExtras() != null){
+            Bundle extras = intent.getExtras();
+            name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
+            name_et.setText(name);
+        }
+    }
+
+
+    //Sets up intent and starts next Activity
+    private void setupIntent() {
+        Intent i = new Intent(AddDebtActivity.this, DebtDetailActivity.class);
+        i.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
+        startActivity(i);
+    }
+
+
+    //Reads inputs of input fields. If none are empty, create DebtEntry.
+    private void evalInput() {
+        if( anyHasEmptyText() ) {return;}
+        int sign;
+
+        if ( ownOrOtherDebtSwitch.isChecked() ) { sign = 1; } // jemand anders schuldet einem was
+        else { sign = -1; } // man selbst schuldet jemandem was
+        int amount = Integer.parseInt( amount_et.getText().toString() );
+        String reason = reason_et.getText().toString();
+        name = name_et.getText().toString();
+
+        DebtEntry newDebt = new DebtEntry(sign * amount, reason, debtDate, name);
+        dataManager.add(newDebt);
+    }
+
+
+    //Handles change in switch
     private void handleSwitchClick( TextView nameLabel, boolean isChecked ) {
         if(isChecked) {
             nameLabel.setText(R.string.name_schuldner);
@@ -111,18 +119,19 @@ public class AddDebtActivity extends AppCompatActivity {
         }
     }
 
-    //Methode, die das aktuelle Datum als Default und Max im DatePicker setzt, und es ausgibt
-    private Date setCurrentDate( DatePicker picker ){
+
+    //Set up calendar
+    private void setupCalendar(DatePicker picker ){
         Calendar calendar = Calendar.getInstance();
-        final Date[] date = {calendar.getTime()};
+        debtDate = calendar.getTime();
+        picker.setMaxDate(debtDate.getTime());
         picker.setOnDateChangedListener(
-                (view, year, monthOfYear, dayOfMonth) ->
-                { date[0] = new Date(year - 1900, monthOfYear, dayOfMonth); }
+                (view, year, month, day) -> { debtDate = new Date(year - 1900, month, day); }
         );
-        picker.setMaxDate(date[0].getTime());
-        return date[0];
     }
 
+
+    //Checks for empty text boxes
     private boolean anyHasEmptyText(){
         for( EditText textField : editTexts) {
             if( textField.getText().toString().matches("") ) {
