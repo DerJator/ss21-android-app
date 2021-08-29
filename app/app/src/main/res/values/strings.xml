@@ -8,8 +8,8 @@
     <string name="grund">Grund</string>
     <string name="datum">Datum</string>
     <string name="hinzuf_gen">Hinzufügen</string>
-    <string name="debtOverviewButtonText">Schulden Liste</string>
-    <string name="balanceButtonText">Überblick</string>
+    <string name="debtOverviewButtonText">Schulden</string>
+    <string name="balanceButtonText">Bilanz</string>
     <string name="addDebtButton">+</string>
     <string name="own_debts">Eigene Schulden</string>
     <string name="others_debts">Schulden anderer</string>
@@ -19,4 +19,5 @@
     <string name="insert_name_hint">Name eingeben</string>
     <string name="insert_debt_hint">Betrag eingeben in</string>
     <string name="insert_reason_hint">Grund eingeben</string>
+    <string name="balance_info_description">Deine aktuelle Bilanz beträgt:</string>
 </resources>
