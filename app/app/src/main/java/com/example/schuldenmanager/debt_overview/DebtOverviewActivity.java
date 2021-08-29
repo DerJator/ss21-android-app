@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
 import com.example.schuldenmanager.AddDebtActivity;
 import com.example.schuldenmanager.DebtDetailActivity;
@@ -39,11 +40,13 @@ public class DebtOverviewActivity extends AppCompatActivity implements DebtOverv
         adapter = new DebtOverviewAdapter(this);
         recyclerView.setAdapter(adapter);
 
-        Button buttonAddDebt = findViewById(R.id.button_addDebt);
-        Button buttonBalance = findViewById(R.id.button_balance);
+        Button buttonAddDebt = findViewById(R.id.ov_add_debt_button);
+        Button buttonBalance = findViewById(R.id.ov_balance_button);
+        Button buttonOverview = findViewById(R.id.ov_debt_list_button);
 
         buttonAddDebt.setOnClickListener(v -> startActivity(new Intent(DebtOverviewActivity.this, AddDebtActivity.class)));
         buttonBalance.setOnClickListener(v -> startActivity(new Intent(DebtOverviewActivity.this, MainActivity.class)));
+        buttonOverview.setOnClickListener(v -> Toast.makeText(this, "Aktuelle Seite", Toast.LENGTH_SHORT).show());
     }
 
     @Override

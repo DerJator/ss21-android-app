@@ -18,40 +18,41 @@
             android:layout_height="0dp"
             android:layout_weight="90" />
 
-        <LinearLayout
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="3"
+        android:id="@+id/buttonBar"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <Button
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:orientation="horizontal"
-            android:layout_weight="10"
-            android:weightSum="90">
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="5dp"
+            android:id="@+id/ov_add_debt_button"
+            android:text="@string/addDebtButton"
+            android:textStyle="bold"
+            android:textSize="30sp"
+            android:layout_weight="1" />
 
-            <Button
-                android:id="@+id/button_addDebt"
-                style="@style/Widget.AppCompat.ButtonBar"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="3dp"
-                android:layout_weight="30"
-                android:text="@string/addDebtButton" />
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="5dp"
+            android:id="@+id/ov_balance_button"
+            android:text="@string/balanceButtonText"
+            android:layout_weight="1" />
 
-            <Button
-                android:id="@+id/button_balance"
-                style="@style/Widget.AppCompat.ButtonBar"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="3dp"
-                android:layout_weight="30"
-                android:text="@string/balanceButtonText" />
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="5dp"
+            android:id="@+id/ov_debt_list_button"
+            android:text="@string/debtOverviewButtonText"
+            android:layout_weight="1" />
 
-            <Button
-                android:id="@+id/button_debtoverview"
-                style="@style/Widget.AppCompat.ButtonBar"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="3dp"
-                android:layout_weight="30"
-                android:text="@string/debtOverviewButtonText" />
-        </LinearLayout>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -5,7 +5,6 @@ import androidx.appcompat.widget.SwitchCompat;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -30,7 +29,7 @@ public class AddDebtActivity extends AppCompatActivity {
     EditText amountInput;
     AutoCompleteTextView reasonInput;
     DatePicker datePicker;
-    Button addBtn;
+    Button addNewDebtButton;
     SwitchCompat ownOrOtherDebtSwitch;
     private EditText[] editTexts;
 
@@ -53,9 +52,10 @@ public class AddDebtActivity extends AppCompatActivity {
         reasonInput = findViewById(R.id.add_debt_reason_view);
         editTexts = new EditText[]{nameInput, amountInput, reasonInput};
         datePicker = findViewById(R.id.date_picker);
-        addBtn = findViewById(R.id.add_debt_hinzufuegen_btn);
-        Button toMainBtn = findViewById(R.id.add_debt_to_main_btn);
-        Button toOverviewBtn = findViewById(R.id.add_debt_to_debt_overview_btn);
+        addNewDebtButton = findViewById(R.id.add_debt_add_this_debt_button);
+        Button navToAddButton = findViewById(R.id.ad_add_debt_button);
+        Button navToMainButton = findViewById(R.id.ad_balance_button);
+        Button navToOverviewBtn = findViewById(R.id.ad_debt_list_button);
 
         handleIntentExtra();
         setupCalendar( datePicker );
@@ -63,17 +63,20 @@ public class AddDebtActivity extends AppCompatActivity {
         ownOrOtherDebtSwitch.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
         );
-        addBtn.setOnClickListener(v -> {
-            evalInput();
-            setupIntent();
+        addNewDebtButton.setOnClickListener(v -> {
+            boolean formsFilled = evalInput();
+            if( formsFilled) { setupIntent(); };
         });
-        toMainBtn.setOnClickListener(v -> {
+        navToMainButton.setOnClickListener(v -> {
             Intent i = new Intent(AddDebtActivity.this, MainActivity.class);
             startActivity(i);
         });
-        toOverviewBtn.setOnClickListener(v -> {
+        navToOverviewBtn.setOnClickListener(v -> {
             Intent i = new Intent(AddDebtActivity.this, DebtOverviewActivity.class);
             startActivity(i);
+        });
+        navToAddButton.setOnClickListener(v -> {
+            Toast.makeText(this, "Aktuelle Seite", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -118,8 +121,8 @@ public class AddDebtActivity extends AppCompatActivity {
 
 
     //Reads inputs of input fields. If none are empty, create DebtEntry.
-    private void evalInput() {
-        if( anyHasEmptyText() ) {return;}
+    private boolean evalInput() {
+        if( anyHasEmptyText() ) { return false; }
         int sign;
 
         if ( ownOrOtherDebtSwitch.isChecked() ) { sign = 1; } // jemand anders schuldet einem was
@@ -130,6 +133,7 @@ public class AddDebtActivity extends AppCompatActivity {
 
         DebtEntry newDebt = new DebtEntry(sign * amount, reason, debtDate, name);
         dataManager.add(newDebt);
+        return true;
     }
 
 

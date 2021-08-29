@@ -13,6 +13,7 @@ import android.widget.TextView;
 
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
+import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
 
 import java.util.ArrayList;
 
@@ -58,7 +59,9 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         TextView nameTV = findViewById(R.id.debt_detail_name);
         ImageButton deleteBtn = findViewById(R.id.debt_detail_delete_btn);
         ListView debtEntriesLV = findViewById(R.id.debt_detail_list_view);
-        Button addBtn = findViewById(R.id.debt_detail_add_btn);
+        Button addBtn = findViewById(R.id.dd_add_debt_button);
+        Button balanceButton = findViewById(R.id.dd_balance_button);
+        Button debtOverviewButton = findViewById(R.id.dd_debt_list_button);
 
         nameTV.setText(name);
 
@@ -81,6 +84,9 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
             i.putExtra(ADD_DEBT_EXTRA_KEY, name);
             startActivity(i);
         });
+
+        balanceButton.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)));
+        debtOverviewButton.setOnClickListener(v -> startActivity(new Intent( this, DebtOverviewActivity.class)));
     }
 
     private String getName() {

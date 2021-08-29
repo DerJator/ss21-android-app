@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
@@ -28,15 +30,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initUI() {
-        Button mainToAdd = findViewById(R.id.main_to_add_btn);
+        Button mainToAdd = findViewById(R.id.main_add_new_debt_button);
         mainToAdd.setOnClickListener(v -> {
             Intent i = new Intent(MainActivity.this, AddDebtActivity.class);
             startActivity(i);
         });
 
-        Button mainToOverview = findViewById(R.id.main_to_overview_btn);
-        mainToOverview.setOnClickListener(v -> {
-            Intent i = new Intent(MainActivity.this, DebtOverviewActivity.class);
+        Button balanceButton = findViewById(R.id.main_balance_button);
+        balanceButton.setOnClickListener(v -> {
+            Toast.makeText(this, "Aktuelle Seite", Toast.LENGTH_SHORT).show();
+        });
+
+        Button mainToDebtList = findViewById(R.id.main_debt_list_button);
+        mainToDebtList.setOnClickListener(v -> {
+            Intent i = new Intent(this, DebtOverviewActivity.class);
             startActivity(i);
         });
     }
