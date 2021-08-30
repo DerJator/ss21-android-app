@@ -36,7 +36,7 @@ public class DebtOverviewAdapter extends RecyclerView.Adapter<DebtOverviewViewho
     public DebtOverviewViewholder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
         View view = layoutInflater.inflate(R.layout.debtoverview_listelement_layout, parent, false);
-        return new DebtOverviewViewholder(view);
+        return new DebtOverviewViewholder(view, debtOverviewActivity.getApplicationContext());
     }
 
     @Override
