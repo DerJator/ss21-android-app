@@ -59,9 +59,9 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         TextView nameTV = findViewById(R.id.debt_detail_name);
         ImageButton deleteBtn = findViewById(R.id.debt_detail_delete_btn);
         ListView debtEntriesLV = findViewById(R.id.debt_detail_list_view);
-        Button addBtn = findViewById(R.id.dd_add_debt_button);
-        Button balanceButton = findViewById(R.id.dd_balance_button);
-        Button debtOverviewButton = findViewById(R.id.dd_debt_list_button);
+        Button addBtn = findViewById(R.id.add_debt_button);
+        Button balanceButton = findViewById(R.id.balance_button);
+        Button debtOverviewButton = findViewById(R.id.overview_button);
 
         nameTV.setText(name);
 
