@@ -59,18 +59,18 @@ public class MainActivity extends AppCompatActivity {
 
     private void initUI() {
         balanceAmount = findViewById(R.id. balance_amount);
-        Button mainToAdd = findViewById(R.id.main_add_new_debt_button);
+        Button mainToAdd = findViewById(R.id.add_debt_button);
         mainToAdd.setOnClickListener(v -> {
             Intent i = new Intent(MainActivity.this, AddDebtActivity.class);
             startActivity(i);
         });
 
-        Button balanceButton = findViewById(R.id.main_balance_button);
+        Button balanceButton = findViewById(R.id.balance_button);
         balanceButton.setOnClickListener(v -> {
             Toast.makeText(this, "Aktuelle Seite", Toast.LENGTH_SHORT).show();
         });
 
-        Button mainToDebtList = findViewById(R.id.main_debt_list_button);
+        Button mainToDebtList = findViewById(R.id.overview_button);
         mainToDebtList.setOnClickListener(v -> {
             Intent i = new Intent(this, DebtOverviewActivity.class);
             startActivity(i);

@@ -41,9 +41,9 @@ public class DebtOverviewActivity extends AppCompatActivity implements DebtOverv
         adapter = new DebtOverviewAdapter(this);
         recyclerView.setAdapter(adapter);
 
-        Button buttonAddDebt = findViewById(R.id.ov_add_debt_button);
-        Button buttonBalance = findViewById(R.id.ov_balance_button);
-        Button buttonOverview = findViewById(R.id.ov_debt_list_button);
+        Button buttonAddDebt = findViewById(R.id.add_debt_button);
+        Button buttonBalance = findViewById(R.id.balance_button);
+        Button buttonOverview = findViewById(R.id.overview_button);
 
         buttonAddDebt.setOnClickListener(v -> startActivity(new Intent(DebtOverviewActivity.this, AddDebtActivity.class)));
         buttonBalance.setOnClickListener(v -> startActivity(new Intent(DebtOverviewActivity.this, MainActivity.class)));

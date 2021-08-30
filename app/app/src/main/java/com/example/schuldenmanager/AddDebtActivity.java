@@ -53,9 +53,9 @@ public class AddDebtActivity extends AppCompatActivity {
         editTexts = new EditText[]{nameInput, amountInput, reasonInput};
         datePicker = findViewById(R.id.date_picker);
         addNewDebtButton = findViewById(R.id.add_debt_add_this_debt_button);
-        Button navToAddButton = findViewById(R.id.ad_add_debt_button);
-        Button navToMainButton = findViewById(R.id.ad_balance_button);
-        Button navToOverviewBtn = findViewById(R.id.ad_debt_list_button);
+        Button navToAddButton = findViewById(R.id.add_debt_button);
+        Button navToMainButton = findViewById(R.id.balance_button);
+        Button navToOverviewBtn = findViewById(R.id.overview_button);
 
         handleIntentExtra();
         setupCalendar( datePicker );
