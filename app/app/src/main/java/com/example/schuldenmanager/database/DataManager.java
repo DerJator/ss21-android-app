@@ -5,16 +5,16 @@ import android.content.Context;
 import androidx.room.Room;
 
 import java.util.ArrayList;
-import java.util.Date;
-import java.util.jar.Attributes;
 
 public class DataManager {
     private ArrayList<DebtEntry> data;
     // TODO: Datenbank
 
     private DebtEntryDAO debtEntryDAO;
+    private DateComparator comparator;
 
     public DataManager(Context context){
+        comparator = new DateComparator();
         // get data from Database
         initDatabase(context);
     }
@@ -27,10 +27,12 @@ public class DataManager {
 
         debtEntryDAO = db.debtEntryDAO();
         data = new ArrayList<>(debtEntryDAO.getAll());
+        sortData();
     }
 
     public void add(DebtEntry newDebt){
         data.add(newDebt);
+        sortData();
         debtEntryDAO.insert(newDebt);
     }
 
@@ -53,5 +55,9 @@ public class DataManager {
 
     public ArrayList<NameSumContainer> getNamesAndSumsOfDebts(){
         return new ArrayList<>(debtEntryDAO.getNamesAndSums());
+    }
+
+    public void sortData(){
+        data.sort( comparator );
     }
 }
