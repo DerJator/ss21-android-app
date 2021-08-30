@@ -47,7 +47,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         TextView dateTV = customItem.findViewById(R.id.debt_detail_list_item_date);
         ImageButton deleteBtn = customItem.findViewById(R.id.debt_detail_list_item_delete_btn);
 
-        amountTV.setText(String.valueOf(entry.amount / 100.0f));
+        amountTV.setText( DebtEntry.getMoneyString(entry.amount, true) );
         if(entry.amount < 0){
             amountTV.setTextColor(Color.RED);
         }else{
