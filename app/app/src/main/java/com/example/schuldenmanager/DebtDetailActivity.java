@@ -19,7 +19,7 @@ import java.util.ArrayList;
 
 public class DebtDetailActivity extends AppCompatActivity implements DebtDetailListAdapter.DebtEntryDeleteButtonListener{
 
-    private ArrayList<DebtEntry> debtEntries = new ArrayList<>();
+    private ArrayList<DebtEntry> debtEntries;
     private DebtDetailListAdapter debtEntryArrayAdapter;
     private final DataManager dataManager = MainActivity.dataManager;
 
@@ -31,7 +31,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_debt_detail);
 
-        debtEntries = dataManager.getData();
+        debtEntries = new ArrayList<>( dataManager.getData() );
         name = getName();
         initDebtEntries();
         initUI();
