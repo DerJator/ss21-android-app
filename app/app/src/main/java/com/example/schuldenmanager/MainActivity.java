@@ -2,6 +2,7 @@ package com.example.schuldenmanager;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -45,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
             balanceAmount.setTextColor(getColor(R.color.red));
         } else if (balance > 0) {
             balanceAmount.setTextColor( getColor( R.color.green ));
+        } else {
+            balanceAmount.setTextColor( getColor( R.color.gray ));
         }
 
         balanceAmount.setText( DebtEntry.getMoneyString(balance, true) );

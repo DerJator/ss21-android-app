@@ -1,5 +1,7 @@
 package com.example.schuldenmanager.debt_overview;
 
+import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.view.View;
 import android.widget.TextView;
@@ -14,13 +16,15 @@ public class DebtOverviewViewholder extends RecyclerView.ViewHolder{
 
     private final TextView debtorNameView, debtAmountView;
     private final View itemView;
+    private final Context context;
 
-    public DebtOverviewViewholder(View itemView) {
+    public DebtOverviewViewholder(View itemView, Context applicationContext) {
         super(itemView);
 
         debtorNameView = itemView.findViewById(R.id.debtor_name_textview);
         debtAmountView = itemView.findViewById(R.id.debtor_debt_amount);
         this.itemView = itemView;
+        context = applicationContext;
     }
 
     public void setTextViews(String debtorName, int debtInCents){
@@ -41,13 +45,13 @@ public class DebtOverviewViewholder extends RecyclerView.ViewHolder{
 
     private int chooseTextColor(int debtInCents){
         if (debtInCents < 0){
-            return Color.RED;
+            return context.getColor(R.color.red);
         }
         else if (debtInCents > 0){
-            return Color.GREEN;
+            return context.getColor(R.color.green);
         }
         else {
-            return Color.GRAY;
+            return context.getColor(R.color.gray);
         }
     }
 

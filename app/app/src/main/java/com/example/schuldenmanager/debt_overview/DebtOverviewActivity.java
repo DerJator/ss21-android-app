@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -55,4 +56,5 @@ public class DebtOverviewActivity extends AppCompatActivity implements DebtOverv
         intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
         startActivity(intent);
     }
+
 }

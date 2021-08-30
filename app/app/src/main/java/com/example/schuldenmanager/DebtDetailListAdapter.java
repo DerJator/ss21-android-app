@@ -38,7 +38,9 @@ public class DebtDetailListAdapter extends ArrayAdapter {
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-        LayoutInflater inflater = (LayoutInflater) getContext().getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        Context context = getContext();
+
+        LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         View customItem =inflater.inflate(R.layout.list_item_debt_detail_activity, parent, false);
 
         DebtEntry entry = data.get(position);
@@ -49,9 +51,9 @@ public class DebtDetailListAdapter extends ArrayAdapter {
 
         amountTV.setText( DebtEntry.getMoneyString(entry.amount, true) );
         if(entry.amount < 0){
-            amountTV.setTextColor(Color.RED);
+            amountTV.setTextColor(context.getColor(R.color.red));
         }else{
-            amountTV.setTextColor(Color.GREEN);
+            amountTV.setTextColor(context.getColor(R.color.green));
         }
         reasonTV.setText(entry.reason);
         DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
