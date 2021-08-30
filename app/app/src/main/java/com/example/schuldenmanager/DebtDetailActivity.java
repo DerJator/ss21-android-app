@@ -104,11 +104,11 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     private void updateUI() {
         TextView sumTV = findViewById(R.id.debt_detail_amount);
-        sumTV.setText(String.valueOf(getSum() / 100.0f));
+        sumTV.setText(DebtEntry.getMoneyString(getSum(), false));
         if(getSum() < 0){
-            sumTV.setTextColor(Color.RED);
+            sumTV.setTextColor(getColor(R.color.red));
         }else{
-            sumTV.setTextColor(Color.GREEN);
+            sumTV.setTextColor(getColor(R.color.green));
         }
         debtEntryArrayAdapter.notifyDataSetChanged();
     }

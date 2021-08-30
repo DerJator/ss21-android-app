@@ -28,4 +28,5 @@ public interface DebtEntryDAO {
 
     @Query("SELECT name, SUM(amount) AS sumOfDebts FROM debtentries GROUP BY name")
     List<NameSumContainer> getNamesAndSums();
+
 }
