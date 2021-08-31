@@ -1,0 +1,75 @@
+package com.example.schuldenmanager;
+
+import android.util.Log;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class Money {
+
+    //Convert integer amount in cent into String representing common syntax for money values
+    public static String getMoneyString( int amount, boolean withSign ){
+        String sign = "", zeroBuffer = "", decimalBuffer = "", centString = "", moneyString = "";
+        if(amount > 0) {
+            sign = "+";
+        } else if(amount < 0) {
+            sign = "-";
+            amount *= -1;
+        }
+        int euros = amount / 100, cents = amount % 100;
+        if( cents == 0 ){
+            zeroBuffer = "0";
+        } else if( cents < 10 ){
+            decimalBuffer = "0";
+        }
+        centString = decimalBuffer + cents + zeroBuffer;
+        if(withSign) moneyString += sign.toString();
+        moneyString += euros + "," + centString + "€";
+
+        return moneyString;
+    }
+
+
+    //Convert a String containing money value into an int value
+    public static int getAmountInCent( String moneyString ){
+        Pattern euroPattern = Pattern.compile("\\d+");
+        Pattern centPattern = Pattern.compile("(?<=[.,])\\d\\d");
+        Matcher euroMatcher = euroPattern.matcher(moneyString);
+        Matcher centMatcher = centPattern.matcher(moneyString);
+        String match = "";
+        int amount = 0;
+        if(euroMatcher.find()) {
+            match += euroMatcher.group();
+            Log.d("Check€", match);
+        }
+        if(centMatcher.find()) {
+            match += centMatcher.group();
+        } else {
+            match += "00";
+        }
+        Log.d("CheckCt", match);
+
+        return Integer.parseInt(match);
+    }
+
+
+
+    //Checks if String matches valid syntax of money
+    public static boolean isValid(String moneyString){
+        Pattern patternDecimal = Pattern.compile("\\d+([.,]\\d\\d)?");
+        Matcher matcher = patternDecimal.matcher(moneyString);
+        return matcher.matches();
+    }
+
+
+    //Trims String containing money value to only have two decimal digits
+    public static String trimMoneyString( String moneyString){
+        Pattern patternDecimal = Pattern.compile("\\d+([.,]\\d\\d)?");
+        Matcher matcher = patternDecimal.matcher(moneyString);
+        String trim = "";
+        if(matcher.find()){
+            trim += matcher.group();
+        }
+        return trim;
+    }
+}

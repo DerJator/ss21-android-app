@@ -9,6 +9,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.schuldenmanager.Money;
 import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.DebtEntry;
 
@@ -29,7 +30,7 @@ public class DebtOverviewViewholder extends RecyclerView.ViewHolder{
 
     public void setTextViews(String debtorName, int debtInCents){
         debtorNameView.setText(debtorName);
-        debtAmountView.setText( DebtEntry.getMoneyString(debtInCents, true) );
+        debtAmountView.setText( Money.getMoneyString(debtInCents, true) );
         debtAmountView.setTextColor(chooseTextColor(debtInCents));
     }
 
