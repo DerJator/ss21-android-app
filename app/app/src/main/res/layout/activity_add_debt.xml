@@ -106,7 +106,6 @@
             android:layout_weight="75"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
-            android:inputType="number"
             android:hint="@string/insert_debt_hint"
             android:gravity="end"
             android:id="@+id/add_debt_betrag_edit_text" />
@@ -116,7 +115,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="5"
             android:layout_marginHorizontal="5dp"
-            android:text="@string/cent" />
+            android:text="@string/euro" />
 
     </LinearLayout>
 
