@@ -70,13 +70,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         debtEntriesLV.setAdapter(debtEntryArrayAdapter);
         updateUI();
 
-        deleteBtn.setOnClickListener(v -> {
-            for(DebtEntry debtEntry : new ArrayList<>(debtEntries)){
-                dataManager.remove(debtEntry);
-            }
-            debtEntries.clear();
-            updateUI();
-        });
+        deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
 
         addBtn.setOnClickListener(v -> {
             Log.d("DebtDetailActivity", "Addbtn clicked");
@@ -88,6 +82,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         balanceButton.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)));
         debtOverviewButton.setOnClickListener(v -> startActivity(new Intent( this, DebtOverviewActivity.class)));
     }
+
 
     private String getName() {
         String retVal;
@@ -121,11 +116,30 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         return sum;
     }
 
+
+    //Deletes every item of this detail page (for this name)
+    private void onAllItemsDeleteButtonClicked() {
+        for(DebtEntry debtEntry : new ArrayList<>(debtEntries)){
+            dataManager.remove(debtEntry);
+        }
+        debtEntries.clear();
+        updateUI();
+        if( debtEntries.isEmpty() ) changeToOverview();
+    }
+
+
     @Override
-    public void onDeleteBtnClicked(int position) {
+    public void onSingleItemDeleteButtonClicked(int position) {
         DebtEntry remEntry = debtEntries.get(position);
         debtEntries.remove(position);
         dataManager.remove(remEntry);
         updateUI();
+        if( debtEntries.isEmpty() ) changeToOverview();
+    }
+
+
+    private void changeToOverview() {
+            Intent toOverview = new Intent(this, DebtOverviewActivity.class);
+            startActivity(toOverview);
     }
 }

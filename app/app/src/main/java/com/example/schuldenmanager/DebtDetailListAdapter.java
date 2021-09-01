@@ -2,7 +2,6 @@ package com.example.schuldenmanager;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Color;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,8 +21,9 @@ import java.util.ArrayList;
 
 public class DebtDetailListAdapter extends ArrayAdapter {
     public interface DebtEntryDeleteButtonListener{
-        void onDeleteBtnClicked(int position);
+        void onSingleItemDeleteButtonClicked(int position);
     }
+
     private DebtEntryDeleteButtonListener debtEntryDeleteButtonListener = null;
     private ArrayList<DebtEntry> data;
     public DebtDetailListAdapter(Activity activity, int xmlID, ArrayList<DebtEntry> data){
@@ -61,7 +61,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         deleteBtn.setOnClickListener(v -> {
             // TODO
             Log.d("DebtDetailListItem", "deletebtn clicked for position " + position);
-            debtEntryDeleteButtonListener.onDeleteBtnClicked(position);
+            debtEntryDeleteButtonListener.onSingleItemDeleteButtonClicked(position);
         });
         return customItem;
     }
