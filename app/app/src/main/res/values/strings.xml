@@ -21,7 +21,7 @@
     <string name="insert_debt_hint">Betrag eingeben in</string>
     <string name="insert_reason_hint">Grund eingeben</string>
     <string name="balance_info_description">Deine aktuelle Bilanz beträgt:</string>
-    <string name="money_input_error">Geldbetrag bitte als Eurobetrag eingeben!</string>
+    <string name="money_input_error">Bitte gültigen Eurobetrag eingeben!</string>
     <string name="empty_fields_error">Bitte alle Felder ausfüllen!</string>
     <string name="current_page">Aktuelle Seite</string>
 </resources>
