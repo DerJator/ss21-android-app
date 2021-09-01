@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/linearLayout">
+
+    <TextView
+        android:id="@+id/add_debt_ueberschrift"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:text="@string/schulden_hinzufuegen"
+        android:textSize="30sp"
+        android:textAlignment="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="100"
+        app:layout_constraintTop_toBottomOf="@id/add_debt_ueberschrift"
+        android:layout_margin="5dp"
+        android:id="@+id/linearLayout2">
+
+        <TextView
+            android:id="@+id/add_debt_toggle_text1"
+            android:text="@string/own_debts"
+            android:layout_weight="42"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/add_debt_toggle_btn"
+            android:layout_weight="15"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp" />
+
+        <TextView
+            android:id="@+id/add_debt_toggle_text2"
+            android:text="@string/others_debts"
+            android:gravity="end"
+            android:layout_weight="42"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="100"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout2"
+        android:layout_margin="5dp"
+        android:id="@+id/linearLayout3">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="20"
+            android:layout_marginHorizontal="5dp"
+            android:text="@string/name_glaeubiger"
+            android:id="@+id/add_debt_name_tv" />
+
+        <AutoCompleteTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="80"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:gravity="end"
+            android:hint="@string/insert_name_hint"
+            android:completionThreshold="1"
+            android:id="@+id/add_debt_name_view"
+            app:layout_constraintLeft_toRightOf="@id/add_debt_name_tv" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="100"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout3"
+        android:layout_margin="5dp"
+        android:id="@+id/linearLayout4">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="20"
+            android:layout_marginHorizontal="5dp"
+            android:text="@string/betrag_in_cent"
+            android:id="@+id/add_debt_betrag_tv" />
+
+        <EditText
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="75"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:hint="@string/insert_debt_hint"
+            android:gravity="end"
+            android:id="@+id/add_debt_betrag_edit_text" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="5"
+            android:layout_marginHorizontal="5dp"
+            android:text="@string/euro" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="100"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout4"
+        android:layout_margin="5dp"
+        android:id="@+id/linearLayout5">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="20"
+            android:layout_marginHorizontal="5dp"
+            android:id="@+id/add_debt_grund_tv"
+            android:text="@string/grund" />
+
+        <AutoCompleteTextView
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="80"
+            android:gravity="end"
+            android:hint="@string/insert_reason_hint"
+            android:id="@+id/add_debt_reason_view" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout5"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_margin="5dp"
+        android:id="@+id/linearLayout6">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
+            android:layout_gravity="center"
+            android:id="@+id/add_debt_datum_tv"
+            android:text="@string/datum" />
+
+
+        <DatePicker
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="85"
+            android:datePickerMode="spinner"
+            android:calendarViewShown="false"
+            android:id="@+id/date_picker"/>
+
+    </LinearLayout>
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:text="@string/hinzuf_gen"
+        android:textColor="@color/light_blue"
+        android:id="@+id/add_debt_add_this_debt_button"
+        app:layout_constraintBottom_toTopOf="@id/ad_button_bar"/>
+
+    <include
+        android:id="@+id/ad_button_bar"
+        layout="@layout/button_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
