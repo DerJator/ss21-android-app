@@ -99,8 +99,10 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     private void updateUI() {
         TextView sumTV = findViewById(R.id.debt_detail_amount);
-        sumTV.setText(Money.getMoneyString(getSum(), false));
-        if(getSum() < 0){
+        boolean allEuroValues = Money.checkIfAllEuro( debtEntries );
+        int sumOfDebt = getSum();
+        sumTV.setText(Money.getMoneyString(sumOfDebt, true, allEuroValues));
+        if(sumOfDebt < 0){
             sumTV.setTextColor(getColor(R.color.red));
         }else{
             sumTV.setTextColor(getColor(R.color.green));

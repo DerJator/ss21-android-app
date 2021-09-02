@@ -2,6 +2,7 @@ package com.example.schuldenmanager.debt_overview;
 
 import android.content.Context;
 import android.text.Layout;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.schuldenmanager.DebtDetailActivity;
 import com.example.schuldenmanager.MainActivity;
+import com.example.schuldenmanager.Money;
 import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.DebtEntry;
 import com.example.schuldenmanager.database.NameSumContainer;
@@ -42,9 +44,21 @@ public class DebtOverviewAdapter extends RecyclerView.Adapter<DebtOverviewViewho
     @Override
     public void onBindViewHolder(@NonNull DebtOverviewViewholder holder, int position) {
         NameSumContainer nameAndSum = namesAndDebtSums.get(position);
-        holder.setTextViews(nameAndSum.name, nameAndSum.sumOfDebts);
+        holder.setTextViews( nameAndSum.name, nameAndSum.sumOfDebts, checkIfAllEuroValues() );
         holder.setClickListener(debtOverviewActivity, nameAndSum.name);
     }
+
+    private boolean checkIfAllEuroValues() {
+        boolean allEuroValues = true;
+        for( NameSumContainer entry : namesAndDebtSums ){
+            if( entry.sumOfDebts % 100 != 0 ) {
+                allEuroValues = false;
+                break;
+            }
+        }
+        return allEuroValues;
+    }
+
 
     @Override
     public int getItemCount() {
