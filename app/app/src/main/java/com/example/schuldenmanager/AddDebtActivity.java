@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
@@ -65,6 +66,7 @@ public class AddDebtActivity extends AppCompatActivity {
         amountInput.setOnFocusChangeListener(
                 (v, hasFocus) -> { if(!hasFocus) checkCorrectMoneyInput(); }
         );
+        amountInput.setTextColor(Color.RED);
         ownOrOtherDebtSwitch.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
         );
@@ -195,8 +197,10 @@ public class AddDebtActivity extends AppCompatActivity {
     private void handleSwitchClick( TextView nameLabel, boolean isChecked ) {
         if(isChecked) {
             nameLabel.setText(R.string.name_schuldner);
+            amountInput.setTextColor(Color.GREEN);
         } else {
             nameLabel.setText(R.string.name_glaeubiger);
+            amountInput.setTextColor(Color.RED);
         }
     }
 
