@@ -12,15 +12,17 @@ public class Money {
 
     //Convert integer amount in cent into String representing common syntax for money values
     public static String getMoneyString( int amount, boolean withSign, boolean asEuro ){
-        String moneyString = "";
+        String sign = "",moneyString = "";
+        if (amount > 0) {
+            sign = "+";
+        } else if (amount < 0) {
+            sign = "-";
+            amount *= -1;
+        }
+        if (withSign) moneyString += sign;
+
         if(!asEuro) {
-            String sign = "", zeroBuffer = "", decimalBuffer = "", centString = "";
-            if (amount > 0) {
-                sign = "+";
-            } else if (amount < 0) {
-                sign = "-";
-                amount *= -1;
-            }
+            String zeroBuffer = "", decimalBuffer = "", centString = "";
             int euros = amount / 100, cents = amount % 100;
             if (cents == 0) {
                 zeroBuffer = "0";
@@ -28,10 +30,9 @@ public class Money {
                 decimalBuffer = "0";
             }
             centString = decimalBuffer + cents + zeroBuffer;
-            if (withSign) moneyString += sign.toString();
             moneyString += euros + "," + centString + "€";
         } else {
-            moneyString = amount / 100 + "€";
+            moneyString += amount / 100 + "€";
         }
         return moneyString;
     }
