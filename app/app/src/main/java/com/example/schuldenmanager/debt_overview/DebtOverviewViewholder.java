@@ -28,9 +28,9 @@ public class DebtOverviewViewholder extends RecyclerView.ViewHolder{
         context = applicationContext;
     }
 
-    public void setTextViews(String debtorName, int debtInCents){
+    public void setTextViews(String debtorName, int debtInCents, boolean allEuroValues){
         debtorNameView.setText(debtorName);
-        debtAmountView.setText( Money.getMoneyString(debtInCents, true) );
+        debtAmountView.setText( Money.getMoneyString(debtInCents, true, allEuroValues) );
         debtAmountView.setTextColor(chooseTextColor(debtInCents));
     }
 

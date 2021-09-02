@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
             balanceAmount.setTextColor( getColor( R.color.gray ));
         }
 
-        balanceAmount.setText( Money.getMoneyString(balance, true) );
+        balanceAmount.setText( Money.getMoneyString(balance, true, false) );
     }
 
     private void initDataManager() {
