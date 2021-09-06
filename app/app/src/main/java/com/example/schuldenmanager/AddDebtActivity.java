@@ -17,6 +17,7 @@ import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -33,11 +34,15 @@ import java.util.regex.Pattern;
 public class AddDebtActivity extends AppCompatActivity {
 
     private String name = "";
+    private boolean datePickerVisible = false;
     private Date debtDate;
+    private Date deadline;
+    private Calendar calendar;
     private TextView nameLabel;
     private AutoCompleteTextView nameInput;
     private EditText amountInput;
     private AutoCompleteTextView reasonInput;
+    private LinearLayout dateLayout;
     private DatePicker datePicker;
     private Button addNewDebtButton;
     private SwitchCompat ownOrOtherDebtSwitch;
@@ -45,6 +50,7 @@ public class AddDebtActivity extends AppCompatActivity {
     private Button navToAddButton;
     private Button navToMainButton;
     private Button navToOverviewButton;
+    private Button addDeadlineButton;
 
     private final DataManager dataManager = MainActivity.dataManager;
 
@@ -60,13 +66,16 @@ public class AddDebtActivity extends AppCompatActivity {
     private void initUI() {
         getUIObjects();
         handleIntentExtra();
-        setupCalendar( datePicker );
+        calendar = Calendar.getInstance();
+        debtDate = calendar.getTime();
+        deadline = DataManager.NULL_DATE; //Initialise with NULL_DATE to avoid null object reference
         setupAutocompletion();
+
         amountInput.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL );
         amountInput.setOnFocusChangeListener(
                 (v, hasFocus) -> { if(!hasFocus) checkCorrectMoneyInput(); }
         );
-        amountInput.setTextColor(Color.RED);
+        amountInput.setTextColor(getColor(R.color.red));
         ownOrOtherDebtSwitch.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
         );
@@ -85,6 +94,26 @@ public class AddDebtActivity extends AppCompatActivity {
         navToAddButton.setOnClickListener(v -> {
             Toast.makeText(this, R.string.current_page, Toast.LENGTH_SHORT).show();
         });
+        addDeadlineButton.setOnClickListener(v -> toggleDeadlineView());
+        datePicker.setMinDate(debtDate.getTime());
+        datePicker.setOnDateChangedListener(
+                (view, year, month, day) -> { deadline = new Date(year - 1900, month, day); }
+        );
+
+    }
+
+    private void toggleDeadlineView() {
+        if( datePickerVisible ){
+            addDeadlineButton.setText(R.string.add_deadline);
+            dateLayout.setVisibility(View.INVISIBLE);
+            deadline = DataManager.NULL_DATE;
+        } else {
+            addDeadlineButton.setText(R.string.remove_deadline);
+            dateLayout.setVisibility(View.VISIBLE);
+            datePicker.updateDate(debtDate.getYear(), debtDate.getMonth(), debtDate.getDay());
+            deadline = debtDate;
+        }
+        datePickerVisible = !datePickerVisible;
     }
 
 
@@ -106,11 +135,13 @@ public class AddDebtActivity extends AppCompatActivity {
         amountInput = findViewById(R.id.add_debt_betrag_edit_text);
         reasonInput = findViewById(R.id.add_debt_reason_view);
         editTexts = new EditText[]{nameInput, amountInput, reasonInput};
+        dateLayout = findViewById(R.id.linearLayoutDate);
         datePicker = findViewById(R.id.date_picker);
         addNewDebtButton = findViewById(R.id.add_debt_add_this_debt_button);
         navToAddButton = findViewById(R.id.add_debt_button);
         navToMainButton = findViewById(R.id.balance_button);
         navToOverviewButton = findViewById(R.id.overview_button);
+        addDeadlineButton = findViewById(R.id.add_deadline_button);
     }
 
 
@@ -174,7 +205,8 @@ public class AddDebtActivity extends AppCompatActivity {
         int amount = Money.getAmountInCent(moneyString);
         String reason = reasonInput.getText().toString();
         name = nameInput.getText().toString();
-        DebtEntry newDebt = new DebtEntry(sign * amount, reason, debtDate, name);
+
+        DebtEntry newDebt = new DebtEntry(sign * amount, reason, debtDate, name, deadline);
         dataManager.add(newDebt);
 
         return true;
@@ -202,17 +234,6 @@ public class AddDebtActivity extends AppCompatActivity {
             nameLabel.setText(R.string.name_glaeubiger);
             amountInput.setTextColor( getColor(R.color.red) );
         }
-    }
-
-
-    //Set up calendar
-    private void setupCalendar(DatePicker picker ){
-        Calendar calendar = Calendar.getInstance();
-        debtDate = calendar.getTime();
-        picker.setMaxDate(debtDate.getTime());
-        picker.setOnDateChangedListener(
-                (view, year, month, day) -> { debtDate = new Date(year - 1900, month, day); }
-        );
     }
 
 

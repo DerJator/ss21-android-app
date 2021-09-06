@@ -24,4 +24,7 @@
     <string name="money_input_error">Bitte gültigen Eurobetrag eingeben!</string>
     <string name="empty_fields_error">Bitte alle Felder ausfüllen!</string>
     <string name="current_page">Aktuelle Seite</string>
+    <string name="deadline">Deadline</string>
+    <string name="add_deadline">Deadline hinzufügen</string>
+    <string name="remove_deadline">Deadline entfernen</string>
 </resources>

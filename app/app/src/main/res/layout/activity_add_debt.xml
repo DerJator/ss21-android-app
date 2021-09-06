@@ -146,14 +146,37 @@
             android:id="@+id/add_debt_reason_view" />
 
     </LinearLayout>
+    <LinearLayout
+        android:id="@+id/linearLayout6"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="100"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout5"
+        >
+        <Button
+            android:id="@+id/add_deadline_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="40"
+            android:layout_margin="10dp"
+
+            android:text="@string/add_deadline"
+            android:textColor="@color/light_blue"
+
+            app:layout_constraintTop_toBottomOf="@id/linearLayout5"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/linearLayout5"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout6"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_margin="5dp"
-        android:id="@+id/linearLayout6">
+        android:visibility="invisible"
+        android:id="@+id/linearLayoutDate">
 
         <TextView
             android:layout_width="wrap_content"
@@ -161,7 +184,7 @@
             android:layout_marginHorizontal="5dp"
             android:layout_gravity="center"
             android:id="@+id/add_debt_datum_tv"
-            android:text="@string/datum" />
+            android:text="@string/deadline" />
 
 
         <DatePicker
