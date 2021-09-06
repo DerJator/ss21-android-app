@@ -1,12 +1,15 @@
 package com.example.schuldenmanager.database;
 
 import android.content.Context;
+import android.util.Log;
 
 import androidx.room.Room;
 
 import java.util.ArrayList;
+import java.util.Date;
 
 public class DataManager {
+    public final static Date NULL_DATE = new Date(0);
     private ArrayList<DebtEntry> data;
     // TODO: Datenbank
 

@@ -27,11 +27,15 @@ public class DebtEntry {
     @ColumnInfo(name = "name")
     public final String name;
 
-    public DebtEntry(int amount, String reason, Date date, String name){
+    @ColumnInfo(name = "deadline")
+    public final Date deadline;
+
+    public DebtEntry(int amount, String reason, Date date, String name, Date deadline){
         this.amount = amount;
         this.date = date;
         this.reason = reason;
         this.name = name;
+        this.deadline = deadline;
         uuid = UUID.randomUUID();
     }
 }
