@@ -197,10 +197,10 @@ public class AddDebtActivity extends AppCompatActivity {
     private void handleSwitchClick( TextView nameLabel, boolean isChecked ) {
         if(isChecked) {
             nameLabel.setText(R.string.name_schuldner);
-            amountInput.setTextColor(Color.GREEN);
+            amountInput.setTextColor( getColor(R.color.green) );
         } else {
             nameLabel.setText(R.string.name_glaeubiger);
-            amountInput.setTextColor(Color.RED);
+            amountInput.setTextColor( getColor(R.color.red) );
         }
     }
 
