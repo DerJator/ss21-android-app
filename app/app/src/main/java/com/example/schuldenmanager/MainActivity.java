@@ -1,6 +1,7 @@
 package com.example.schuldenmanager;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentContainerView;
 
 import android.content.Context;
 import android.content.Intent;
@@ -15,50 +16,41 @@ import android.widget.Toast;
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
 import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
+import com.example.schuldenmanager.fragments.BalanceFragment;
 
 public class MainActivity extends AppCompatActivity {
 
     public static DataManager dataManager;
-    TextView balanceAmount;
+    FragmentContainerView fragmentContainer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
         initUI();
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .setReorderingAllowed(true)
+                    .add(R.id.main_fragment_container, BalanceFragment.class, null)
+                    .commit();
+        }
+
         initDataManager();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        refreshBalance();
     }
 
-    private void refreshBalance() {
-        int balance = 0;
-        for(DebtEntry entry: dataManager.getData()) {
-            balance += entry.amount;
-        }
-
-        if(balance < 0) {
-            balanceAmount.setTextColor(getColor(R.color.red));
-        } else if (balance > 0) {
-            balanceAmount.setTextColor( getColor( R.color.green ));
-        } else {
-            balanceAmount.setTextColor( getColor( R.color.gray ));
-        }
-
-        balanceAmount.setText( Money.getMoneyString(balance, true, false) );
-    }
 
     private void initDataManager() {
         dataManager = new DataManager(getApplicationContext());
     }
 
     private void initUI() {
-        balanceAmount = findViewById(R.id. balance_amount);
+        fragmentContainer = findViewById(R.id.main_fragment_container);
+
         Button mainToAdd = findViewById(R.id.add_debt_button);
         mainToAdd.setOnClickListener(v -> {
             Intent i = new Intent(MainActivity.this, AddDebtActivity.class);
