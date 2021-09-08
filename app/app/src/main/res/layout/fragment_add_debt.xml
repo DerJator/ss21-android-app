@@ -199,18 +199,14 @@
 
     <Button
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         android:layout_margin="5dp"
+        android:layout_height="wrap_content"
+
         android:text="@string/hinzuf_gen"
         android:textColor="@color/light_blue"
         android:id="@+id/add_debt_add_this_debt_button"
-        app:layout_constraintBottom_toTopOf="@id/ad_button_bar"/>
-
-    <include
-        android:id="@+id/ad_button_bar"
-        layout="@layout/button_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"/>
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

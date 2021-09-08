@@ -1,6 +1,5 @@
 package com.example.schuldenmanager.fragments;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,7 +21,7 @@ public class BalanceFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        layout = inflater.inflate(R.layout.balance_fragment, null);
+        layout = inflater.inflate(R.layout.fragment_balance, null);
         initUI();
         return layout;
     }

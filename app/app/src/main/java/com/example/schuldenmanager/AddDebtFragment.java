@@ -2,16 +2,14 @@ package com.example.schuldenmanager;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
+import androidx.fragment.app.Fragment;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.text.Editable;
 import android.text.InputType;
-import android.text.TextWatcher;
-import android.util.Log;
-import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -23,16 +21,14 @@ import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
-import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-public class AddDebtActivity extends AppCompatActivity {
+public class AddDebtFragment extends Fragment {
 
+    private View layout;
     private String name = "";
     private boolean datePickerVisible = false;
     private Date debtDate;
@@ -56,16 +52,17 @@ public class AddDebtActivity extends AppCompatActivity {
 
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_add_debt);
+        layout = inflater.inflate(R.layout.fragment_add_debt, null);
         initUI();
+        return layout;
     }
 
 
     private void initUI() {
         getUIObjects();
-        handleIntentExtra();
+        //handleIntentExtra();
         calendar = Calendar.getInstance();
         debtDate = calendar.getTime();
         deadline = DataManager.NULL_DATE; //Initialise with NULL_DATE to avoid null object reference
@@ -75,15 +72,15 @@ public class AddDebtActivity extends AppCompatActivity {
         amountInput.setOnFocusChangeListener(
                 (v, hasFocus) -> { if(!hasFocus) checkCorrectMoneyInput(); }
         );
-        amountInput.setTextColor(getColor(R.color.red));
+        amountInput.setTextColor(getResources().getColor(R.color.red));
         ownOrOtherDebtSwitch.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
         );
         addNewDebtButton.setOnClickListener(v -> {
             boolean formsFilled = evalInput();
-            if( formsFilled ) { setupIntent(); };
+            //if( formsFilled ) { MainActivity.setupIntent(name); };
         });
-        navToMainButton.setOnClickListener(v -> {
+        /*navToMainButton.setOnClickListener(v -> {
             Intent i = new Intent(AddDebtActivity.this, MainActivity.class);
             startActivity(i);
         });
@@ -93,7 +90,7 @@ public class AddDebtActivity extends AppCompatActivity {
         });
         navToAddButton.setOnClickListener(v -> {
             Toast.makeText(this, R.string.current_page, Toast.LENGTH_SHORT).show();
-        });
+        });*/
         addDeadlineButton.setOnClickListener(v -> toggleDeadlineView());
         datePicker.setMinDate(debtDate.getTime());
         datePicker.setOnDateChangedListener(
@@ -129,19 +126,19 @@ public class AddDebtActivity extends AppCompatActivity {
 
     //UI objects are saved in variables
     private void getUIObjects() {
-        ownOrOtherDebtSwitch = findViewById(R.id.add_debt_toggle_btn);
-        nameLabel = findViewById(R.id.add_debt_name_tv);
-        nameInput = findViewById(R.id.add_debt_name_view);
-        amountInput = findViewById(R.id.add_debt_betrag_edit_text);
-        reasonInput = findViewById(R.id.add_debt_reason_view);
+        ownOrOtherDebtSwitch = layout.findViewById(R.id.add_debt_toggle_btn);
+        nameLabel = layout.findViewById(R.id.add_debt_name_tv);
+        nameInput = layout.findViewById(R.id.add_debt_name_view);
+        amountInput = layout.findViewById(R.id.add_debt_betrag_edit_text);
+        reasonInput = layout.findViewById(R.id.add_debt_reason_view);
         editTexts = new EditText[]{nameInput, amountInput, reasonInput};
-        dateLayout = findViewById(R.id.linearLayoutDate);
-        datePicker = findViewById(R.id.date_picker);
-        addNewDebtButton = findViewById(R.id.add_debt_add_this_debt_button);
-        navToAddButton = findViewById(R.id.add_debt_button);
-        navToMainButton = findViewById(R.id.balance_button);
-        navToOverviewButton = findViewById(R.id.overview_button);
-        addDeadlineButton = findViewById(R.id.add_deadline_button);
+        dateLayout = layout.findViewById(R.id.linearLayoutDate);
+        datePicker = layout.findViewById(R.id.date_picker);
+        addNewDebtButton = layout.findViewById(R.id.add_debt_add_this_debt_button);
+        //navToAddButton = findViewById(R.id.add_debt_button);
+        //navToMainButton = findViewById(R.id.balance_button);
+        //navToOverviewButton = findViewById(R.id.overview_button);
+        addDeadlineButton = layout.findViewById(R.id.add_deadline_button);
     }
 
 
@@ -160,30 +157,23 @@ public class AddDebtActivity extends AppCompatActivity {
                 oldDebtReasons.add( currReason );
             }
         }
-        ArrayAdapter<String> namesAdapter = new ArrayAdapter<>(this, R.layout.support_simple_spinner_dropdown_item, debtorCreditorNames);
+        ArrayAdapter<String> namesAdapter = new ArrayAdapter<String>(getActivity(), R.layout.support_simple_spinner_dropdown_item, debtorCreditorNames );
         nameInput.setAdapter( namesAdapter );
-        ArrayAdapter<String> reasonsAdapter = new ArrayAdapter<>(this, R.layout.support_simple_spinner_dropdown_item, oldDebtReasons);
+        ArrayAdapter<String> reasonsAdapter = new ArrayAdapter<String>(getActivity(), R.layout.support_simple_spinner_dropdown_item, oldDebtReasons);
         reasonInput.setAdapter( reasonsAdapter );
     }
 
 
     //Fill in name if previous activity knows it already
-    private void handleIntentExtra() {
+    /*private void handleIntentExtra() {
         Intent intent = getIntent();
         if(intent.getExtras() != null){
             Bundle extras = intent.getExtras();
             name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
             nameInput.setText(name);
         }
-    }
+    }*/
 
-
-    //Sets up intent and starts next Activity
-    private void setupIntent() {
-        Intent i = new Intent(AddDebtActivity.this, DebtDetailActivity.class);
-        i.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
-        startActivity(i);
-    }
 
 
     //Reads inputs of input fields. If none are empty, create DebtEntry.
@@ -216,10 +206,10 @@ public class AddDebtActivity extends AppCompatActivity {
     public void giveErrorToast(ErrorType error) {
         switch(error){
             case WRONG_MONEY:
-                Toast.makeText(getApplicationContext(), R.string.money_input_error, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), R.string.money_input_error, Toast.LENGTH_SHORT).show();
                 break;
             case EMPTY_FIELDS:
-                Toast.makeText(getApplicationContext(), R.string.empty_fields_error, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), R.string.empty_fields_error, Toast.LENGTH_SHORT).show();
                 break;
         }
     }
@@ -229,10 +219,10 @@ public class AddDebtActivity extends AppCompatActivity {
     private void handleSwitchClick( TextView nameLabel, boolean isChecked ) {
         if(isChecked) {
             nameLabel.setText(R.string.name_schuldner);
-            amountInput.setTextColor( getColor(R.color.green) );
+            amountInput.setTextColor( getResources().getColor(R.color.green) );
         } else {
             nameLabel.setText(R.string.name_glaeubiger);
-            amountInput.setTextColor( getColor(R.color.red) );
+            amountInput.setTextColor( getResources().getColor(R.color.red) );
         }
     }
 

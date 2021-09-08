@@ -3,7 +3,6 @@ package com.example.schuldenmanager;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -13,7 +12,7 @@ import android.widget.TextView;
 
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
-import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
+import com.example.schuldenmanager.debt_overview.DebtOverviewFragment;
 
 import java.util.ArrayList;
 
@@ -74,13 +73,13 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
         addBtn.setOnClickListener(v -> {
             Log.d("DebtDetailActivity", "Addbtn clicked");
-            Intent i = new Intent(DebtDetailActivity.this, AddDebtActivity.class);
+            Intent i = new Intent(DebtDetailActivity.this, AddDebtFragment.class);
             i.putExtra(ADD_DEBT_EXTRA_KEY, name);
             startActivity(i);
         });
 
         balanceButton.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)));
-        debtOverviewButton.setOnClickListener(v -> startActivity(new Intent( this, DebtOverviewActivity.class)));
+        debtOverviewButton.setOnClickListener(v -> startActivity(new Intent( this, MainActivity.class)));
     }
 
 
@@ -141,7 +140,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
 
     private void changeToOverview() {
-            Intent toOverview = new Intent(this, DebtOverviewActivity.class);
+            Intent toOverview = new Intent(this, MainActivity.class);
             startActivity(toOverview);
     }
 }
