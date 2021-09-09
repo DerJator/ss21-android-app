@@ -3,17 +3,18 @@ package com.example.schuldenmanager;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
-import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
+import com.example.schuldenmanager.debt_overview.DebtOverviewFragment;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 
@@ -59,9 +60,9 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         TextView nameTV = findViewById(R.id.debt_detail_name);
         ImageButton deleteBtn = findViewById(R.id.debt_detail_delete_btn);
         ListView debtEntriesLV = findViewById(R.id.debt_detail_list_view);
-        Button addBtn = findViewById(R.id.add_debt_button);
-        Button balanceButton = findViewById(R.id.balance_button);
-        Button debtOverviewButton = findViewById(R.id.overview_button);
+        FloatingActionButton backButton = findViewById(R.id.back_button);
+        FloatingActionButton settlementButton = findViewById(R.id.settlement_button);
+        FloatingActionButton addToThisNameButton = findViewById(R.id.add_to_this_name_button);
 
         nameTV.setText(name);
 
@@ -71,16 +72,10 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         updateUI();
 
         deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
-
-        addBtn.setOnClickListener(v -> {
-            Log.d("DebtDetailActivity", "Addbtn clicked");
-            Intent i = new Intent(DebtDetailActivity.this, AddDebtActivity.class);
-            i.putExtra(ADD_DEBT_EXTRA_KEY, name);
-            startActivity(i);
-        });
-
-        balanceButton.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)));
-        debtOverviewButton.setOnClickListener(v -> startActivity(new Intent( this, DebtOverviewActivity.class)));
+        addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN) );
+        backButton.setOnClickListener(v -> initIntentToScreen(MainActivity.OVERVIEW_SCREEN) );
+        settlementButton.setOnClickListener(v -> {
+            Toast.makeText(this, "Hier Verrechnen adden", Toast.LENGTH_SHORT).show();});
     }
 
 
@@ -126,7 +121,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         }
         debtEntries.clear();
         updateUI();
-        if( debtEntries.isEmpty() ) changeToOverview();
+        if( debtEntries.isEmpty() ) initIntentToScreen(MainActivity.OVERVIEW_SCREEN);
     }
 
 
@@ -136,12 +131,15 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         debtEntries.remove(position);
         dataManager.remove(remEntry);
         updateUI();
-        if( debtEntries.isEmpty() ) changeToOverview();
+        if( debtEntries.isEmpty() ) initIntentToScreen(MainActivity.OVERVIEW_SCREEN);
     }
 
 
-    private void changeToOverview() {
-            Intent toOverview = new Intent(this, DebtOverviewActivity.class);
-            startActivity(toOverview);
+    //Initiates and starts Intent to a certain Fragment of the MainActivity
+    private void initIntentToScreen( int screenId ) {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.putExtra(ADD_DEBT_EXTRA_KEY, name);
+            intent.putExtra(MainActivity.SCREEN_KEY, screenId);
+            startActivity(intent);
     }
 }

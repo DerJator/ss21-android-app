@@ -14,5 +14,5 @@
         android:id="@+id/debtOverviewActivity"
         android:name="com.example.schuldenmanager.debt_overview.DebtOverviewActivity"
         android:label="activity_debt_overview"
-        tools:layout="@layout/activity_debt_overview" />
+        tools:layout="@layout/fragment_debt_overview" />
 </navigation>

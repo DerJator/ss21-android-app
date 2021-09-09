@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".debt_overview.DebtOverviewActivity">
+    tools:context=".debt_overview.DebtOverviewFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,11 +20,5 @@
 
     </LinearLayout>
 
-    <include
-        android:id="@+id/main_button_bar"
-        layout="@layout/button_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
