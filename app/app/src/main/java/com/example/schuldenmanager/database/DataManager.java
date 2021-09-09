@@ -5,6 +5,9 @@ import android.util.Log;
 
 import androidx.room.Room;
 
+import net.sqlcipher.database.SQLiteDatabase;
+import net.sqlcipher.database.SupportFactory;
+
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -23,10 +26,16 @@ public class DataManager {
     }
 
     private void initDatabase(Context context) {
+        // creates a encrypted database
+        SupportFactory supportFactory = new SupportFactory(
+                SQLiteDatabase.getBytes("XHierWäreDasPasswortX".toCharArray())
+        );
         DebtEntryDatabase db = Room.databaseBuilder(context,
                 DebtEntryDatabase.class,
                 "debt-entry-database")
-                .allowMainThreadQueries().build();
+                .allowMainThreadQueries()
+                .openHelperFactory(supportFactory)
+                .build();
 
         debtEntryDAO = db.debtEntryDAO();
         data = new ArrayList<>(debtEntryDAO.getAll());
