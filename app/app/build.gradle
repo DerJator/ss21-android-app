@@ -43,4 +43,6 @@ dependencies {
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
 
+    implementation "net.zetetic:android-database-sqlcipher:4.4.3"
+
 }
