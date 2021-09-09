@@ -9,9 +9,20 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Schuldenmanager">
-        <activity android:name=".AddDebtFragment"></activity>
-        <activity android:name=".DebtDetailActivity"></activity>
-        <activity android:name=".debt_overview.DebtOverviewActivity"></activity>
+
+        <receiver android:name=".Widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <activity android:name=".AddDebtFragment" />
+        <activity android:name=".DebtDetailActivity" />
+        <activity android:name=".debt_overview.DebtOverviewActivity" />
         <activity android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

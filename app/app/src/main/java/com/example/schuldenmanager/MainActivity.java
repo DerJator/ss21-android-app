@@ -83,6 +83,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             if(screenId == ADD_DEBT_SCREEN){
             }
             pager.setCurrentItem( screenId, false );
+            Log.d("MainActivity", "handleIntentExtra called");
         }
     }
 
