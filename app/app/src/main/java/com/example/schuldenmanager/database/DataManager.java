@@ -43,18 +43,18 @@ public class DataManager {
     }
 
     public void add(DebtEntry newDebt){
-        data.add(newDebt);
-        sortData();
         new Thread(() -> {
             debtEntryDAO.insert(newDebt);
         }).start();
+        data.add(newDebt);
+        sortData();
     }
 
     public void remove(DebtEntry remDebt){
-        data.remove(remDebt);
         new Thread(() -> {
             debtEntryDAO.delete(remDebt);
         }).start();
+        data.remove(remDebt);
     }
 
     public ArrayList<DebtEntry> getData(){
