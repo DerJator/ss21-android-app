@@ -1,24 +1,17 @@
 package com.example.schuldenmanager.debt_overview;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.Toast;
 
-import com.example.schuldenmanager.AddDebtFragment;
 import com.example.schuldenmanager.DebtDetailActivity;
-import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 
 
@@ -35,7 +28,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        layout = inflater.inflate(R.layout.activity_debt_overview, null);
+        layout = inflater.inflate(R.layout.fragment_debt_overview, null);
         initUI();
         return layout;
     }
