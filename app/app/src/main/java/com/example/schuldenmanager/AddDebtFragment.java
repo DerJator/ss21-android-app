@@ -43,9 +43,6 @@ public class AddDebtFragment extends Fragment {
     private Button addNewDebtButton;
     private SwitchCompat ownOrOtherDebtSwitch;
     private EditText[] editTexts;
-    private Button navToAddButton;
-    private Button navToMainButton;
-    private Button navToOverviewButton;
     private Button addDeadlineButton;
 
     private final DataManager dataManager = MainActivity.dataManager;
@@ -72,31 +69,23 @@ public class AddDebtFragment extends Fragment {
         amountInput.setOnFocusChangeListener(
                 (v, hasFocus) -> { if(!hasFocus) checkCorrectMoneyInput(); }
         );
-        amountInput.setTextColor(getResources().getColor(R.color.red));
+        amountInput.setTextColor( getResources().getColor(R.color.red) );
         ownOrOtherDebtSwitch.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
         );
-        addNewDebtButton.setOnClickListener(v -> {
-            boolean formsFilled = evalInput();
-            //if( formsFilled ) { MainActivity.setupIntent(name); };
-        });
-        /*navToMainButton.setOnClickListener(v -> {
-            Intent i = new Intent(AddDebtActivity.this, MainActivity.class);
-            startActivity(i);
-        });
-        navToOverviewButton.setOnClickListener(v -> {
-            Intent i = new Intent(AddDebtActivity.this, DebtOverviewActivity.class);
-            startActivity(i);
-        });
-        navToAddButton.setOnClickListener(v -> {
-            Toast.makeText(this, R.string.current_page, Toast.LENGTH_SHORT).show();
-        });*/
-        addDeadlineButton.setOnClickListener(v -> toggleDeadlineView());
+        addNewDebtButton.setOnClickListener( v -> {if( evalInput() ) setupIntent();} );
+        addDeadlineButton.setOnClickListener( v -> toggleDeadlineView() );
         datePicker.setMinDate(debtDate.getTime());
         datePicker.setOnDateChangedListener(
                 (view, year, month, day) -> { deadline = new Date(year - 1900, month, day); }
         );
 
+    }
+
+    private void setupIntent() {
+        Intent intent = new Intent( getActivity(), DebtDetailActivity.class );
+        intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
+        startActivity(intent);
     }
 
     private void toggleDeadlineView() {
@@ -135,9 +124,6 @@ public class AddDebtFragment extends Fragment {
         dateLayout = layout.findViewById(R.id.linearLayoutDate);
         datePicker = layout.findViewById(R.id.date_picker);
         addNewDebtButton = layout.findViewById(R.id.add_debt_add_this_debt_button);
-        //navToAddButton = findViewById(R.id.add_debt_button);
-        //navToMainButton = findViewById(R.id.balance_button);
-        //navToOverviewButton = findViewById(R.id.overview_button);
         addDeadlineButton = layout.findViewById(R.id.add_deadline_button);
     }
 

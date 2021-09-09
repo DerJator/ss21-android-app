@@ -36,7 +36,6 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         layout = inflater.inflate(R.layout.activity_debt_overview, null);
-        Log.d("DEBUG", "In onCreateView");
         initUI();
         return layout;
     }

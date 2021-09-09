@@ -76,7 +76,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     //Sets up intent and starts next Activity
     public void setupIntent( String name ) {
         Intent i = new Intent(this, DebtDetailActivity.class);
-        i.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
+
         startActivity(i);
     }
 
