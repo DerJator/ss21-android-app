@@ -59,7 +59,7 @@ public class AddDebtFragment extends Fragment {
 
     private void initUI() {
         getUIObjects();
-        //handleIntentExtra();
+        handleIntentExtra();
         calendar = Calendar.getInstance();
         debtDate = calendar.getTime();
         deadline = DataManager.NULL_DATE; //Initialise with NULL_DATE to avoid null object reference
@@ -80,6 +80,16 @@ public class AddDebtFragment extends Fragment {
                 (view, year, month, day) -> { deadline = new Date(year - 1900, month, day); }
         );
 
+    }
+
+    private void handleIntentExtra() {
+        Bundle extras = getActivity().getIntent().getExtras();
+        if(extras != null){
+            if(extras.containsKey(DebtDetailActivity.ADD_DEBT_EXTRA_KEY)) {
+                name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
+                nameInput.setText(name);
+            }
+        }
     }
 
     private void setupIntent() {
@@ -148,18 +158,6 @@ public class AddDebtFragment extends Fragment {
         ArrayAdapter<String> reasonsAdapter = new ArrayAdapter<String>(getActivity(), R.layout.support_simple_spinner_dropdown_item, oldDebtReasons);
         reasonInput.setAdapter( reasonsAdapter );
     }
-
-
-    //Fill in name if previous activity knows it already
-    /*private void handleIntentExtra() {
-        Intent intent = getIntent();
-        if(intent.getExtras() != null){
-            Bundle extras = intent.getExtras();
-            name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
-            nameInput.setText(name);
-        }
-    }*/
-
 
 
     //Reads inputs of input fields. If none are empty, create DebtEntry.

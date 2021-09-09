@@ -25,11 +25,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     public static DataManager dataManager;
+    public static final String SCREEN_KEY = "ScreenChoice";
+    public static final int ADD_DEBT_SCREEN = 0;
+    public static final int BALANCE_SCREEN = 1;
+    public static final int OVERVIEW_SCREEN = 2;
+
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
-    private static final int ADD_DEBT_SCREEN = 0;
-    private static final int BALANCE_SCREEN = 1;
-    private static final int OVERVIEW_SCREEN = 2;
     private static int currentPage;
     private FragmentStateAdapter pagerAdapter;
 
@@ -38,8 +40,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         initUI();
-
-
+        handleIntentExtra();
         initDataManager();
     }
 
@@ -73,11 +74,16 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
 
-    //Sets up intent and starts next Activity
-    public void setupIntent( String name ) {
-        Intent i = new Intent(this, DebtDetailActivity.class);
-
-        startActivity(i);
+    //Fill in name if previous activity knows it already
+    private void handleIntentExtra() {
+        Intent intent = getIntent();
+        if(intent.getExtras() != null){
+            Bundle extras = intent.getExtras();
+            int screenId = (int) extras.get(SCREEN_KEY);
+            if(screenId == ADD_DEBT_SCREEN){
+            }
+            pager.setCurrentItem( screenId, false );
+        }
     }
 
 
