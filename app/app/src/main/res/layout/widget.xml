@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center">
+
+        <TextView
+            android:id="@+id/widget_latest_deadline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/latest_deadline"
+            android:gravity="center"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="5dp"
+        android:weightSum="10">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:id="@+id/widget_amount"
+            android:layout_weight="4"
+            android:gravity="end"
+            android:layout_marginHorizontal="5dp"
+            android:paddingRight="20dp"
+            android:textSize="25sp"/>
+
+        <LinearLayout
+            android:id="@+id/widget_vertical_layout"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="4"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/widget_name"
+                android:gravity="start"
+                android:textSize="20sp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:id="@+id/widget_reason"/>
+
+        </LinearLayout>
+
+        <Button
+            android:layout_width="0dp"
+            android:text="+"
+            android:layout_height="match_parent"
+            android:id="@+id/widget_add_btn"
+            android:layout_weight="2"/>
+
+    </LinearLayout>
+
+</LinearLayout>
