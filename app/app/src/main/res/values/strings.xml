@@ -27,4 +27,5 @@
     <string name="deadline">Deadline</string>
     <string name="add_deadline">Deadline hinzufügen</string>
     <string name="remove_deadline">Deadline entfernen</string>
+    <string name="add_per_bluetooth_button">Per Bluetooth empfangen</string>
 </resources>
