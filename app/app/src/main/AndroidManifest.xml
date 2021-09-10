@@ -9,7 +9,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Schuldenmanager">
-        <activity android:name=".AddDebtFragment"></activity>
+        <activity android:name=".fragments.AddDebtFragment"></activity>
         <activity android:name=".DebtDetailActivity"></activity>
         <activity android:name=".debt_overview.DebtOverviewActivity"></activity>
         <activity android:name=".MainActivity">
