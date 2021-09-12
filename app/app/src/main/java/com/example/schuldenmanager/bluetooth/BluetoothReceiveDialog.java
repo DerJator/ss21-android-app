@@ -1,7 +1,9 @@
 package com.example.schuldenmanager.bluetooth;
 
 import android.app.Activity;
+import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Point;
 import android.view.Display;
 import android.view.Gravity;
@@ -9,12 +11,16 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
+import android.widget.TextView;
 
+import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 
 public class BluetoothReceiveDialog implements View.OnClickListener{
 
     private final Activity activity;
+
+    public final static int REQUEST_ENABLE_BT = 816370075;
 
     public BluetoothReceiveDialog(Activity activity){
         this.activity = activity;
@@ -31,11 +37,17 @@ public class BluetoothReceiveDialog implements View.OnClickListener{
                 size.x - 50,
                 size.y - 200,
                 true);
+
+        TextView deviceNameView = popupView.findViewById(R.id.name_of_device_inserter);
+        deviceNameView.setText(MainActivity.bluetoothAdapter.getName());
         dialog.showAtLocation(v, Gravity.CENTER, 0, 0);
     }
 
     @Override
     public void onClick(View v) {
+        if(!MainActivity.bluetoothAdapter.isEnabled()){
+            MainActivity.bluetoothAdapter.enable();
+        }
         openDialog(v);
     }
 }

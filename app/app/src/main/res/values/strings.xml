@@ -28,4 +28,6 @@
     <string name="add_deadline">Deadline hinzufügen</string>
     <string name="remove_deadline">Deadline entfernen</string>
     <string name="add_per_bluetooth_button">Per Bluetooth empfangen</string>
+    <string name="bluetooth_dialog_device_name">Name des Geräts:</string>
+    <string name="bluetooth_dialog_username">Dein Name:</string>
 </resources>
