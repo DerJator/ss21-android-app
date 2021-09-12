@@ -9,6 +9,7 @@ import android.view.Display;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
@@ -39,6 +40,13 @@ public class BluetoothReceiveDialog implements View.OnClickListener{
                 true);
 
         TextView deviceNameView = popupView.findViewById(R.id.name_of_device_inserter);
+        Button backButton = popupView.findViewById(R.id.go_back_button);
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
         deviceNameView.setText(MainActivity.bluetoothAdapter.getName());
         dialog.showAtLocation(v, Gravity.CENTER, 0, 0);
     }

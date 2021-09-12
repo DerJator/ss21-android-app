@@ -30,4 +30,6 @@
     <string name="add_per_bluetooth_button">Per Bluetooth empfangen</string>
     <string name="bluetooth_dialog_device_name">Name des Geräts:</string>
     <string name="bluetooth_dialog_username">Dein Name:</string>
+    <string name="bluetooth_zurueck_button_text">zurück</string>
+    <string name="bluetooth_scan_button_text">Nach Geräten scannen</string>
 </resources>
