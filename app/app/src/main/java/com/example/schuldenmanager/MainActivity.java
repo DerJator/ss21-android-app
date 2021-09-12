@@ -1,11 +1,8 @@
 package com.example.schuldenmanager;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.ButtonBarLayout;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
-import androidx.fragment.app.FragmentContainerView;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -14,11 +11,11 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.debt_overview.DebtOverviewFragment;
+import com.example.schuldenmanager.fragments.AddDebtFragment;
 import com.example.schuldenmanager.fragments.BalanceFragment;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener {
@@ -79,11 +76,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         Intent intent = getIntent();
         if(intent.getExtras() != null){
             Bundle extras = intent.getExtras();
-            int screenId = (int) extras.get(SCREEN_KEY);
-            if(screenId == ADD_DEBT_SCREEN){
+            if( extras.containsKey(SCREEN_KEY) ) {
+                int screenId = (int) extras.get(SCREEN_KEY);
+                pager.setCurrentItem( screenId, false );
             }
-            pager.setCurrentItem( screenId, false );
-            Log.d("MainActivity", "handleIntentExtra called");
         }
     }
 

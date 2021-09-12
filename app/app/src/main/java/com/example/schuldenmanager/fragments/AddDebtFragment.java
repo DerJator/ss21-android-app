@@ -1,4 +1,4 @@
-package com.example.schuldenmanager;
+package com.example.schuldenmanager.fragments;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
@@ -19,6 +19,10 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.schuldenmanager.DebtDetailActivity;
+import com.example.schuldenmanager.MainActivity;
+import com.example.schuldenmanager.Money;
+import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
 

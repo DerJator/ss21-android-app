@@ -94,4 +94,14 @@ public class Money {
         return allEuroValues;
     }
 
+    public static int getMoneyColor( int amount ){
+        if(amount > 0){
+            return R.color.green;
+        } else if(amount < 0){
+            return R.color.red;
+        } else {
+            return R.color.gray;
+        }
+    }
+
 }
