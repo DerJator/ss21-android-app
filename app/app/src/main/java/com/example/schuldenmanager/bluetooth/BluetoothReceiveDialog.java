@@ -9,8 +9,10 @@ import android.view.Display;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
@@ -40,6 +42,22 @@ public class BluetoothReceiveDialog implements View.OnClickListener{
                 true);
 
         TextView deviceNameView = popupView.findViewById(R.id.name_of_device_inserter);
+        deviceNameView.setText(MainActivity.bluetoothAdapter.getName());
+
+        initButtons(popupView, dialog);
+        initDeviceListView(popupView);
+        dialog.showAtLocation(v, Gravity.CENTER, 0, 0);
+    }
+
+    private void initDeviceListView(View popupView){
+        ListView listView = popupView.findViewById(R.id.bluetooth_listview);
+        BluetoothDeviceListAdapter adapter = new BluetoothDeviceListAdapter(activity,
+                R.layout.simple_list_item,
+                MainActivity.bluetoothAdapter.getBondedDevices());
+        listView.setAdapter(adapter);
+   }
+
+    private void initButtons(View popupView, PopupWindow dialog){
         Button backButton = popupView.findViewById(R.id.go_back_button);
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -47,8 +65,6 @@ public class BluetoothReceiveDialog implements View.OnClickListener{
                 dialog.dismiss();
             }
         });
-        deviceNameView.setText(MainActivity.bluetoothAdapter.getName());
-        dialog.showAtLocation(v, Gravity.CENTER, 0, 0);
     }
 
     @Override

@@ -1,0 +1,50 @@
+package com.example.schuldenmanager.bluetooth;
+
+import android.bluetooth.BluetoothDevice;
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.example.schuldenmanager.R;
+
+import java.util.ArrayList;
+import java.util.Set;
+
+public class BluetoothDeviceListAdapter extends ArrayAdapter {
+
+    private ArrayList<BluetoothDevice> deviceList;
+
+    public BluetoothDeviceListAdapter(@NonNull Context context, int resource, Set<BluetoothDevice> deviceList) {
+        super(context, resource, new ArrayList<>(deviceList));
+        this.deviceList = new ArrayList<>(deviceList);
+    }
+
+    @NonNull
+    @Override
+    public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+        Context context = getContext();
+        LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        View customItem =inflater.inflate(R.layout.list_item_debt_detail_activity, parent, false);
+
+        BluetoothDevice bluetoothDevice = deviceList.get(position);
+        TextView textView = customItem.findViewById(R.id.simple_text_list_element);
+        textView.setText(bluetoothDevice.getName());
+
+        return customItem;
+    }
+
+    @Override
+    public int getCount() {
+        return deviceList.size();
+    }
+
+    public void setDeviceList(Set<BluetoothDevice> deviceList){
+        this.deviceList = new ArrayList<>(deviceList);
+    }
+}
