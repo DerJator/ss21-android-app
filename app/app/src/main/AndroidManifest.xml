@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.schuldenmanager">
 
+    <uses-permission android:name="android.permission.SET_ALARM"/>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/app_icon"
@@ -20,10 +22,11 @@
                 android:resource="@xml/widget_info" />
         </receiver>
 
-        <activity android:name=".fragments.AddDebtFragment"></activity>
-        <activity android:name=".DebtDetailActivity"></activity>
-        <activity android:name=".debt_overview.DebtOverviewActivity"></activity>
+        <receiver android:name=".notifications.NotificationReceiver" />
 
+        <activity android:name=".fragments.AddDebtFragment" />
+        <activity android:name=".DebtDetailActivity" />
+        <activity android:name=".debt_overview.DebtOverviewActivity" />
         <activity android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

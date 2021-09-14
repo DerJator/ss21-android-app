@@ -6,6 +6,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -17,6 +19,10 @@ import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.debt_overview.DebtOverviewFragment;
 import com.example.schuldenmanager.fragments.AddDebtFragment;
 import com.example.schuldenmanager.fragments.BalanceFragment;
+import com.example.schuldenmanager.notifications.NotificationReceiver;
+
+import java.util.Calendar;
+import java.util.Date;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener {
 
@@ -39,6 +45,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         initUI();
         handleIntentExtra();
         initDataManager();
+        myAlarm();
     }
 
     @Override
@@ -139,6 +146,27 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private static void setPage(int position) {
         Log.d("DEBUG", "current page: "+ position);
         currentPage = position;
+    }
+
+    // alarm manager to check for com.example.schuldenmanager.notifications daily
+    public void myAlarm() {
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.HOUR_OF_DAY, 7);
+        calendar.set(Calendar.MINUTE, 1);
+        calendar.set(Calendar.SECOND, 1);
+
+        if (calendar.getTime().compareTo(new Date()) < 0)
+            calendar.add(Calendar.DAY_OF_MONTH, 1);
+
+        Intent intent = new Intent(getApplicationContext(), NotificationReceiver.class);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(getApplicationContext(), 100, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+
+        if (alarmManager != null) {
+            alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
+            Log.d("MainActivity", "alarmManager set");
+        }
     }
 
 }
