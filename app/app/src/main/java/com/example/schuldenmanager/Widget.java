@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.util.Log;
 import android.widget.RemoteViews;
 
 import com.example.schuldenmanager.database.DataManager;
@@ -45,13 +46,14 @@ public class Widget extends AppWidgetProvider {
                 latest_deadline_entry = entry;
             }
         }
-        if(latest_deadline_entry != null){
+        if((latest_deadline_entry != null) && (latest_deadline_entry.deadline.compareTo(DataManager.NULL_DATE) != 0)){
+            Log.d("amount: ", "" + latest_deadline_entry.amount);
             views.setTextViewText(R.id.widget_reason, latest_deadline_entry.reason);
             views.setTextViewText(R.id.widget_amount, Money.getMoneyString(latest_deadline_entry.amount, false, false));
             if(latest_deadline_entry.amount > 0){
-                views.setTextColor(R.id.widget_amount, Color.RED);
-            }else{
                 views.setTextColor(R.id.widget_amount, Color.GREEN);
+            }else{
+                views.setTextColor(R.id.widget_amount, Color.RED);
             }
             views.setTextViewText(R.id.widget_name, latest_deadline_entry.name);
             DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
@@ -60,6 +62,7 @@ public class Widget extends AppWidgetProvider {
 
         // Instruct the widget manager to update the widget
         appWidgetManager.updateAppWidget(appWidgetId, views);
+        Log.d("scheißdreck: ", "NULL_DATE: " + DataManager.NULL_DATE + "deadline: " + latest_deadline_entry.deadline + " ist gleich: " + (latest_deadline_entry.deadline.compareTo(DataManager.NULL_DATE)));
     }
 
     @Override
