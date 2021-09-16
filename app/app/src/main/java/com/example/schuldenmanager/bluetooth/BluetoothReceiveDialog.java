@@ -21,59 +21,24 @@ import com.example.schuldenmanager.R;
 
 import java.util.ArrayList;
 
-public class BluetoothReceiveDialog implements View.OnClickListener{
-
-    private final Activity activity;
-
-    public final static int REQUEST_ENABLE_BT = 816370075;
-
-    public BluetoothReceiveDialog(Activity activity){
-        this.activity = activity;
+public class BluetoothReceiveDialog extends BluetoothDialogs{
+    public BluetoothReceiveDialog(Activity activity) {
+        super(activity);
     }
 
-    public void openDialog(View v){
-        LayoutInflater inflater = activity.getLayoutInflater();
-        View popupView = inflater.inflate(R.layout.bluetooth_receive_dialog, null);
-
-        Display display = activity.getWindowManager().getDefaultDisplay();
-        Point size = new Point();
-        display.getSize(size);
-        PopupWindow dialog = new PopupWindow(popupView,
-                size.x - 50,
-                size.y - 200,
-                true);
-
-        TextView deviceNameView = popupView.findViewById(R.id.name_of_device_inserter);
-        deviceNameView.setText(MainActivity.bluetoothAdapter.getName());
-
-        initButtons(popupView, dialog);
-        initDeviceListView(popupView);
-        dialog.showAtLocation(v, Gravity.CENTER, 0, 0);
+    protected void onBackButtonClick(PopupWindow dialog){
+        if(currentlySearching){
+            popupView.findViewById(R.id.loadingPanel).setVisibility(View.INVISIBLE);
+        }
+        dialog.dismiss();
     }
 
-    private void initDeviceListView(View popupView){
-        ListView listView = popupView.findViewById(R.id.bluetooth_listview);
-        BluetoothDeviceListAdapter adapter = new BluetoothDeviceListAdapter(activity,
-                R.layout.simple_list_item,
-                MainActivity.bluetoothAdapter.getBondedDevices());
-        listView.setAdapter(adapter);
-   }
-
-    private void initButtons(View popupView, PopupWindow dialog){
-        Button backButton = popupView.findViewById(R.id.go_back_button);
-        backButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                dialog.dismiss();
-            }
-        });
-    }
-
-    @Override
-    public void onClick(View v) {
+    protected void onSearchingButtonClick(){
+        popupView.findViewById(R.id.loadingPanel).setVisibility(View.VISIBLE);
         if(!MainActivity.bluetoothAdapter.isEnabled()){
             MainActivity.bluetoothAdapter.enable();
         }
-        openDialog(v);
+        Intent discoverableIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE);
+        activity.startActivityForResult(discoverableIntent, REQUEST_BT_DISCOVERABLE);
     }
 }
