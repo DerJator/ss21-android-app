@@ -2,6 +2,7 @@ package com.example.schuldenmanager.bluetooth;
 
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -30,7 +31,7 @@ public class BluetoothDeviceListAdapter extends ArrayAdapter {
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
         Context context = getContext();
         LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        View customItem =inflater.inflate(R.layout.list_item_debt_detail_activity, parent, false);
+        View customItem =inflater.inflate(R.layout.simple_list_item, parent, false);
 
         BluetoothDevice bluetoothDevice = deviceList.get(position);
         TextView textView = customItem.findViewById(R.id.simple_text_list_element);

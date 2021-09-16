@@ -19,6 +19,8 @@ import android.widget.TextView;
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 
+import java.util.ArrayList;
+
 public class BluetoothReceiveDialog implements View.OnClickListener{
 
     private final Activity activity;
