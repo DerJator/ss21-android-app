@@ -10,13 +10,13 @@
         android:orientation="horizontal"
         android:layout_margin="5dp"
         app:layout_constraintStart_toStartOf="parent"
-        android:weightSum="10">
+        android:weightSum="100">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:id="@+id/debt_detail_list_item_amount"
-            android:layout_weight="3"
+            android:layout_weight="30"
             android:gravity="end"
             android:layout_marginHorizontal="5dp"
             android:paddingRight="20dp"
@@ -26,7 +26,7 @@
             android:id="@+id/vertical_layout"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="5"
+            android:layout_weight="44"
             android:orientation="vertical">
 
             <TextView
@@ -47,8 +47,14 @@
         <ImageButton
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_weight="13"
+            android:src="@drawable/ic_baseline_bluetooth_24"/>
+
+        <ImageButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
             android:id="@+id/debt_detail_list_item_delete_btn"
-            android:layout_weight="2"
+            android:layout_weight="13"
             android:src="@drawable/ic_delete"/>
 
     </LinearLayout>

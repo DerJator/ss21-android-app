@@ -22,13 +22,19 @@ import com.example.schuldenmanager.R;
 import java.util.ArrayList;
 
 public class BluetoothReceiveDialog extends BluetoothDialogs{
+    private final BluetoothAcceptThread bluetoothAcceptThread;
+
     public BluetoothReceiveDialog(Activity activity) {
         super(activity);
+        bluetoothAcceptThread = new BluetoothAcceptThread();
     }
 
     protected void onBackButtonClick(PopupWindow dialog){
         if(currentlySearching){
             popupView.findViewById(R.id.loadingPanel).setVisibility(View.INVISIBLE);
+        }
+        if(bluetoothAcceptThread != null){
+            bluetoothAcceptThread.cancel();
         }
         dialog.dismiss();
     }
@@ -40,5 +46,7 @@ public class BluetoothReceiveDialog extends BluetoothDialogs{
         }
         Intent discoverableIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE);
         activity.startActivityForResult(discoverableIntent, REQUEST_BT_DISCOVERABLE);
+
+        bluetoothAcceptThread.start();
     }
 }
