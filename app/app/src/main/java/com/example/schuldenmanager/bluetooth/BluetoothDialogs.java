@@ -39,7 +39,7 @@ public abstract class BluetoothDialogs implements View.OnClickListener {
         PopupWindow dialog = new PopupWindow(popupView,
                 size.x - 50,
                 size.y - 200,
-                true);
+                false);
 
         TextView deviceNameView = popupView.findViewById(R.id.name_of_device_inserter);
         deviceNameView.setText(MainActivity.bluetoothAdapter.getName());

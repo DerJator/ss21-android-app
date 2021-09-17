@@ -21,9 +21,9 @@ public class BluetoothDeviceListAdapter extends ArrayAdapter {
 
     private ArrayList<BluetoothDevice> deviceList;
 
-    public BluetoothDeviceListAdapter(@NonNull Context context, int resource, Set<BluetoothDevice> deviceList) {
-        super(context, resource, new ArrayList<>(deviceList));
-        this.deviceList = new ArrayList<>(deviceList);
+    public BluetoothDeviceListAdapter(@NonNull Context context, int resource) {
+        super(context, resource, new ArrayList<>());
+        this.deviceList = new ArrayList<>();
     }
 
     @NonNull
@@ -47,5 +47,11 @@ public class BluetoothDeviceListAdapter extends ArrayAdapter {
 
     public void setDeviceList(Set<BluetoothDevice> deviceList){
         this.deviceList = new ArrayList<>(deviceList);
+        notifyDataSetChanged();
+    }
+
+    public void addDevice(BluetoothDevice device){
+        this.deviceList.add(device);
+        notifyDataSetChanged();
     }
 }
