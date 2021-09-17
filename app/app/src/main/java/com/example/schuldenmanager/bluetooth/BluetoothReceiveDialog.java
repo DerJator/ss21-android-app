@@ -22,11 +22,10 @@ import com.example.schuldenmanager.R;
 import java.util.ArrayList;
 
 public class BluetoothReceiveDialog extends BluetoothDialogs{
-    private final BluetoothAcceptThread bluetoothAcceptThread;
+    private BluetoothAcceptThread bluetoothAcceptThread = null;
 
     public BluetoothReceiveDialog(Activity activity) {
         super(activity);
-        bluetoothAcceptThread = new BluetoothAcceptThread();
     }
 
     protected void onBackButtonClick(PopupWindow dialog){
@@ -47,6 +46,7 @@ public class BluetoothReceiveDialog extends BluetoothDialogs{
         Intent discoverableIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE);
         activity.startActivityForResult(discoverableIntent, REQUEST_BT_DISCOVERABLE);
 
+        bluetoothAcceptThread = new BluetoothAcceptThread();
         bluetoothAcceptThread.start();
     }
 }
