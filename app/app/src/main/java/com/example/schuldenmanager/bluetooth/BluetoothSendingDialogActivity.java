@@ -129,5 +129,7 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
     @Override
     public void onDeviceSelected(BluetoothDevice bluetoothDevice) {
         Log.d("DeviceClicked", bluetoothDevice.getName() + bluetoothDevice.getAddress());
+        BluetoothConnectThread connectThread = new BluetoothConnectThread(bluetoothDevice, debtEntryJSON, this);
+        connectThread.start();
     }
 }

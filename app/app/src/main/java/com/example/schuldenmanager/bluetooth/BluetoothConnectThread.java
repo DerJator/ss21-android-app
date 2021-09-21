@@ -62,6 +62,7 @@ public class BluetoothConnectThread extends Thread {
 
     private void sendData(){
         OutputStream outputStream = null;
+        Log.d("ConnectThread", "Sending data..");
         try {
             outputStream = mmSocket.getOutputStream();
         } catch (IOException e) {
@@ -70,17 +71,20 @@ public class BluetoothConnectThread extends Thread {
 
         if (outputStream == null) return;
 
-        try {
-            outputStream.write(dataToSend.getBytes(StandardCharsets.UTF_8));
-        } catch (IOException e){
-            e.printStackTrace();
+        if(dataToSend.contains(BluetoothAcceptThread.END_TOKEN)){
+            Log.d("AcceptThread", "Msg contains END_TOKEN!");
+            return;
         }
 
         try {
-            mmSocket.close();
-        } catch (IOException e) {
+            outputStream.write(dataToSend.getBytes(StandardCharsets.UTF_8));
+            sleep(300);
+            outputStream.write(BluetoothAcceptThread.END_TOKEN.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException | InterruptedException e){
             e.printStackTrace();
         }
+
+        Log.d("ConnectThread", "Data sent successfully");
         dialogActivity.onBluetoothMessageSuccess();
     }
 

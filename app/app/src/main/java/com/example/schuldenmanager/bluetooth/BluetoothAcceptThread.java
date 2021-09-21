@@ -18,7 +18,8 @@ public class BluetoothAcceptThread extends Thread{
     private final BluetoothServerSocket mmServerSocket;
     private AbstractDialogActivity dialogActivity;
     public static final String BLUETOOTH_ID_NAME = "SCHULDENMANAGER";
-    public static final UUID BLUETOOTH_UUID = UUID.fromString("1584510a-acc1-4705-8f88-9189f9391f16");
+    public static final UUID BLUETOOTH_UUID = UUID.fromString("1584510a-acc1-4705-8f88-9189f9391f17");
+    public static final String END_TOKEN = "<<<<END_TOKEN>>>>";
 
 
     public BluetoothAcceptThread(AbstractDialogActivity dialogActivity) {
@@ -66,6 +67,8 @@ public class BluetoothAcceptThread extends Thread{
     private void receiveData(BluetoothSocket socket){
         InputStream inputStream = null;
 
+        Log.d("AcceptThread", "Start receiving...");
+
         try{
             inputStream = socket.getInputStream();
 
@@ -73,20 +76,27 @@ public class BluetoothAcceptThread extends Thread{
             byte[] buffer = new byte[1024];
 
             for(int length; (length = inputStream.read(buffer)) != -1;) {
+                Log.d("AcceptThread", "fertisch");
                 result.write(buffer, 0, length);
+                Log.d("AcceptThread", result.toString());
+                if (result.toString().contains(END_TOKEN)) break;
             }
 
+            Log.d("AcceptThread", "fertisch");
             MainActivity.dataManager.add(DebtEntry.fromJSON(result.toString("UTF-8")));
+            Log.d("AcceptThread", "fertisch");
 
         } catch (IOException e) {
             e.printStackTrace();
             return;
         }
+        Log.d("AcceptThread", "fertisch");
         try {
             socket.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
+        Log.d("AcceptThread", "FInished");
         dialogActivity.onBluetoothMessageSuccess();
     }
 

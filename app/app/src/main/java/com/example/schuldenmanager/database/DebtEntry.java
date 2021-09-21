@@ -3,11 +3,15 @@ package com.example.schuldenmanager.database;
 import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
+
+import com.google.android.material.button.MaterialButton;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -35,6 +39,9 @@ public class DebtEntry {
     @ColumnInfo(name = "deadline")
     public final Date deadline;
 
+    @Ignore
+    public static final DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
     public DebtEntry(int amount, String reason, Date date, String name, Date deadline){
         this.amount = amount;
         this.date = date;
@@ -44,14 +51,15 @@ public class DebtEntry {
         uuid = UUID.randomUUID();
     }
 
+    @Ignore
     public String toJSON(){
         JSONObject jsonObject = new JSONObject();
         try {
             jsonObject.put("amount", amount);
             jsonObject.put("reason", reason);
-            jsonObject.put("date", date.toString());
+            jsonObject.put("date", dateFormat.format(date));
             jsonObject.put("name", name);
-            jsonObject.put("deadline", deadline.toString());
+            jsonObject.put("deadline", dateFormat.format(deadline));
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -60,11 +68,12 @@ public class DebtEntry {
         return jsonObject.toString();
     }
 
+    @Ignore
     public static DebtEntry fromJSON(String jsonString){
         try {
             JSONObject jsonObject = new JSONObject(jsonString);
-            Date date = new SimpleDateFormat("EEE MMM dd HH:mm:ss zzz yyyy").parse(jsonObject.getString("date"));
-            Date deadline = new SimpleDateFormat("EEE MMM dd HH:mm:ss zzz yyyy").parse(jsonObject.getString("deadline"));
+            Date date = dateFormat.parse(jsonObject.getString("date"));
+            Date deadline = dateFormat.parse(jsonObject.getString("deadline"));
             return new DebtEntry(
                     jsonObject.getInt("amount"),
                     jsonObject.getString("reason"),
