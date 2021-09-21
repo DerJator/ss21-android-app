@@ -1,6 +1,5 @@
 package com.example.schuldenmanager;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 
@@ -19,7 +18,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.example.schuldenmanager.bluetooth.BluetoothReceiveDialog;
+import com.example.schuldenmanager.bluetooth.BluetoothReceiveDialogActivity;
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
 
@@ -145,7 +144,13 @@ public class AddDebtFragment extends Fragment {
         if(MainActivity.bluetoothAdapter == null){
             bluetoothButton.setEnabled(false);
         }
-        bluetoothButton.setOnClickListener(new BluetoothReceiveDialog(getActivity()));
+        // bluetoothButton.setOnClickListener(new BluetoothReceiveDialog(getActivity()));
+        bluetoothButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class));
+            }
+        });
     }
 
 

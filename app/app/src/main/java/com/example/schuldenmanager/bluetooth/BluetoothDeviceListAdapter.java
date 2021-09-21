@@ -2,6 +2,7 @@ package com.example.schuldenmanager.bluetooth;
 
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
+import android.graphics.Color;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,7 +36,13 @@ public class BluetoothDeviceListAdapter extends ArrayAdapter {
 
         BluetoothDevice bluetoothDevice = deviceList.get(position);
         TextView textView = customItem.findViewById(R.id.simple_text_list_element);
-        textView.setText(bluetoothDevice.getName());
+        String name = bluetoothDevice.getName();
+        if(name == null){
+            name = bluetoothDevice.getAddress();
+        }
+        textView.setText(name);
+
+        Log.d("BLuetoothAdapter", name);
 
         return customItem;
     }

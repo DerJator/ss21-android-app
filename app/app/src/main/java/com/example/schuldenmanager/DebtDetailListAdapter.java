@@ -2,6 +2,7 @@ package com.example.schuldenmanager;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,7 +14,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.schuldenmanager.bluetooth.BluetoothSendingDialog;
+import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
 import com.example.schuldenmanager.database.DebtEntry;
 
 import java.text.DateFormat;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 
 public class DebtDetailListAdapter extends ArrayAdapter {
 
-    private final BluetoothSendingDialog bluetoothSendingDialog;
+    private final Activity activity;
 
     public interface DebtEntryDeleteButtonListener{
         void onSingleItemDeleteButtonClicked(int position);
@@ -33,7 +34,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
     public DebtDetailListAdapter(Activity activity, int xmlID, ArrayList<DebtEntry> data){
         super(activity, xmlID, data);
         this.data = data;
-        bluetoothSendingDialog = new BluetoothSendingDialog(activity);
+        this.activity = activity;
     }
 
     public void setListener(DebtEntryDeleteButtonListener listener){
@@ -72,7 +73,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
             debtEntryDeleteButtonListener.onSingleItemDeleteButtonClicked(position);
         });
         bluetoothBtn.setOnClickListener(v -> {
-            bluetoothSendingDialog.openDialog(v, entry);
+            activity.startActivity(new Intent(activity, BluetoothSendingDialogActivity.class));
         });
         return customItem;
     }

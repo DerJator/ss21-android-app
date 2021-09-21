@@ -1,36 +1,33 @@
 package com.example.schuldenmanager.bluetooth;
 
-import android.app.Activity;
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.bluetooth.BluetoothDevice;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.pm.LauncherApps;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.ListView;
-import android.widget.PopupWindow;
 
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
-import com.example.schuldenmanager.database.DebtEntry;
 
-import java.util.ArrayList;
-import java.util.Set;
+public class BluetoothSendingDialogActivity extends AbstractDialogActivity {
 
-public class BluetoothSendingDialog extends BluetoothDialogs{
-
-    DebtEntry entryToSend = null;
-    BluetoothDeviceListAdapter adapter;
+    private BluetoothDeviceListAdapter adapter;
 
     // Create a BroadcastReceiver for ACTION_FOUND.
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
+            Log.d("Register", "registriert");
             if (BluetoothDevice.ACTION_FOUND.equals(action)) {
                 // Discovery has found a device. Get the BluetoothDevice
                 // object and its info from the Intent.
+                Log.d("DialogReceiver", "Found a device!");
                 BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
                 String deviceName = device.getName();
                 String deviceHardwareAddress = device.getAddress(); // MAC address
@@ -42,47 +39,68 @@ public class BluetoothSendingDialog extends BluetoothDialogs{
         }
     };
 
-
-    public BluetoothSendingDialog(Activity activity) {
-        super(activity);
-    }
-
-    public void openDialog(View v, DebtEntry entryToSend){
-        super.openDialog(v);
-        this.entryToSend = entryToSend;
-        initDeviceListView();
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         initBroadcastReceiver();
     }
 
-    private void initDeviceListView(){
-        ListView listView = popupView.findViewById(R.id.bluetooth_listview);
-        listView.setVisibility(View.VISIBLE);
-        adapter = new BluetoothDeviceListAdapter(activity,
-                R.layout.simple_list_item);
-        listView.setAdapter(adapter);
-        Log.d("SendingDialog", MainActivity.bluetoothAdapter.getBondedDevices().toString());
+    @Override
+    protected void onStop() {
+        super.onStop();
+        MainActivity.bluetoothAdapter.cancelDiscovery();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        unregisterReceiver(receiver);
+    }
+
+    @Override
+    protected void initUI() {
+        super.initUI();
+        initDeviceListView();
     }
 
     private void initBroadcastReceiver(){
         IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_FOUND);
-        activity.registerReceiver(receiver, filter);
+        registerReceiver(receiver, filter);
+    }
+
+    private void initDeviceListView(){
+        ListView listView = findViewById(R.id.bluetooth_listview);
+        listView.setVisibility(View.VISIBLE);
+        adapter = new BluetoothDeviceListAdapter(this,
+                R.layout.simple_list_item);
+        listView.setAdapter(adapter);
     }
 
     @Override
-    protected void onBackButtonClick(PopupWindow dialog) {
-        dialog.dismiss();
-        MainActivity.bluetoothAdapter.cancelDiscovery();
-        activity.unregisterReceiver(receiver);
+    protected void onBackButtonClick() {
+        finish();
     }
 
     @Override
     protected void onSearchingButtonClick() {
+        if(!checkAndRequestPermissions()){
+            return;
+        }
+        startDiscovery();
+    }
+
+    private void startDiscovery(){
         if(!MainActivity.bluetoothAdapter.isEnabled()){
             MainActivity.bluetoothAdapter.enable();
         }
-        if(!MainActivity.bluetoothAdapter.startDiscovery()){
-            Log.e("SendingDialog", "Discovery could not be started!");
+
+        MainActivity.bluetoothAdapter.startDiscovery();
+    }
+
+    @Override
+    protected void onFineLocationPermissionResult(boolean granted) {
+        if(granted){
+            startDiscovery();
         }
-        Log.d("SendingDialog", MainActivity.bluetoothAdapter.getBondedDevices().toString());
     }
 }
