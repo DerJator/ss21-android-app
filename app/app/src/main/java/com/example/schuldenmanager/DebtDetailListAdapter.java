@@ -73,7 +73,9 @@ public class DebtDetailListAdapter extends ArrayAdapter {
             debtEntryDeleteButtonListener.onSingleItemDeleteButtonClicked(position);
         });
         bluetoothBtn.setOnClickListener(v -> {
-            activity.startActivity(new Intent(activity, BluetoothSendingDialogActivity.class));
+            Intent bluetoothDialogIntent = new Intent(activity, BluetoothSendingDialogActivity.class);
+            bluetoothDialogIntent.putExtra(BluetoothSendingDialogActivity.SEND_DEBT_CODE, entry.toJSON());
+            activity.startActivity(bluetoothDialogIntent);
         });
         return customItem;
     }

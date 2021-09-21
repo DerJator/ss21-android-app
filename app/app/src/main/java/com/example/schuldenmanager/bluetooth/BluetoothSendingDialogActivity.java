@@ -17,7 +17,10 @@ import com.example.schuldenmanager.R;
 
 public class BluetoothSendingDialogActivity extends AbstractDialogActivity {
 
+    public static final String SEND_DEBT_CODE = "SEND_DEBT_CODE";
+
     private BluetoothDeviceListAdapter adapter;
+    private String debtEntryJSON;
 
     // Create a BroadcastReceiver for ACTION_FOUND.
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
@@ -43,6 +46,7 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         initBroadcastReceiver();
+        handleIntent();
     }
 
     @Override
@@ -61,6 +65,13 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity {
     protected void initUI() {
         super.initUI();
         initDeviceListView();
+    }
+
+    private void handleIntent(){
+        Bundle bundle = getIntent().getExtras();
+        if(bundle != null){
+            debtEntryJSON = bundle.getString(SEND_DEBT_CODE);
+        }
     }
 
     private void initBroadcastReceiver(){
