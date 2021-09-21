@@ -77,4 +77,5 @@ public abstract class AbstractDialogActivity extends Activity {
     protected abstract void onBackButtonClick();
     protected abstract void onSearchingButtonClick();
     protected abstract void onFineLocationPermissionResult(boolean granted);
+    protected abstract void onBluetoothMessageSuccess();
 }

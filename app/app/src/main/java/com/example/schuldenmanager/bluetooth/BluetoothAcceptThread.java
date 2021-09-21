@@ -5,17 +5,23 @@ import android.bluetooth.BluetoothSocket;
 import android.util.Log;
 
 import com.example.schuldenmanager.MainActivity;
+import com.example.schuldenmanager.database.DebtEntry;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
 import java.util.UUID;
 
 public class BluetoothAcceptThread extends Thread{
 
     private final BluetoothServerSocket mmServerSocket;
-    public final String BLUETOOTH_ID_NAME = "SCHULDENMANAGER";
-    public final UUID BLUETOOTH_UUID = UUID.fromString("1584510a-acc1-4705-8f88-9189f9391f16");
+    private AbstractDialogActivity dialogActivity;
+    public static final String BLUETOOTH_ID_NAME = "SCHULDENMANAGER";
+    public static final UUID BLUETOOTH_UUID = UUID.fromString("1584510a-acc1-4705-8f88-9189f9391f16");
 
-    public BluetoothAcceptThread() {
+
+    public BluetoothAcceptThread(AbstractDialogActivity dialogActivity) {
         // Use a temporary object that is later assigned to mmServerSocket
         // because mmServerSocket is final.
         BluetoothServerSocket tmp = null;
@@ -26,6 +32,7 @@ public class BluetoothAcceptThread extends Thread{
             Log.e("BluetoothAcceptThread", "Socket's listen() method failed", e);
         }
         mmServerSocket = tmp;
+        this.dialogActivity = dialogActivity;
     }
 
     public void run() {
@@ -42,7 +49,9 @@ public class BluetoothAcceptThread extends Thread{
             if (socket != null) {
                 // A connection was accepted. Perform work associated with
                 // the connection in a separate thread.
-                // manageMyConnectedSocket(socket);
+
+                receiveData(socket);
+
                 Log.d("BluetoothAcceptThread", "Found device!");
                 try {
                     mmServerSocket.close();
@@ -52,6 +61,33 @@ public class BluetoothAcceptThread extends Thread{
                 break;
             }
         }
+    }
+
+    private void receiveData(BluetoothSocket socket){
+        InputStream inputStream = null;
+
+        try{
+            inputStream = socket.getInputStream();
+
+            ByteArrayOutputStream result = new ByteArrayOutputStream();
+            byte[] buffer = new byte[1024];
+
+            for(int length; (length = inputStream.read(buffer)) != -1;) {
+                result.write(buffer, 0, length);
+            }
+
+            MainActivity.dataManager.add(DebtEntry.fromJSON(result.toString("UTF-8")));
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+        try {
+            socket.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        dialogActivity.onBluetoothMessageSuccess();
     }
 
     // Closes the connect socket and causes the thread to finish.

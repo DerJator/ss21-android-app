@@ -21,10 +21,12 @@ import java.util.Set;
 public class BluetoothDeviceListAdapter extends ArrayAdapter {
 
     private ArrayList<BluetoothDevice> deviceList;
+    private DeviceListener deviceListener;
 
-    public BluetoothDeviceListAdapter(@NonNull Context context, int resource) {
+    public BluetoothDeviceListAdapter(@NonNull Context context, int resource, DeviceListener listener) {
         super(context, resource, new ArrayList<>());
         this.deviceList = new ArrayList<>();
+        deviceListener = listener;
     }
 
     @NonNull
@@ -42,7 +44,12 @@ public class BluetoothDeviceListAdapter extends ArrayAdapter {
         }
         textView.setText(name);
 
-        Log.d("BLuetoothAdapter", name);
+        customItem.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                deviceListener.onDeviceSelected(bluetoothDevice);
+            }
+        });
 
         return customItem;
     }
@@ -60,5 +67,9 @@ public class BluetoothDeviceListAdapter extends ArrayAdapter {
     public void addDevice(BluetoothDevice device){
         this.deviceList.add(device);
         notifyDataSetChanged();
+    }
+
+    public interface DeviceListener{
+        void onDeviceSelected(BluetoothDevice bluetoothDevice);
     }
 }

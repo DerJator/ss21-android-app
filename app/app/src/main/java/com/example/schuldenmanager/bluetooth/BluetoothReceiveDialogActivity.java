@@ -57,13 +57,18 @@ public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
         }
     }
 
+    @Override
+    protected void onBluetoothMessageSuccess() {
+        onBackButtonClick();
+    }
+
     private void makeDeviceDiscoverable(){
         Intent discoverableIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE);
         startActivityForResult(discoverableIntent, REQUEST_BT_DISCOVERABLE);
     }
 
     private void startAcceptThread(){
-        bluetoothAcceptThread = new BluetoothAcceptThread();
+        bluetoothAcceptThread = new BluetoothAcceptThread(this);
         bluetoothAcceptThread.start();
     }
 

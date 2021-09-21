@@ -2,6 +2,7 @@ package com.example.schuldenmanager.bluetooth;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -15,12 +16,13 @@ import android.widget.ListView;
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 
-public class BluetoothSendingDialogActivity extends AbstractDialogActivity {
+public class BluetoothSendingDialogActivity extends AbstractDialogActivity implements BluetoothDeviceListAdapter.DeviceListener {
 
     public static final String SEND_DEBT_CODE = "SEND_DEBT_CODE";
 
     private BluetoothDeviceListAdapter adapter;
     private String debtEntryJSON;
+    private BluetoothConnectThread bluetoothConnectThread;
 
     // Create a BroadcastReceiver for ACTION_FOUND.
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
@@ -53,6 +55,9 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity {
     protected void onStop() {
         super.onStop();
         MainActivity.bluetoothAdapter.cancelDiscovery();
+        if(bluetoothConnectThread != null){
+            bluetoothConnectThread.cancel();
+        }
     }
 
     @Override
@@ -83,7 +88,8 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity {
         ListView listView = findViewById(R.id.bluetooth_listview);
         listView.setVisibility(View.VISIBLE);
         adapter = new BluetoothDeviceListAdapter(this,
-                R.layout.simple_list_item);
+                R.layout.simple_list_item,
+                this);
         listView.setAdapter(adapter);
     }
 
@@ -113,5 +119,15 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity {
         if(granted){
             startDiscovery();
         }
+    }
+
+    @Override
+    protected void onBluetoothMessageSuccess() {
+        onBackButtonClick();
+    }
+
+    @Override
+    public void onDeviceSelected(BluetoothDevice bluetoothDevice) {
+        Log.d("DeviceClicked", bluetoothDevice.getName() + bluetoothDevice.getAddress());
     }
 }
