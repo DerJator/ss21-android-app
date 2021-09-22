@@ -81,10 +81,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         Intent intent = getIntent();
         if(intent.getExtras() != null){
             Bundle extras = intent.getExtras();
-            int screenId = (int) extras.get(SCREEN_KEY);
-            if(screenId == ADD_DEBT_SCREEN){
+            if(extras.containsKey(SCREEN_KEY) ) {
+                int screenId = (int) extras.get(SCREEN_KEY);
+                pager.setCurrentItem( screenId, false );
             }
-            pager.setCurrentItem( screenId, false );
         }
     }
 
