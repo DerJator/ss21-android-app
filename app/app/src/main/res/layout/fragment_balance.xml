@@ -28,7 +28,6 @@
         android:id="@+id/balance_amount"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="500€"
         android:gravity="center"
         android:textSize="35sp"
         app:layout_constraintTop_toTopOf="parent"

@@ -12,6 +12,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
@@ -122,7 +123,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 destPage = BALANCE_SCREEN;
         }
         if(destPage == pager.getCurrentItem()) {
-            Toast.makeText(this, R.string.current_page, Toast.LENGTH_SHORT).show();
+            Toast toast = Toast.makeText(this, R.string.current_page, Toast.LENGTH_SHORT);
+            toast.setGravity(Gravity.CENTER_HORIZONTAL|Gravity.CENTER_VERTICAL, 0, 0);
+            toast.show();
         } else {
             pager.setCurrentItem( destPage );
         }
