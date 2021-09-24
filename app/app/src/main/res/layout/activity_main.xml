@@ -16,13 +16,6 @@
             app:layout_constraintTop_toTopOf="parent"
             />
 
-        <TextView
-            android:id="@+id/next_deadline_info"
-            android:textSize="20sp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toTopOf="@+id/main_button_bar"
-            />
 
         <include
             android:id="@+id/main_button_bar"
