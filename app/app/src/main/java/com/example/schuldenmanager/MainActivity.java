@@ -15,14 +15,19 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
+import com.example.schuldenmanager.database.DebtEntry;
+import com.example.schuldenmanager.database.NameSumContainer;
 import com.example.schuldenmanager.debt_overview.DebtOverviewFragment;
 import com.example.schuldenmanager.fragments.AddDebtFragment;
 import com.example.schuldenmanager.fragments.BalanceFragment;
 import com.example.schuldenmanager.notifications.NotificationReceiver;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -34,21 +39,38 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public static final int ADD_DEBT_SCREEN = 0;
     public static final int BALANCE_SCREEN = 1;
     public static final int OVERVIEW_SCREEN = 2;
+    public ArrayList<DebtEntry> debtData;
+    public ArrayList<NameSumContainer> namesAndSums;
+
 
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
     private FragmentStateAdapter pagerAdapter;
     private Button navToAddDebt, navToBalance, navToOverview;
+    private TextView deadlineInfo;
     private ViewPager2.OnPageChangeCallback callbackObject;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        initDataManager();
+        refreshData();
         initUI();
         handleIntentExtra();
-        initDataManager();
         myAlarm();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        //Find next deadline
+        Date nextDeadline = findNearestDeadline();
+        if( nextDeadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
+            SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format) );
+            deadlineInfo.setText( formatter.format(nextDeadline) );
+        }
     }
 
     @Override
@@ -67,13 +89,14 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     private void initUI() {
-        //set up buttons
+        //set up Views
         navToAddDebt = findViewById(R.id.add_debt_button);
         navToAddDebt.setOnClickListener(this);
         navToBalance = findViewById(R.id.balance_button);
         navToBalance.setOnClickListener(this);
         navToOverview = findViewById(R.id.overview_button);
         navToOverview.setOnClickListener(this);
+        deadlineInfo = findViewById(R.id.next_deadline_info);
 
         //set up pager
         pager = findViewById(R.id.pager);
@@ -200,6 +223,27 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         if (alarmManager != null) {
             alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
         }
+    }
+
+
+    public Date findNearestDeadline() {
+        Date minDate = DataManager.NULL_DATE;
+        for(DebtEntry entry : debtData) {
+            if(minDate.compareTo( DataManager.NULL_DATE ) == 0){
+                minDate = entry.deadline;
+            } else {
+                if (entry.deadline.compareTo( DataManager.NULL_DATE ) != 0 && entry.deadline.compareTo(minDate) < 0){
+                    minDate = entry.deadline;
+                }
+            }
+        }
+        return minDate;
+    }
+
+
+    public void refreshData() {
+        debtData = dataManager.getData();
+        namesAndSums = dataManager.getNamesAndSumsOfDebts();
     }
 
 }

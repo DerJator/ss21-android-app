@@ -56,7 +56,7 @@ public class Widget extends AppWidgetProvider {
                 views.setTextColor(R.id.widget_amount, Color.RED);
             }
             views.setTextViewText(R.id.widget_name, latest_deadline_entry.name);
-            DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+            DateFormat dateFormat = new SimpleDateFormat( context.getString(R.string.date_format) );
             views.setTextViewText(R.id.widget_latest_deadline, "latest deadline: " + dateFormat.format(latest_deadline_entry.deadline));
         }
 
