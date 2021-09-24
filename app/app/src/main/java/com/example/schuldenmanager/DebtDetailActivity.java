@@ -72,8 +72,8 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         updateUI();
 
         deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
-        addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN) );
-        backButton.setOnClickListener(v -> initIntentToScreen(MainActivity.OVERVIEW_SCREEN) );
+        addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN, true ) );
+        backButton.setOnClickListener(v -> initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false ) );
         settlementButton.setOnClickListener(v -> {
             Toast.makeText(this, "Hier Verrechnen adden", Toast.LENGTH_SHORT).show();});
     }
@@ -121,7 +121,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         }
         debtEntries.clear();
         updateUI();
-        if( debtEntries.isEmpty() ) initIntentToScreen(MainActivity.OVERVIEW_SCREEN);
+        if( debtEntries.isEmpty() ) initIntentToScreen(MainActivity.OVERVIEW_SCREEN, false);
     }
 
 
@@ -131,14 +131,14 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         debtEntries.remove(position);
         dataManager.remove(remEntry);
         updateUI();
-        if( debtEntries.isEmpty() ) initIntentToScreen(MainActivity.OVERVIEW_SCREEN);
+        if( debtEntries.isEmpty() ) initIntentToScreen(MainActivity.OVERVIEW_SCREEN, false);
     }
 
 
     //Initiates and starts Intent to a certain Fragment of the MainActivity
-    private void initIntentToScreen( int screenId ) {
+    private void initIntentToScreen( int screenId, boolean withName ) {
             Intent intent = new Intent(this, MainActivity.class);
-            intent.putExtra(ADD_DEBT_EXTRA_KEY, name);
+            if( withName ) intent.putExtra(ADD_DEBT_EXTRA_KEY, name);
             intent.putExtra(MainActivity.SCREEN_KEY, screenId);
             startActivity(intent);
     }
