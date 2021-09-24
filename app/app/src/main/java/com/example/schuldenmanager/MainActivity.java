@@ -12,16 +12,22 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
+import com.example.schuldenmanager.database.DebtEntry;
+import com.example.schuldenmanager.database.NameSumContainer;
 import com.example.schuldenmanager.debt_overview.DebtOverviewFragment;
 import com.example.schuldenmanager.fragments.AddDebtFragment;
 import com.example.schuldenmanager.fragments.BalanceFragment;
 import com.example.schuldenmanager.notifications.NotificationReceiver;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -30,25 +36,58 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     public static DataManager dataManager;
     public static final String SCREEN_KEY = "ScreenChoice";
+    public static final String FRAGMENT_DEBT_KEY = "FragmentDebtKey";
     public static final int ADD_DEBT_SCREEN = 0;
     public static final int BALANCE_SCREEN = 1;
     public static final int OVERVIEW_SCREEN = 2;
+    public ArrayList<DebtEntry> debtData;
+    public ArrayList<NameSumContainer> namesAndSums;
+
 
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
     private FragmentStateAdapter pagerAdapter;
     private Button navToAddDebt, navToBalance, navToOverview;
+    private TextView deadlineInfo;
     private ViewPager2.OnPageChangeCallback callbackObject;
+    private Fragment addDebtFragment, balanceFragment, overviewFragment;
+    private DebtEntry nextDebt;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        addDebtFragment = new AddDebtFragment();
+        balanceFragment = new BalanceFragment();
+        overviewFragment = new DebtOverviewFragment(this);
+        initDataManager();
         initUI();
         handleIntentExtra();
-        initDataManager();
         myAlarm();
     }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshData();
+
+        //Find next deadline
+        Date nextDeadline = findNearestDeadline();
+        if( nextDeadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
+            sendIntentFragment();
+        }
+    }
+
+
+    private void sendIntentFragment() {
+        Bundle bundle = new Bundle();
+        bundle.putSerializable(FRAGMENT_DEBT_KEY, nextDebt);
+        Log.d("DEBUG", nextDebt.deadline.toString());
+        balanceFragment.setArguments(bundle);
+    }
+
 
     @Override
     public void onBackPressed() {
@@ -66,7 +105,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     private void initUI() {
-        //set up buttons
+        //set up Views
         navToAddDebt = findViewById(R.id.add_debt_button);
         navToAddDebt.setOnClickListener(this);
         navToBalance = findViewById(R.id.balance_button);
@@ -122,7 +161,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 destPage = BALANCE_SCREEN;
         }
         if(destPage == pager.getCurrentItem()) {
-            Toast.makeText(this, R.string.current_page, Toast.LENGTH_SHORT).show();
+            Toast toast = Toast.makeText(this, R.string.current_page, Toast.LENGTH_SHORT);
+            toast.setGravity(Gravity.CENTER_HORIZONTAL|Gravity.CENTER_VERTICAL, 0, 0);
+            toast.show();
         } else {
             pager.setCurrentItem( destPage );
         }
@@ -159,13 +200,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             Fragment returnedFragment;
             switch(position){
                 case ADD_DEBT_SCREEN:
-                    returnedFragment = new AddDebtFragment();
+                    returnedFragment = addDebtFragment;
                     break;
                 case OVERVIEW_SCREEN:
-                    returnedFragment = new DebtOverviewFragment(MainActivity.this);
+                    returnedFragment = overviewFragment;
                     break;
                 default:
-                    returnedFragment = new BalanceFragment();
+                    returnedFragment = balanceFragment;
                     break;
             }
             return returnedFragment;
@@ -197,6 +238,29 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         if (alarmManager != null) {
             alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
         }
+    }
+
+
+    public Date findNearestDeadline() {
+        Date minDate = DataManager.NULL_DATE;
+        for(DebtEntry entry : debtData) {
+            if(minDate.compareTo( DataManager.NULL_DATE ) == 0){
+                nextDebt = entry;
+                minDate = entry.deadline;
+            } else {
+                if (entry.deadline.compareTo( DataManager.NULL_DATE ) != 0 && entry.deadline.compareTo(minDate) < 0){
+                    nextDebt = entry;
+                    minDate = entry.deadline;
+                }
+            }
+        }
+        return minDate;
+    }
+
+
+    public void refreshData() {
+        debtData = dataManager.getData();
+        namesAndSums = dataManager.getNamesAndSumsOfDebts();
     }
 
 }

@@ -1,5 +1,6 @@
 package com.example.schuldenmanager.fragments;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
@@ -10,6 +11,7 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.schuldenmanager.DebtDetailActivity;
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.Money;
 import com.example.schuldenmanager.R;
@@ -19,7 +21,11 @@ import com.example.schuldenmanager.database.NameSumContainer;
 import org.eazegraph.lib.charts.PieChart;
 import org.eazegraph.lib.models.PieModel;
 
+import java.io.Serializable;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 
 import static java.lang.Math.abs;
 
@@ -28,6 +34,7 @@ public class BalanceFragment extends Fragment {
     private View layout;
     private TextView balanceAmount;
     private PieChart pieChart;
+    private TextView nextDeadlineText;
     private ArrayList<NameSumContainer> namesAndSums;
 
 
@@ -48,11 +55,14 @@ public class BalanceFragment extends Fragment {
         super.onResume();
         refreshBalance();
         setupPieChart();
+        setupDeadlineInfo();
     }
+
 
     private void initUI() {
         balanceAmount = layout.findViewById(R.id.balance_amount);
         pieChart = layout.findViewById(R.id.pie_chart);
+        nextDeadlineText = layout.findViewById(R.id.next_deadline_info);
     }
 
     private void setupPieChart() {
@@ -89,4 +99,43 @@ public class BalanceFragment extends Fragment {
         balanceAmount.setTextColor( getContext().getColor(Money.getMoneyColor( balance ) ));
         balanceAmount.setText( Money.getMoneyString(balance, true, false) );
     }
+
+
+    private void setupDeadlineInfo() {
+        SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format) );
+        if(getArguments() != null) {
+            Date today = Calendar.getInstance().getTime();
+            DebtEntry nextDebt = (DebtEntry) getArguments().getSerializable(MainActivity.FRAGMENT_DEBT_KEY);
+            Date deadline = nextDebt.deadline;
+            String date = formatter.format( nextDebt.deadline );
+            String nextDebtor = nextDebt.name;
+            String formulation = "";
+            String fromTo = "";
+            String debtAmount = Money.getMoneyString( nextDebt.amount, false, false );
+
+            if( nextDebt.amount < 0 ) {
+                fromTo = "Gläubiger*in";
+            } else {
+                fromTo = "Schuldner*in";
+            }
+
+            nextDeadlineText.setTextColor( getActivity().getColor( R.color.gray ));
+            if( deadline.compareTo(today) >0 ) {
+                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline ist am " + date + " fällig. \n\n" + fromTo + " ist " + nextDebt.name;
+            } else if( deadline.equals(today) ) {
+                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline ist heute fällig! \n\n" + fromTo + " ist " + nextDebt.name;
+            } else if( deadline.compareTo(today) < 0 ) {
+                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline war am " + date + " fällig. \n\n" + fromTo + " ist " + nextDebt.name;
+                nextDeadlineText.setTextColor( getActivity().getColor( R.color.red ));
+            }
+            nextDeadlineText.setOnClickListener( (v) ->
+            {
+                Intent intent = new Intent(getActivity(), DebtDetailActivity.class);
+                intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, nextDebt.name);
+                startActivity(intent);
+            });
+            nextDeadlineText.setText( formulation );
+        }
+    }
+
 }
