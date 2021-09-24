@@ -11,6 +11,7 @@ import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
@@ -35,8 +36,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
-    private static int currentPage;
     private FragmentStateAdapter pagerAdapter;
+    private Button navToAddDebt, navToBalance, navToOverview;
+    private ViewPager2.OnPageChangeCallback callbackObject;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,19 +64,31 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         dataManager = new DataManager(getApplicationContext());
     }
 
+
     private void initUI() {
+        //set up buttons
+        navToAddDebt = findViewById(R.id.add_debt_button);
+        navToAddDebt.setOnClickListener(this);
+        navToBalance = findViewById(R.id.balance_button);
+        navToBalance.setOnClickListener(this);
+        navToOverview = findViewById(R.id.overview_button);
+        navToOverview.setOnClickListener(this);
+
+        //set up pager
         pager = findViewById(R.id.pager);
         pagerAdapter = new SlideAdapter(this);
         pager.setAdapter(pagerAdapter);
+        callbackObject = new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                super.onPageSelected(position);
+                setActiveButton(position);
+            }
+        };
+        pager.registerOnPageChangeCallback(callbackObject);
+
+        //Select starting screen
         pager.setCurrentItem(BALANCE_SCREEN);
-
-        Button navToAddDebt = findViewById(R.id.add_debt_button);
-        navToAddDebt.setOnClickListener(this);
-        Button navToBalance = findViewById(R.id.balance_button);
-        navToBalance.setOnClickListener(this);
-        Button navToOverview = findViewById(R.id.overview_button);
-        navToOverview.setOnClickListener(this);
-
     }
 
 
@@ -92,7 +106,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     @Override
-    public void onClick(View v) {
+    public void onClick(View v) { changePage(v,true); }
+
+
+    private void changePage( View v, boolean withAnimation ) {
         int destPage;
         switch( v.getId() ){
             case R.id.add_debt_button:
@@ -105,10 +122,30 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 destPage = BALANCE_SCREEN;
         }
         if(destPage == pager.getCurrentItem()) {
-            Toast.makeText(this, "Aktuelle Seite", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.current_page, Toast.LENGTH_SHORT).show();
         } else {
             pager.setCurrentItem( destPage );
         }
+    }
+
+
+    private void setActiveButton(int currentPage) {
+        for( Button button : new Button[]{navToAddDebt, navToBalance, navToOverview} ){
+            button.setTextColor( getColor(R.color.light_blue) );
+        }
+        Button activeButton;
+        switch(currentPage) {
+            case ADD_DEBT_SCREEN:
+                activeButton = navToAddDebt;
+                break;
+            case OVERVIEW_SCREEN:
+                activeButton = navToOverview;
+                break;
+            default:
+                activeButton = navToBalance;
+                break;
+        }
+        activeButton.setTextColor( getColor(R.color.white) );
     }
 
 
@@ -123,9 +160,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             switch(position){
                 case ADD_DEBT_SCREEN:
                     returnedFragment = new AddDebtFragment();
-                    break;
-                case BALANCE_SCREEN:
-                    returnedFragment = new BalanceFragment();
                     break;
                 case OVERVIEW_SCREEN:
                     returnedFragment = new DebtOverviewFragment(MainActivity.this);
@@ -143,10 +177,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         }
     }
 
-    private static void setPage(int position) {
-        Log.d("DEBUG", "current page: "+ position);
-        currentPage = position;
-    }
 
     // alarm manager to check for com.example.schuldenmanager.notifications daily
     public void myAlarm() {
