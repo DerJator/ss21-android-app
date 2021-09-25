@@ -84,6 +84,7 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
         if(bundle != null){
             try {
                 debtEntryJSON = new JSONObject(bundle.getString(SEND_DEBT_CODE));
+                debtEntryJSON.put("amount", -debtEntryJSON.getInt("amount"));
             } catch (JSONException e) {
                 e.printStackTrace();
             }
@@ -170,7 +171,6 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
 
     private void startConnectThread(BluetoothDevice bluetoothDevice) throws JSONException {
         debtEntryJSON.put("name", nameEntry.getText().toString());
-        debtEntryJSON.put("amount", -debtEntryJSON.getInt("amount"));
         BluetoothConnectThread connectThread = new BluetoothConnectThread(bluetoothDevice, debtEntryJSON.toString(), this);
         connectThread.start();
     }
