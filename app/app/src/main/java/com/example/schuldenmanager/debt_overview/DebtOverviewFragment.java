@@ -7,12 +7,19 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.schuldenmanager.DebtDetailActivity;
+import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
+import com.example.schuldenmanager.database.NameSumContainer;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.jar.Attributes;
 
 
 public class DebtOverviewFragment extends Fragment implements DebtOverviewViewholder.OverviewListListener {
@@ -20,24 +27,29 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
     private DebtOverviewAdapter adapter;
     private View layout;
     private final Activity activity;
+    private ArrayList<NameSumContainer> nameSums;
 
-    public DebtOverviewFragment( Activity mainActivity ) {
+    public DebtOverviewFragment(Activity mainActivity, ArrayList<NameSumContainer> nameSums) {
         super();
         this.activity = mainActivity;
+        this.nameSums = nameSums;
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         layout = inflater.inflate(R.layout.fragment_debt_overview, null);
         initUI();
+        adapter.updateData(nameSums);
         return layout;
     }
+
 
     @Override
     public void onResume() {
         super.onResume();
-        adapter.updateData();
+        handleInfoFromActivity();
     }
+
 
     private void initUI(){
         RecyclerView recyclerView = layout.findViewById(R.id.nameRecyclerView);
@@ -47,6 +59,16 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
         recyclerView.setAdapter(adapter);
 
     }
+
+
+    private void handleInfoFromActivity(){
+        Bundle data = getArguments();
+        if( data != null ){
+            nameSums = data.getParcelableArrayList(MainActivity.FRAGMENT_OVERVIEW_KEY);
+            adapter.updateData(nameSums);
+        }
+    }
+
 
     @Override
     public void onListElementClicked(String name) {
