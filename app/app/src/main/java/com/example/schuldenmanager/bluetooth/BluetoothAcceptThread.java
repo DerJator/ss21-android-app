@@ -10,6 +10,7 @@ import com.example.schuldenmanager.database.DebtEntry;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
 import java.util.UUID;
 
@@ -68,36 +69,35 @@ public class BluetoothAcceptThread extends Thread{
         InputStream inputStream = null;
 
         Log.d("AcceptThread", "Start receiving...");
-
+        ByteArrayOutputStream result = new ByteArrayOutputStream();
         try{
             inputStream = socket.getInputStream();
-
-            ByteArrayOutputStream result = new ByteArrayOutputStream();
             byte[] buffer = new byte[1024];
 
             for(int length; (length = inputStream.read(buffer)) != -1;) {
-                Log.d("AcceptThread", "fertisch");
                 result.write(buffer, 0, length);
                 Log.d("AcceptThread", result.toString());
                 if (result.toString().contains(END_TOKEN)) break;
             }
 
-            Log.d("AcceptThread", "fertisch");
-            MainActivity.dataManager.add(DebtEntry.fromJSON(result.toString("UTF-8")));
-            Log.d("AcceptThread", "fertisch");
-
         } catch (IOException e) {
             e.printStackTrace();
             return;
         }
-        Log.d("AcceptThread", "fertisch");
         try {
             socket.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
-        Log.d("AcceptThread", "FInished");
-        dialogActivity.onBluetoothMessageSuccess();
+        Log.d("AcceptThread", "Finished");
+
+        dialogActivity.runOnUiThread(() -> {
+            try {
+                dialogActivity.onBluetoothMessageSuccess(result.toString("UTF-8"), "");
+            } catch (UnsupportedEncodingException e) {
+                e.printStackTrace();
+            }
+            });
     }
 
     // Closes the connect socket and causes the thread to finish.

@@ -3,7 +3,9 @@ package com.example.schuldenmanager.bluetooth;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -17,6 +19,7 @@ import android.widget.TextView;
 
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
+import com.example.schuldenmanager.database.DebtEntry;
 
 public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
 
@@ -58,8 +61,24 @@ public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
     }
 
     @Override
-    protected void onBluetoothMessageSuccess() {
-        onBackButtonClick();
+    protected void onBluetoothMessageSuccess(String bluetoothMessage, String NameOfOtherDevice) {
+        DebtEntry newEntry = DebtEntry.fromJSON(bluetoothMessage);
+
+        DialogInterface.OnClickListener dialogClickListener = new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                if(which == DialogInterface.BUTTON_POSITIVE){
+                    MainActivity.dataManager.add(newEntry);
+                }
+                onBackButtonClick();
+            }
+        };
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage(newEntry.name + " will mit dir den Eintrag \"" + newEntry.reason + "\" teilen. Möchtest du diesen speichern?")
+                .setPositiveButton("Speichern", dialogClickListener)
+                .setNegativeButton("Nicht Speichern", dialogClickListener)
+                .show();
     }
 
     private void makeDeviceDiscoverable(){

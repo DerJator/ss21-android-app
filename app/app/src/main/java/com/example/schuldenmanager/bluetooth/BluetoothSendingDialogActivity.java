@@ -137,7 +137,7 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
     }
 
     @Override
-    protected void onBluetoothMessageSuccess() {
+    protected void onBluetoothMessageSuccess(String bluetoothMessage, String NameOfOtherDevice) {
         onBackButtonClick();
     }
 

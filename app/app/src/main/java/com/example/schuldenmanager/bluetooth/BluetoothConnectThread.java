@@ -85,7 +85,9 @@ public class BluetoothConnectThread extends Thread {
         }
 
         Log.d("ConnectThread", "Data sent successfully");
-        dialogActivity.onBluetoothMessageSuccess();
+        String name = mmDevice.getName();
+        if (name == null) name = mmDevice.getAddress();
+        dialogActivity.onBluetoothMessageSuccess(dataToSend, name);
     }
 
     // Closes the client socket and causes the thread to finish.
