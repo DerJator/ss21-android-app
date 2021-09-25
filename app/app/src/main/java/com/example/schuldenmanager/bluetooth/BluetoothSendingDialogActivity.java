@@ -2,6 +2,7 @@ package com.example.schuldenmanager.bluetooth;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.BroadcastReceiver;
@@ -108,10 +109,13 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
 
     private void startDiscovery(){
         if(!MainActivity.bluetoothAdapter.isEnabled()){
-            MainActivity.bluetoothAdapter.enable();
+            Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
+            startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT);
+            return;
         }
 
         MainActivity.bluetoothAdapter.startDiscovery();
+        searchingButton.setEnabled(false);
     }
 
     @Override
@@ -131,5 +135,16 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
         Log.d("DeviceClicked", bluetoothDevice.getName() + bluetoothDevice.getAddress());
         BluetoothConnectThread connectThread = new BluetoothConnectThread(bluetoothDevice, debtEntryJSON, this);
         connectThread.start();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if(requestCode == REQUEST_ENABLE_BT){
+            if(resultCode == Activity.RESULT_OK){
+                startDiscovery();
+            }
+        }
     }
 }
