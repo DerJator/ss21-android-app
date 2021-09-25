@@ -170,6 +170,10 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
     }
 
     private void startConnectThread(BluetoothDevice bluetoothDevice) throws JSONException {
+        String ownName = nameEntry.getText().toString();
+        if(ownName.equals("")){
+            ownName = "Unbekannt";
+        }
         debtEntryJSON.put("name", nameEntry.getText().toString());
         BluetoothConnectThread connectThread = new BluetoothConnectThread(bluetoothDevice, debtEntryJSON.toString(), this);
         connectThread.start();
