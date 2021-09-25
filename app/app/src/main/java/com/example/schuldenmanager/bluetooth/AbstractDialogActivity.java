@@ -7,6 +7,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -22,6 +23,7 @@ public abstract class AbstractDialogActivity extends Activity {
     public final static int REQUEST_BT_DISCOVERABLE = 1;
 
     protected Button backButton, searchingButton;
+    protected EditText nameEntry;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +36,7 @@ public abstract class AbstractDialogActivity extends Activity {
     protected void initUI(){
         TextView deviceNameView = findViewById(R.id.name_of_device_inserter);
         deviceNameView.setText(MainActivity.bluetoothAdapter.getName());
+        nameEntry = findViewById(R.id.your_name_textedit);
         initButtons();
     }
 

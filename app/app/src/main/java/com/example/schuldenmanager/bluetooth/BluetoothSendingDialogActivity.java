@@ -3,10 +3,12 @@ package com.example.schuldenmanager.bluetooth;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
@@ -16,13 +18,17 @@ import android.widget.ListView;
 
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
+import com.example.schuldenmanager.database.DebtEntry;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class BluetoothSendingDialogActivity extends AbstractDialogActivity implements BluetoothDeviceListAdapter.DeviceListener {
 
     public static final String SEND_DEBT_CODE = "SEND_DEBT_CODE";
 
     private BluetoothDeviceListAdapter adapter;
-    private String debtEntryJSON;
+    private JSONObject debtEntryJSON;
     private BluetoothConnectThread bluetoothConnectThread;
 
     // Create a BroadcastReceiver for ACTION_FOUND.
@@ -76,7 +82,11 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
     private void handleIntent(){
         Bundle bundle = getIntent().getExtras();
         if(bundle != null){
-            debtEntryJSON = bundle.getString(SEND_DEBT_CODE);
+            try {
+                debtEntryJSON = new JSONObject(bundle.getString(SEND_DEBT_CODE));
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -132,8 +142,36 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
 
     @Override
     public void onDeviceSelected(BluetoothDevice bluetoothDevice) {
-        Log.d("DeviceClicked", bluetoothDevice.getName() + bluetoothDevice.getAddress());
-        BluetoothConnectThread connectThread = new BluetoothConnectThread(bluetoothDevice, debtEntryJSON, this);
+        String name = bluetoothDevice.getName();
+        if(name == null){
+            name = bluetoothDevice.getAddress();
+        }
+
+        DialogInterface.OnClickListener dialogClickListener = (dialog, which) -> {
+            if(which == DialogInterface.BUTTON_POSITIVE){
+                try {
+                    startConnectThread(bluetoothDevice);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        };
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        try {
+            builder.setMessage("Willst du den Schuldeneintrag \"" + debtEntryJSON.getString("reason") + "\" mit " + name + " teilen?")
+                    .setPositiveButton("Ja", dialogClickListener)
+                    .setNegativeButton("Nein", dialogClickListener)
+                    .show();
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void startConnectThread(BluetoothDevice bluetoothDevice) throws JSONException {
+        debtEntryJSON.put("name", nameEntry.getText().toString());
+        debtEntryJSON.put("amount", -debtEntryJSON.getInt("amount"));
+        BluetoothConnectThread connectThread = new BluetoothConnectThread(bluetoothDevice, debtEntryJSON.toString(), this);
         connectThread.start();
     }
 
