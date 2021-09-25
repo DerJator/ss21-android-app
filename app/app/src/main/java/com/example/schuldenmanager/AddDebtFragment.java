@@ -144,13 +144,7 @@ public class AddDebtFragment extends Fragment {
         if(MainActivity.bluetoothAdapter == null){
             bluetoothButton.setEnabled(false);
         }
-        // bluetoothButton.setOnClickListener(new BluetoothReceiveDialog(getActivity()));
-        bluetoothButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class));
-            }
-        });
+        bluetoothButton.setOnClickListener(v -> getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class)));
     }
 
 

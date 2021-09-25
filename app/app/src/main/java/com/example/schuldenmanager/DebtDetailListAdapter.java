@@ -55,6 +55,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         TextView dateTV = customItem.findViewById(R.id.debt_detail_list_item_date);
         ImageButton deleteBtn = customItem.findViewById(R.id.debt_detail_list_item_delete_btn);
         ImageButton bluetoothBtn = customItem.findViewById(R.id.bluetooth_send_button);
+        bluetoothBtn.setEnabled(MainActivity.bluetoothAdapter != null); // if bluetooth not available, disable button
 
         boolean allEuroValues = Money.checkIfAllEuro( data );
         amountTV.setText( Money.getMoneyString(entry.amount, true, allEuroValues) );
