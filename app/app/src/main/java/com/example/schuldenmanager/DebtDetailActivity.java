@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
@@ -36,6 +37,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         name = getName();
         initDebtEntries();
         initUI();
+        initBluetoothButton();
     }
 
     @Override
@@ -90,6 +92,21 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
             retVal = "Fehler";
         }
         return retVal;
+    }
+
+    private void initBluetoothButton(){
+        ImageButton bluetoothButton = findViewById(R.id.bluetooth_send_all_button);
+        if (MainActivity.bluetoothAdapter == null){
+            bluetoothButton.setEnabled(false);
+            return;
+        }
+        bluetoothButton.setOnClickListener(v -> {
+            onBluetoothButtonClick();
+        });
+    }
+
+    private void onBluetoothButtonClick(){
+        
     }
 
     private void updateUI() {
