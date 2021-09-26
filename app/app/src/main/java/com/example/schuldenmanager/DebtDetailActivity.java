@@ -12,6 +12,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
 import com.example.schuldenmanager.debt_overview.DebtOverviewFragment;
@@ -106,7 +107,9 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
     }
 
     private void onBluetoothButtonClick(){
-        
+        Intent intent = new Intent(DebtDetailActivity.this, BluetoothSendingDialogActivity.class);
+        intent.putExtra(BluetoothSendingDialogActivity.SEND_DEBT_CODE, debtEntries);
+        startActivity(intent);
     }
 
     private void updateUI() {

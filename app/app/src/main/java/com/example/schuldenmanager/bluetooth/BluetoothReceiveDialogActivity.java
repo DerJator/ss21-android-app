@@ -21,6 +21,13 @@ import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.DebtEntry;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+
 public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
 
     private RelativeLayout loadingPanelLayout;
@@ -62,23 +69,45 @@ public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
 
     @Override
     protected void onBluetoothMessageSuccess(String bluetoothMessage, String NameOfOtherDevice) {
-        DebtEntry newEntry = DebtEntry.fromJSON(bluetoothMessage);
+        try {
+            JSONArray receivedData = new JSONArray(bluetoothMessage);
+            ArrayList<DebtEntry> debtEntries = convertJSONArrayToDebtList(receivedData);
+            askToSaveData(debtEntries);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
 
-        DialogInterface.OnClickListener dialogClickListener = new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                if(which == DialogInterface.BUTTON_POSITIVE){
-                    MainActivity.dataManager.add(newEntry);
+    private void askToSaveData(ArrayList<DebtEntry> debtEntries){
+        DialogInterface.OnClickListener dialogClickListener = (dialog, which) -> {
+            if(which == DialogInterface.BUTTON_POSITIVE){
+                for(DebtEntry debtEntry: debtEntries){
+                    MainActivity.dataManager.add(debtEntry);
                 }
-                onBackButtonClick();
             }
+            onBackButtonClick();
         };
 
+        String dialogMessage = debtEntries.get(0).name + " möchte mit dir ";
+        if(debtEntries.size() == 1){
+            dialogMessage += "den Eintrag \"" + debtEntries.get(0).reason + "\" teilen. Möchtest du diesen speichern?";
+        } else {
+            dialogMessage += debtEntries.size() + " Einträge teilen. Möchtest du diese speichern?";
+        }
+
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(newEntry.name + " will mit dir den Eintrag \"" + newEntry.reason + "\" teilen. Möchtest du diesen speichern?")
+        builder.setMessage(dialogMessage)
                 .setPositiveButton("Speichern", dialogClickListener)
                 .setNegativeButton("Nicht Speichern", dialogClickListener)
                 .show();
+    }
+
+    private ArrayList<DebtEntry> convertJSONArrayToDebtList(JSONArray jsonArray) throws JSONException {
+        ArrayList<DebtEntry> debtEntries = new ArrayList<>();
+        for(int i = 0; i < jsonArray.length(); i++){
+            debtEntries.add(DebtEntry.fromJSON(jsonArray.getJSONObject(i)));
+        }
+        return debtEntries;
     }
 
     private void makeDeviceDiscoverable(){

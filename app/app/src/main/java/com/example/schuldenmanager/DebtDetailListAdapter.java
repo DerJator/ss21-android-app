@@ -17,6 +17,7 @@ import androidx.annotation.Nullable;
 import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
 import com.example.schuldenmanager.database.DebtEntry;
 
+import java.lang.reflect.Array;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -75,7 +76,9 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         });
         bluetoothBtn.setOnClickListener(v -> {
             Intent bluetoothDialogIntent = new Intent(activity, BluetoothSendingDialogActivity.class);
-            bluetoothDialogIntent.putExtra(BluetoothSendingDialogActivity.SEND_DEBT_CODE, entry.toJSON());
+            ArrayList<DebtEntry> debtEntries = new ArrayList<>();
+            debtEntries.add(entry);
+            bluetoothDialogIntent.putExtra(BluetoothSendingDialogActivity.SEND_DEBT_CODE, debtEntries);
             activity.startActivity(bluetoothDialogIntent);
         });
         return customItem;
