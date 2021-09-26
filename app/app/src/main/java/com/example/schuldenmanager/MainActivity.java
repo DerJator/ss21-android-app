@@ -11,12 +11,9 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
@@ -27,7 +24,6 @@ import com.example.schuldenmanager.fragments.AddDebtFragment;
 import com.example.schuldenmanager.fragments.BalanceFragment;
 import com.example.schuldenmanager.notifications.NotificationReceiver;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -38,6 +34,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public static DataManager dataManager;
     public static final String SCREEN_KEY = "ScreenChoice";
     public static final String FRAGMENT_DEBT_KEY = "FragmentDebtKey";
+    public static final String FRAGMENT_OVERVIEW_KEY = "OverviewKey";
+    public static final String FRAGMENT_BALANCE_KEY = "BalanceKey";
     public static final int ADD_DEBT_SCREEN = 0;
     public static final int BALANCE_SCREEN = 1;
     public static final int OVERVIEW_SCREEN = 2;
@@ -45,13 +43,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     public ArrayList<DebtEntry> debtData;
     public ArrayList<NameSumContainer> namesAndSums;
+    public int balance;
 
 
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
     private FragmentStateAdapter pagerAdapter;
     private Button navToAddDebt, navToBalance, navToOverview;
-    private TextView deadlineInfo;
     private ViewPager2.OnPageChangeCallback callbackObject;
     private Fragment addDebtFragment, balanceFragment, overviewFragment;
     private DebtEntry nextDebt;
@@ -61,10 +59,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        addDebtFragment = new AddDebtFragment();
-        balanceFragment = new BalanceFragment();
-        overviewFragment = new DebtOverviewFragment(this);
         initDataManager();
+        refreshData();
+        addDebtFragment = new AddDebtFragment();
+        balanceFragment = new BalanceFragment(balance);
+        overviewFragment = new DebtOverviewFragment(this, namesAndSums);
         initUI();
         handleIntentExtra();
         myAlarm();
@@ -75,20 +74,12 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     protected void onResume() {
         super.onResume();
         refreshData();
-
+        sendInfoToOverview();
         //Find next deadline
         Date nextDeadline = findNearestDeadline();
         if( nextDeadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
-            sendIntentFragment();
+            sendInfoToBalanceFragment();
         }
-    }
-
-
-    private void sendIntentFragment() {
-        Bundle bundle = new Bundle();
-        bundle.putSerializable(FRAGMENT_DEBT_KEY, nextDebt);
-        Log.d("DEBUG", nextDebt.deadline.toString());
-        balanceFragment.setArguments(bundle);
     }
 
 
@@ -147,10 +138,30 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 
 
+
+
+    //Send information to the BalanceFragment
+    private void sendInfoToBalanceFragment() {
+        Bundle bundle = new Bundle();
+        bundle.putSerializable(FRAGMENT_DEBT_KEY, nextDebt);
+        bundle.putSerializable(FRAGMENT_BALANCE_KEY, balance);
+        balanceFragment.setArguments(bundle);
+    }
+
+
+    //Send names and debts to the OverviewFragment
+    public void sendInfoToOverview() {
+        Bundle overviewBundle = new Bundle();
+        overviewBundle.putParcelableArrayList(FRAGMENT_OVERVIEW_KEY, namesAndSums);
+        overviewFragment.setArguments( overviewBundle );
+    }
+
+
     @Override
     public void onClick(View v) { changePage(v,true); }
 
 
+    //Handle ButtonClick of navigation buttons
     private void changePage( View v, boolean withAnimation ) {
         int destPage;
         switch( v.getId() ){
@@ -262,8 +273,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     public void refreshData() {
+        balance = 0;
         debtData = dataManager.getData();
         namesAndSums = dataManager.getNamesAndSumsOfDebts();
+        for(DebtEntry entry : debtData) {
+            balance += entry.amount;
+        }
     }
-
 }

@@ -36,13 +36,21 @@ public class BalanceFragment extends Fragment {
     private PieChart pieChart;
     private TextView nextDeadlineText;
     private ArrayList<NameSumContainer> namesAndSums;
+    private int balance;
+
+
+    public BalanceFragment( int balance ) {
+        this.balance = balance;
+    }
 
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         layout = inflater.inflate(R.layout.fragment_balance, null);
-        updateNamesAndSums();
         initUI();
+        updateNamesAndSums();
+        refreshBalance();
+        setupDeadlineInfo();
         return layout;
     }
 
@@ -92,9 +100,10 @@ public class BalanceFragment extends Fragment {
 
 
     private void refreshBalance() {
-        int balance = 0;
-        for(DebtEntry entry: MainActivity.dataManager.getData()) {
-            balance += entry.amount;
+        //get balance from Bundle
+        Bundle bundle = getArguments();
+        if( bundle != null) {
+            balance = (int) bundle.getSerializable(MainActivity.FRAGMENT_BALANCE_KEY);
         }
         balanceAmount.setTextColor( getContext().getColor(Money.getMoneyColor( balance ) ));
         balanceAmount.setText( Money.getMoneyString(balance, true, false) );
@@ -104,15 +113,15 @@ public class BalanceFragment extends Fragment {
     private void setupDeadlineInfo() {
         SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format) );
         if(getArguments() != null) {
-            Date today = Calendar.getInstance().getTime();
             DebtEntry nextDebt = (DebtEntry) getArguments().getSerializable(MainActivity.FRAGMENT_DEBT_KEY);
+            Date today = Calendar.getInstance().getTime();
             Date deadline = nextDebt.deadline;
+
             String date = formatter.format( nextDebt.deadline );
-            String nextDebtor = nextDebt.name;
             String formulation = "";
-            String fromTo = "";
             String debtAmount = Money.getMoneyString( nextDebt.amount, false, false );
 
+            String fromTo;
             if( nextDebt.amount < 0 ) {
                 fromTo = "Gläubiger*in";
             } else {
