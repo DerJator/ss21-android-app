@@ -61,7 +61,6 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         ImageButton deleteBtn = findViewById(R.id.debt_detail_delete_btn);
         ListView debtEntriesLV = findViewById(R.id.debt_detail_list_view);
         FloatingActionButton backButton = findViewById(R.id.back_button);
-        FloatingActionButton settlementButton = findViewById(R.id.settlement_button);
         FloatingActionButton addToThisNameButton = findViewById(R.id.add_to_this_name_button);
 
         nameTV.setText(name);
@@ -74,8 +73,6 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
         addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN, true ) );
         backButton.setOnClickListener(v -> initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false ) );
-        settlementButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Hier Verrechnen adden", Toast.LENGTH_SHORT).show();});
     }
 
 
