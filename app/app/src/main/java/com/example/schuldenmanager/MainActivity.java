@@ -6,6 +6,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
+import android.bluetooth.BluetoothAdapter;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Intent;
@@ -40,6 +41,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public static final int ADD_DEBT_SCREEN = 0;
     public static final int BALANCE_SCREEN = 1;
     public static final int OVERVIEW_SCREEN = 2;
+    public static final BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+
     public ArrayList<DebtEntry> debtData;
     public ArrayList<NameSumContainer> namesAndSums;
 

@@ -1,6 +1,5 @@
 package com.example.schuldenmanager.fragments;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 
@@ -19,6 +18,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.schuldenmanager.bluetooth.BluetoothReceiveDialogActivity;
 import com.example.schuldenmanager.DebtDetailActivity;
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.Money;
@@ -84,6 +84,7 @@ public class AddDebtFragment extends Fragment {
                 (view, year, month, day) -> { deadline = new Date(year - 1900, month, day); }
         );
 
+        initBluetoothButton();
     }
 
     private void handleIntentExtra() {
@@ -139,6 +140,15 @@ public class AddDebtFragment extends Fragment {
         datePicker = layout.findViewById(R.id.date_picker);
         addNewDebtButton = layout.findViewById(R.id.add_debt_add_this_debt_button);
         addDeadlineButton = layout.findViewById(R.id.add_deadline_button);
+    }
+
+
+    private void initBluetoothButton(){
+        Button bluetoothButton = layout.findViewById(R.id.get_per_bluetooth_button);
+        if(MainActivity.bluetoothAdapter == null){
+            bluetoothButton.setEnabled(false);
+        }
+        bluetoothButton.setOnClickListener(v -> getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class)));
     }
 
 

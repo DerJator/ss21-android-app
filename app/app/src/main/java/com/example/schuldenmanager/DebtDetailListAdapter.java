@@ -2,6 +2,7 @@ package com.example.schuldenmanager;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,6 +14,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
 import com.example.schuldenmanager.database.DebtEntry;
 
 import java.text.DateFormat;
@@ -20,6 +22,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
 public class DebtDetailListAdapter extends ArrayAdapter {
+
+    private final Activity activity;
+
     public interface DebtEntryDeleteButtonListener{
         void onSingleItemDeleteButtonClicked(int position);
     }
@@ -29,6 +34,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
     public DebtDetailListAdapter(Activity activity, int xmlID, ArrayList<DebtEntry> data){
         super(activity, xmlID, data);
         this.data = data;
+        this.activity = activity;
     }
 
     public void setListener(DebtEntryDeleteButtonListener listener){
@@ -48,6 +54,8 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         TextView reasonTV = customItem.findViewById(R.id.debt_detail_list_item_reason);
         TextView dateTV = customItem.findViewById(R.id.debt_detail_list_item_date);
         ImageButton deleteBtn = customItem.findViewById(R.id.debt_detail_list_item_delete_btn);
+        ImageButton bluetoothBtn = customItem.findViewById(R.id.bluetooth_send_button);
+        bluetoothBtn.setEnabled(MainActivity.bluetoothAdapter != null); // if bluetooth not available, disable button
 
         boolean allEuroValues = Money.checkIfAllEuro( data );
         amountTV.setText( Money.getMoneyString(entry.amount, true, allEuroValues) );
@@ -64,6 +72,11 @@ public class DebtDetailListAdapter extends ArrayAdapter {
             // TODO
             Log.d("DebtDetailListItem", "deletebtn clicked for position " + position);
             debtEntryDeleteButtonListener.onSingleItemDeleteButtonClicked(position);
+        });
+        bluetoothBtn.setOnClickListener(v -> {
+            Intent bluetoothDialogIntent = new Intent(activity, BluetoothSendingDialogActivity.class);
+            bluetoothDialogIntent.putExtra(BluetoothSendingDialogActivity.SEND_DEBT_CODE, entry.toJSON());
+            activity.startActivity(bluetoothDialogIntent);
         });
         return customItem;
     }
