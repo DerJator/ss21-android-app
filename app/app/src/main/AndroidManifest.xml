@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.SET_ALARM"/>
 
     <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
 
@@ -16,6 +17,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Schuldenmanager">
 
+        <receiver android:name=".Widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <receiver android:name=".notifications.NotificationReceiver" />
+
         <activity
             android:name=".bluetooth.BluetoothSendingDialogActivity"
             android:theme="@style/Theme.AppCompat.Dialog.Alert"
@@ -24,9 +37,8 @@
             android:name=".bluetooth.BluetoothReceiveDialogActivity"
             android:theme="@style/Theme.AppCompat.Dialog.Alert"
             />
-        <activity android:name=".AddDebtFragment" />
+
         <activity android:name=".DebtDetailActivity" />
-        <activity android:name=".debt_overview.DebtOverviewActivity" />
         <activity android:name=".MainActivity" android:windowSoftInputMode="adjustPan">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

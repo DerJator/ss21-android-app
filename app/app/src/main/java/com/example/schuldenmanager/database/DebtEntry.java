@@ -6,19 +6,18 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
-import com.google.android.material.button.MaterialButton;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.io.Serializable;
 import java.util.Date;
 import java.util.UUID;
 
 @Entity(tableName = "debtentries")
-public class DebtEntry {
+public class DebtEntry implements Serializable {
 
     @NonNull
     @PrimaryKey

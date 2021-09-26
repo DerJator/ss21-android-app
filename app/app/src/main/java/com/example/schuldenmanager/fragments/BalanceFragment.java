@@ -1,6 +1,9 @@
 package com.example.schuldenmanager.fragments;
 
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,32 +11,83 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.schuldenmanager.DebtDetailActivity;
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.Money;
 import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.DebtEntry;
+import com.example.schuldenmanager.database.NameSumContainer;
+
+import org.eazegraph.lib.charts.PieChart;
+import org.eazegraph.lib.models.PieModel;
+
+import java.io.Serializable;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+
+import static java.lang.Math.abs;
 
 public class BalanceFragment extends Fragment {
 
     private View layout;
     private TextView balanceAmount;
+    private PieChart pieChart;
+    private TextView nextDeadlineText;
+    private ArrayList<NameSumContainer> namesAndSums;
 
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         layout = inflater.inflate(R.layout.fragment_balance, null);
+        updateNamesAndSums();
         initUI();
         return layout;
+    }
+
+    public void updateNamesAndSums() {
+        namesAndSums = MainActivity.dataManager.getNamesAndSumsOfDebts();
     }
 
     @Override
     public void onResume() {
         super.onResume();
         refreshBalance();
+        setupPieChart();
+        setupDeadlineInfo();
     }
+
 
     private void initUI() {
         balanceAmount = layout.findViewById(R.id.balance_amount);
+        pieChart = layout.findViewById(R.id.pie_chart);
+        nextDeadlineText = layout.findViewById(R.id.next_deadline_info);
+    }
+
+    private void setupPieChart() {
+        int amount, positiveDebtsSum = 0, negativeDebtsSum = 0;
+        pieChart.clearChart();
+        pieChart.setInnerValueColor(Color.WHITE);
+        pieChart.setInnerPaddingColor(Color.WHITE);
+        if(!namesAndSums.isEmpty()) {
+            pieChart.setVisibility(View.VISIBLE);
+            for (NameSumContainer nameSum : namesAndSums) {
+                amount = nameSum.sumOfDebts;
+                if (amount < 0) {
+                    negativeDebtsSum += abs(amount);
+                } else {
+                    positiveDebtsSum += amount;
+                }
+            }
+            PieModel pieSlicePos = new PieModel("Positive Debts", positiveDebtsSum, getContext().getColor(R.color.green));
+            PieModel pieSliceNeg = new PieModel("Negative Debts", negativeDebtsSum, getContext().getColor(R.color.red));
+            pieChart.addPieSlice(pieSlicePos);
+            pieChart.addPieSlice(pieSliceNeg);
+            pieChart.startAnimation();
+        } else {
+            pieChart.setVisibility(View.INVISIBLE);
+        }
     }
 
 
@@ -42,15 +96,46 @@ public class BalanceFragment extends Fragment {
         for(DebtEntry entry: MainActivity.dataManager.getData()) {
             balance += entry.amount;
         }
-
-        if(balance < 0) {
-            balanceAmount.setTextColor( getResources().getColor( R.color.red ));
-        } else if (balance > 0) {
-            balanceAmount.setTextColor( getResources().getColor( R.color.green ));
-        } else {
-            balanceAmount.setTextColor( getResources().getColor( R.color.gray ));
-        }
-
+        balanceAmount.setTextColor( getContext().getColor(Money.getMoneyColor( balance ) ));
         balanceAmount.setText( Money.getMoneyString(balance, true, false) );
     }
+
+
+    private void setupDeadlineInfo() {
+        SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format) );
+        if(getArguments() != null) {
+            Date today = Calendar.getInstance().getTime();
+            DebtEntry nextDebt = (DebtEntry) getArguments().getSerializable(MainActivity.FRAGMENT_DEBT_KEY);
+            Date deadline = nextDebt.deadline;
+            String date = formatter.format( nextDebt.deadline );
+            String nextDebtor = nextDebt.name;
+            String formulation = "";
+            String fromTo = "";
+            String debtAmount = Money.getMoneyString( nextDebt.amount, false, false );
+
+            if( nextDebt.amount < 0 ) {
+                fromTo = "Gläubiger*in";
+            } else {
+                fromTo = "Schuldner*in";
+            }
+
+            nextDeadlineText.setTextColor( getActivity().getColor( R.color.gray ));
+            if( deadline.compareTo(today) >0 ) {
+                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline ist am " + date + " fällig. \n\n" + fromTo + " ist " + nextDebt.name;
+            } else if( deadline.equals(today) ) {
+                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline ist heute fällig! \n\n" + fromTo + " ist " + nextDebt.name;
+            } else if( deadline.compareTo(today) < 0 ) {
+                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline war am " + date + " fällig. \n\n" + fromTo + " ist " + nextDebt.name;
+                nextDeadlineText.setTextColor( getActivity().getColor( R.color.red ));
+            }
+            nextDeadlineText.setOnClickListener( (v) ->
+            {
+                Intent intent = new Intent(getActivity(), DebtDetailActivity.class);
+                intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, nextDebt.name);
+                startActivity(intent);
+            });
+            nextDeadlineText.setText( formulation );
+        }
+    }
+
 }

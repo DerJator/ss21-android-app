@@ -66,7 +66,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
             amountTV.setTextColor(context.getColor(R.color.green));
         }
         reasonTV.setText(entry.reason);
-        DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+        DateFormat dateFormat = new SimpleDateFormat( context.getString(R.string.date_format) );
         dateTV.setText(dateFormat.format(entry.date));
         deleteBtn.setOnClickListener(v -> {
             // TODO
