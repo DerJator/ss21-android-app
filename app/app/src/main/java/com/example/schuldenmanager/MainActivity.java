@@ -63,7 +63,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         setContentView(R.layout.activity_main);
         addDebtFragment = new AddDebtFragment();
         balanceFragment = new BalanceFragment();
-        overviewFragment = new DebtOverviewFragment(this);
+        overviewFragment = new DebtOverviewFragment();
         initDataManager();
         initUI();
         handleIntentExtra();
