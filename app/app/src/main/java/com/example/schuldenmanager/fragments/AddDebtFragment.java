@@ -3,12 +3,14 @@ package com.example.schuldenmanager.fragments;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -77,8 +79,11 @@ public class AddDebtFragment extends Fragment {
         ownOrOtherDebtSwitch.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
         );
-        addNewDebtButton.setOnClickListener( v -> {if( evalInput() ) setupIntent();} );
-        addDeadlineButton.setOnClickListener( v -> toggleDeadlineView() );
+        addNewDebtButton.setOnClickListener( v -> { if( evalInput() ) setupIntent(); } );
+        addDeadlineButton.setOnClickListener( v -> {
+            toggleDeadlineView();
+            hideKeyboard();
+        });
         datePicker.setMinDate(debtDate.getTime());
         datePicker.setOnDateChangedListener(
                 (view, year, month, day) -> { deadline = new Date(year - 1900, month, day); }
@@ -148,7 +153,10 @@ public class AddDebtFragment extends Fragment {
         if(MainActivity.bluetoothAdapter == null){
             bluetoothButton.setEnabled(false);
         }
-        bluetoothButton.setOnClickListener(v -> getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class)));
+        bluetoothButton.setOnClickListener(v -> {
+            getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class));
+            hideKeyboard();
+        });
     }
 
 
@@ -231,6 +239,15 @@ public class AddDebtFragment extends Fragment {
             if( textField.getText().toString().matches("") ) { return true; }
         }
         return false;
+    }
+
+
+    public void hideKeyboard() {
+        View view = this.getView();
+        if( view != null) {
+            InputMethodManager inputManager = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+            inputManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
+        }
     }
 
     public enum ErrorType {
