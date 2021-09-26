@@ -13,7 +13,6 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
@@ -35,11 +34,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public static final String SCREEN_KEY = "ScreenChoice";
     public static final String FRAGMENT_DEBT_KEY = "FragmentDebtKey";
     public static final String FRAGMENT_OVERVIEW_KEY = "OverviewKey";
+    public static final String FRAGMENT_BALANCE_KEY = "BalanceKey";
     public static final int ADD_DEBT_SCREEN = 0;
     public static final int BALANCE_SCREEN = 1;
     public static final int OVERVIEW_SCREEN = 2;
     public ArrayList<DebtEntry> debtData;
     public ArrayList<NameSumContainer> namesAndSums;
+    public int balance;
 
 
     private ViewPager2 pager;
@@ -58,7 +59,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         initDataManager();
         refreshData();
         addDebtFragment = new AddDebtFragment();
-        balanceFragment = new BalanceFragment();
+        balanceFragment = new BalanceFragment(balance);
         overviewFragment = new DebtOverviewFragment(this, namesAndSums);
         initUI();
         handleIntentExtra();
@@ -70,7 +71,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     protected void onResume() {
         super.onResume();
         refreshData();
-        sendToOverview();
+        sendInfoToOverview();
         //Find next deadline
         Date nextDeadline = findNearestDeadline();
         if( nextDeadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
@@ -140,17 +141,17 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private void sendInfoToBalanceFragment() {
         Bundle bundle = new Bundle();
         bundle.putSerializable(FRAGMENT_DEBT_KEY, nextDebt);
+        bundle.putSerializable(FRAGMENT_BALANCE_KEY, balance);
         balanceFragment.setArguments(bundle);
     }
 
 
     //Send names and debts to the OverviewFragment
-    public void sendToOverview() {
+    public void sendInfoToOverview() {
         Bundle overviewBundle = new Bundle();
         overviewBundle.putParcelableArrayList(FRAGMENT_OVERVIEW_KEY, namesAndSums);
         overviewFragment.setArguments( overviewBundle );
     }
-
 
 
     @Override
@@ -269,7 +270,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     public void refreshData() {
+        balance = 0;
         debtData = dataManager.getData();
         namesAndSums = dataManager.getNamesAndSumsOfDebts();
+        for(DebtEntry entry : debtData) {
+            balance += entry.amount;
+        }
     }
 }
