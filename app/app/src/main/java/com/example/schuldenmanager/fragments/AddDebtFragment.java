@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -221,12 +222,17 @@ public class AddDebtFragment extends Fragment {
 
 
     public void giveErrorToast(ErrorType error) {
+        Toast toast;
         switch(error){
             case WRONG_MONEY:
-                Toast.makeText(getActivity(), R.string.money_input_error, Toast.LENGTH_SHORT).show();
+                toast = Toast.makeText(getActivity(), R.string.money_input_error, Toast.LENGTH_SHORT);
+                toast.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL, 0, 0);
+                toast.show();
                 break;
             case EMPTY_FIELDS:
-                Toast.makeText(getActivity(), R.string.empty_fields_error, Toast.LENGTH_SHORT).show();
+                toast = Toast.makeText(getActivity(), R.string.empty_fields_error, Toast.LENGTH_SHORT);
+                toast.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL, 0, 0);
+                toast.show();
                 break;
         }
     }
