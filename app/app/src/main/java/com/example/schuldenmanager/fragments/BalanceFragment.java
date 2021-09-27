@@ -2,7 +2,12 @@ package com.example.schuldenmanager.fragments;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.StyleSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -112,38 +117,54 @@ public class BalanceFragment extends Fragment {
 
     private void setupDeadlineInfo() {
         SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format) );
+
         if(getArguments() != null) {
+            //Get data and setup variables
             DebtEntry nextDebt = (DebtEntry) getArguments().getSerializable(MainActivity.FRAGMENT_DEBT_KEY);
             Date today = Calendar.getInstance().getTime();
             Date deadline = nextDebt.deadline;
-
             String date = formatter.format( nextDebt.deadline );
-            String formulation = "";
             String debtAmount = Money.getMoneyString( nextDebt.amount, false, false );
-
             String fromTo;
-            if( nextDebt.amount < 0 ) {
-                fromTo = "Gläubiger*in";
-            } else {
-                fromTo = "Schuldner*in";
-            }
+            SpannableStringBuilder infoText = new SpannableStringBuilder();
 
             nextDeadlineText.setTextColor( getActivity().getColor( R.color.gray ));
-            if( deadline.compareTo(today) >0 ) {
-                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline ist am " + date + " fällig. \n\n" + fromTo + " ist " + nextDebt.name;
-            } else if( deadline.equals(today) ) {
-                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline ist heute fällig! \n\n" + fromTo + " ist " + nextDebt.name;
-            } else if( deadline.compareTo(today) < 0 ) {
-                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline war am " + date + " fällig. \n\n" + fromTo + " ist " + nextDebt.name;
+
+            //Check if debtor or creditor
+            if( nextDebt.amount < 0 ) { fromTo = getString(R.string.name_glaeubiger); }
+            else { fromTo = getString(R.string.name_schuldner); }
+
+            //Adapt formulation based on the date of the deadline
+            String formulation = "";
+            if( deadline.compareTo(today) > 0 ) { formulation = "ist"; }
+            else if( deadline.compareTo(today) < 0 ) {
+                formulation = "war";
                 nextDeadlineText.setTextColor( getActivity().getColor( R.color.red ));
             }
+
+            //Build info text with some bold highlights
+            infoText.append("Die nächste Schuld über ");
+            int boldStart = infoText.length();
+            infoText.append(debtAmount)
+                    .setSpan( new StyleSpan(Typeface.BOLD), boldStart, infoText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE );
+            infoText.append(" mit Deadline " + formulation + " am ");
+            boldStart = infoText.length();
+            infoText.append(date)
+                    .setSpan( new StyleSpan(Typeface.BOLD), boldStart, infoText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE );
+            infoText.append(" fällig. \n\n" + fromTo + " ist " );
+            boldStart = infoText.length();
+            infoText.append(nextDebt.name)
+                    .setSpan( new StyleSpan(Typeface.BOLD), boldStart, infoText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE );
+
+            nextDeadlineText.setText( infoText );
+
+            //Set Listener to get to DetailActivity
             nextDeadlineText.setOnClickListener( (v) ->
             {
                 Intent intent = new Intent(getActivity(), DebtDetailActivity.class);
                 intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, nextDebt.name);
                 startActivity(intent);
             });
-            nextDeadlineText.setText( formulation );
         }
     }
 

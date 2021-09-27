@@ -65,7 +65,7 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="20"
+            android:layout_weight="25"
             android:layout_marginHorizontal="5dp"
             android:text="@string/name_glaeubiger"
             android:id="@+id/add_debt_name_tv" />
@@ -73,7 +73,7 @@
         <AutoCompleteTextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="80"
+            android:layout_weight="75"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:gravity="end"
