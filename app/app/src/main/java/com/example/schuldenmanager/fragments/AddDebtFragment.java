@@ -7,9 +7,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
+import android.util.Log;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
@@ -71,14 +74,22 @@ public class AddDebtFragment extends Fragment {
         deadline = DataManager.NULL_DATE; //Initialise with NULL_DATE to avoid null object reference
         setupAutocompletion();
 
+        ownOrOtherDebtSwitch.setOnCheckedChangeListener(
+                (buttonView, isChecked) -> handleSwitchClick( nameLabel, isChecked )
+        );
+
         amountInput.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL );
         amountInput.setOnFocusChangeListener(
                 (v, hasFocus) -> { if(!hasFocus) checkCorrectMoneyInput(); }
         );
         amountInput.setTextColor( getResources().getColor(R.color.red) );
-        ownOrOtherDebtSwitch.setOnCheckedChangeListener(
-                (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
-        );
+
+        reasonInput.setOnEditorActionListener(
+            (v, actionId, event) -> {
+                if(actionId == EditorInfo.IME_ACTION_DONE) hideKeyboard();
+                return true;
+            });
+
         addNewDebtButton.setOnClickListener( v -> { if( evalInput() ) setupIntent(); } );
         addDeadlineButton.setOnClickListener( v -> {
             toggleDeadlineView();
