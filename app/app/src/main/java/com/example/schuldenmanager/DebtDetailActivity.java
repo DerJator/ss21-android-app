@@ -1,10 +1,12 @@
 package com.example.schuldenmanager;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
@@ -134,9 +136,16 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     //Initiates and starts Intent to a certain Fragment of the MainActivity
     private void initIntentToScreen( int screenId, boolean withName ) {
-            Intent intent = new Intent(this, MainActivity.class);
-            if( withName ) intent.putExtra(ADD_DEBT_EXTRA_KEY, name);
-            intent.putExtra(MainActivity.SCREEN_KEY, screenId);
-            startActivity(intent);
+        Intent intent = new Intent(this, MainActivity.class);
+        if( withName ) intent.putExtra(ADD_DEBT_EXTRA_KEY, name);
+        intent.putExtra(MainActivity.SCREEN_KEY, screenId);
+        startActivity(intent);
+    }
+
+    @Override
+    protected void onStop() {
+        MainActivity.widgetUpdater.updateWidget(getApplicationContext());
+        super.onStop();
+
     }
 }

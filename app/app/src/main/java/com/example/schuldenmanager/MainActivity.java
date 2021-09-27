@@ -6,11 +6,14 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
+import android.appwidget.AppWidgetManager;
 import android.bluetooth.BluetoothAdapter;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -40,6 +43,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public static final int BALANCE_SCREEN = 1;
     public static final int OVERVIEW_SCREEN = 2;
     public static final BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+    public static WidgetUpdater widgetUpdater;
 
     public ArrayList<DebtEntry> debtData;
     public ArrayList<NameSumContainer> namesAndSums;
@@ -60,6 +64,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         initDataManager();
+        initWidgetUpdater();
         refreshData();
         addDebtFragment = new AddDebtFragment();
         balanceFragment = new BalanceFragment(balance);
@@ -67,6 +72,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         initUI();
         handleIntentExtra();
         myAlarm();
+    }
+
+    private void initWidgetUpdater() {
+        widgetUpdater = new WidgetUpdater();
     }
 
 
@@ -271,7 +280,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         return minDate;
     }
 
-
     public void refreshData() {
         balance = 0;
         debtData = dataManager.getData();
@@ -279,5 +287,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         for(DebtEntry entry : debtData) {
             balance += entry.amount;
         }
+    }
+
+    @Override
+    protected void onStop() {
+        widgetUpdater.updateWidget(getApplicationContext());
+        super.onStop();
     }
 }
