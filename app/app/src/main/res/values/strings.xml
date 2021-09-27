@@ -15,8 +15,8 @@
     <string name="others_debts">Schulden Anderer</string>
     <string name="euro">€</string>
     <string name="cent">ct</string>
-    <string name="name_glaeubiger">Gläubiger</string>
-    <string name="name_schuldner">Schuldner</string>
+    <string name="name_glaeubiger">Gläubiger*in</string>
+    <string name="name_schuldner">Schuldner*in</string>
     <string name="insert_name_hint">Name eingeben</string>
     <string name="insert_debt_hint">Betrag eingeben in</string>
     <string name="insert_reason_hint">Grund eingeben</string>
