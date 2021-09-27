@@ -3,12 +3,18 @@ package com.example.schuldenmanager.fragments;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
+import android.util.Log;
+import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -69,16 +75,27 @@ public class AddDebtFragment extends Fragment {
         deadline = DataManager.NULL_DATE; //Initialise with NULL_DATE to avoid null object reference
         setupAutocompletion();
 
+        ownOrOtherDebtSwitch.setOnCheckedChangeListener(
+                (buttonView, isChecked) -> handleSwitchClick( nameLabel, isChecked )
+        );
+
         amountInput.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL );
         amountInput.setOnFocusChangeListener(
                 (v, hasFocus) -> { if(!hasFocus) checkCorrectMoneyInput(); }
         );
         amountInput.setTextColor( getResources().getColor(R.color.red) );
-        ownOrOtherDebtSwitch.setOnCheckedChangeListener(
-                (buttonView, isChecked) -> { handleSwitchClick( nameLabel, isChecked ); }
-        );
-        addNewDebtButton.setOnClickListener( v -> {if( evalInput() ) setupIntent();} );
-        addDeadlineButton.setOnClickListener( v -> toggleDeadlineView() );
+
+        reasonInput.setOnEditorActionListener(
+            (v, actionId, event) -> {
+                if(actionId == EditorInfo.IME_ACTION_DONE) hideKeyboard();
+                return true;
+            });
+
+        addNewDebtButton.setOnClickListener( v -> { if( evalInput() ) setupIntent(); } );
+        addDeadlineButton.setOnClickListener( v -> {
+            toggleDeadlineView();
+            hideKeyboard();
+        });
         datePicker.setMinDate(debtDate.getTime());
         datePicker.setOnDateChangedListener(
                 (view, year, month, day) -> { deadline = new Date(year - 1900, month, day); }
@@ -148,7 +165,10 @@ public class AddDebtFragment extends Fragment {
         if(MainActivity.bluetoothAdapter == null){
             bluetoothButton.setEnabled(false);
         }
-        bluetoothButton.setOnClickListener(v -> getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class)));
+        bluetoothButton.setOnClickListener(v -> {
+            getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class));
+            hideKeyboard();
+        });
     }
 
 
@@ -202,12 +222,17 @@ public class AddDebtFragment extends Fragment {
 
 
     public void giveErrorToast(ErrorType error) {
+        Toast toast;
         switch(error){
             case WRONG_MONEY:
-                Toast.makeText(getActivity(), R.string.money_input_error, Toast.LENGTH_SHORT).show();
+                toast = Toast.makeText(getActivity(), R.string.money_input_error, Toast.LENGTH_SHORT);
+                toast.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL, 0, 0);
+                toast.show();
                 break;
             case EMPTY_FIELDS:
-                Toast.makeText(getActivity(), R.string.empty_fields_error, Toast.LENGTH_SHORT).show();
+                toast = Toast.makeText(getActivity(), R.string.empty_fields_error, Toast.LENGTH_SHORT);
+                toast.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL, 0, 0);
+                toast.show();
                 break;
         }
     }
@@ -231,6 +256,15 @@ public class AddDebtFragment extends Fragment {
             if( textField.getText().toString().matches("") ) { return true; }
         }
         return false;
+    }
+
+
+    public void hideKeyboard() {
+        View view = this.getView();
+        if( view != null) {
+            InputMethodManager inputManager = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+            inputManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
+        }
     }
 
     public enum ErrorType {
