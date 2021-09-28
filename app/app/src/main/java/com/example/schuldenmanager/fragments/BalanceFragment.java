@@ -5,10 +5,8 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Spannable;
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.style.StyleSpan;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,7 +24,6 @@ import com.example.schuldenmanager.database.NameSumContainer;
 import org.eazegraph.lib.charts.PieChart;
 import org.eazegraph.lib.models.PieModel;
 
-import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -88,15 +85,13 @@ public class BalanceFragment extends Fragment {
         pieChart.clearChart();
         pieChart.setInnerValueColor(Color.WHITE);
         pieChart.setInnerPaddingColor(Color.WHITE);
+
         if(!namesAndSums.isEmpty()) {
             pieChart.setVisibility(View.VISIBLE);
             for (NameSumContainer nameSum : namesAndSums) {
                 amount = nameSum.sumOfDebts;
-                if (amount < 0) {
-                    negativeDebtsSum += abs(amount);
-                } else {
-                    positiveDebtsSum += amount;
-                }
+                if (amount < 0) { negativeDebtsSum += abs(amount); }
+                else { positiveDebtsSum += amount; }
             }
             PieModel pieSlicePos = new PieModel("Positive Debts", positiveDebtsSum, getContext().getColor(R.color.green));
             PieModel pieSliceNeg = new PieModel("Negative Debts", negativeDebtsSum, getContext().getColor(R.color.red));
