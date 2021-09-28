@@ -43,9 +43,14 @@ public class BalanceFragment extends Fragment {
     private ArrayList<NameSumContainer> namesAndSums;
     private int balance;
 
+    //Static initializer for BalanceFragment, because creating a new non-standard constructor should be avoided
+    public static BalanceFragment newInstance( int balance ) {
+        BalanceFragment newFragment = new BalanceFragment();
+        Bundle startData = new Bundle();
+        startData.putInt(MainActivity.FRAGMENT_BALANCE_KEY, balance);
+        newFragment.setArguments( startData );
 
-    public BalanceFragment( int balance ) {
-        this.balance = balance;
+        return newFragment;
     }
 
 

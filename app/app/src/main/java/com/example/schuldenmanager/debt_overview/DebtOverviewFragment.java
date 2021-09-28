@@ -5,6 +5,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -26,20 +27,24 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
 
     private DebtOverviewAdapter adapter;
     private View layout;
-    private final Activity activity;
+    private Activity activity;
     private ArrayList<NameSumContainer> nameSums;
 
-    public DebtOverviewFragment(Activity mainActivity, ArrayList<NameSumContainer> nameSums) {
-        super();
-        this.activity = mainActivity;
-        this.nameSums = nameSums;
+    //Static initializer for BalanceFragment, because creating a new non-standard constructor should be avoided
+    public static DebtOverviewFragment getInstance(ArrayList<NameSumContainer> nameSums) {
+        DebtOverviewFragment newFragment = new DebtOverviewFragment();
+        Bundle startData = new Bundle();
+        startData.putParcelableArrayList(MainActivity.FRAGMENT_OVERVIEW_KEY, nameSums);
+
+        return newFragment;
     }
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         layout = inflater.inflate(R.layout.fragment_debt_overview, null);
         initUI();
-        adapter.updateData(nameSums);
+        handleInfoFromActivity();
         return layout;
     }
 
@@ -48,6 +53,13 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
     public void onResume() {
         super.onResume();
         handleInfoFromActivity();
+    }
+
+
+    @Override
+    public void onAttach(Context context){
+        super.onAttach(context);
+        activity = (Activity) context;
     }
 
 
