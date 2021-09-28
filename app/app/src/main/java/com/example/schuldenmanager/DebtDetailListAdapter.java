@@ -15,11 +15,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
+import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 
 public class DebtDetailListAdapter extends ArrayAdapter {
 
@@ -69,7 +71,12 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         reasonTV.setText(entry.reason);
         DateFormat dateFormat = new SimpleDateFormat( context.getString(R.string.date_format) );
         dateTV.setText(dateFormat.format(entry.date));
-        deadlineTV.setText("deadline: " + dateFormat.format((entry.deadline)));
+        if(entry.deadline.compareTo(DataManager.NULL_DATE) != 0){
+            deadlineTV.setText("Deadline: " + dateFormat.format((entry.deadline)));
+        }else{
+            deadlineTV.setText("Deadline: - ");
+        }
+
         deleteBtn.setOnClickListener(v -> {
             debtEntryDeleteButtonListener.onSingleItemDeleteButtonClicked(position);
         });
