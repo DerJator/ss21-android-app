@@ -67,8 +67,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         initWidgetUpdater();
         refreshData();
         addDebtFragment = new AddDebtFragment();
-        balanceFragment = new BalanceFragment(balance);
-        overviewFragment = new DebtOverviewFragment(this, namesAndSums);
+        balanceFragment = BalanceFragment.newInstance(balance);
+        overviewFragment = DebtOverviewFragment.getInstance(namesAndSums);
+        overviewFragment.onAttach(this);
         initUI();
         handleIntentExtra();
         myAlarm();
