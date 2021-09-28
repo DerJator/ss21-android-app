@@ -22,7 +22,7 @@ _Beschreiben Sie die wichtigsten Funktionen Ihrer Anwendung. Was können die Nut
 
 - Overview:
     * Anzeigen der Bilanzen pro Person in einer scrollbaren Liste
-    * Bei Tippen auf die Person wrd man auf eine detaillierte Ansicht weitergeleitet
+    * Bei Tippen auf die Person wird man auf eine detaillierte Ansicht weitergeleitet
 
 - Detail:
     * Anzeigen der Bilanz und aller Einzelschulden (mit Grund und Datum) einer Person
