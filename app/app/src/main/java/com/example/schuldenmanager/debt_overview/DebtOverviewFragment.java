@@ -1,5 +1,6 @@
 package com.example.schuldenmanager.debt_overview;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -8,6 +9,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,6 +28,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
     private View layout;
     private Activity activity;
     private ArrayList<NameSumContainer> nameSums;
+  
 
     //Static initializer for BalanceFragment, because creating a new non-standard constructor should be avoided
     public static DebtOverviewFragment getInstance(ArrayList<NameSumContainer> nameSums) {
@@ -35,7 +38,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
 
         return newFragment;
     }
-
+  
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -62,9 +65,9 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
 
     private void initUI(){
         RecyclerView recyclerView = layout.findViewById(R.id.nameRecyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(activity));
+        recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
 
-        adapter = new DebtOverviewAdapter(activity, this);
+        adapter = new DebtOverviewAdapter(getActivity(), this);
         recyclerView.setAdapter(adapter);
 
     }
