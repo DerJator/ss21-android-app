@@ -40,7 +40,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public static final int BALANCE_SCREEN = 1;
     public static final int OVERVIEW_SCREEN = 2;
     public static final BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
-    public static WidgetUpdater widgetUpdater;
 
     public ArrayList<DebtEntry> debtData;
     public ArrayList<NameSumContainer> namesAndSums;
@@ -61,7 +60,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         initDataManager();
-        initWidgetUpdater();
         refreshData();
         addDebtFragment = new AddDebtFragment();
         balanceFragment = BalanceFragment.newInstance(balance);
@@ -71,11 +69,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         handleIntentExtra();
         myAlarm();
     }
-
-    private void initWidgetUpdater() {
-        widgetUpdater = new WidgetUpdater();
-    }
-
 
     @Override
     protected void onResume() {
@@ -285,11 +278,5 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         for(DebtEntry entry : debtData) {
             balance += entry.amount;
         }
-    }
-
-    @Override
-    protected void onStop() {
-        widgetUpdater.updateWidget(getApplicationContext());
-        super.onStop();
     }
 }

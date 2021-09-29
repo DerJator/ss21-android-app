@@ -9,6 +9,7 @@ import android.util.Log;
 import androidx.room.Room;
 
 import com.example.schuldenmanager.Widget;
+import com.example.schuldenmanager.WidgetUpdater;
 
 import net.sqlcipher.database.SQLiteDatabase;
 import net.sqlcipher.database.SupportFactory;
@@ -24,11 +25,14 @@ public class DataManager {
     private DateComparator comparator;
     private Context mContext;
 
+    private WidgetUpdater widgetUpdater;
+
     public DataManager(Context context){
         comparator = new DateComparator();
         // get data from Database
         initDatabase(context);
         mContext = context;
+        widgetUpdater = new WidgetUpdater(mContext);
     }
 
     private void initDatabase(Context context) {
@@ -54,7 +58,7 @@ public class DataManager {
         }).start();
         data.add(newDebt);
         sortData();
-        updateWidget();
+        widgetUpdater.updateWidget(getData());
     }
 
     public void remove(DebtEntry remDebt){
@@ -62,7 +66,7 @@ public class DataManager {
             debtEntryDAO.delete(remDebt);
         }).start();
         data.remove(remDebt);
-        updateWidget();
+        widgetUpdater.updateWidget(getData());
     }
 
     public ArrayList<DebtEntry> getData(){
@@ -83,16 +87,5 @@ public class DataManager {
 
     public void sortData(){
         data.sort( comparator );
-    }
-
-    private void updateWidget(){
-        Log.d("Database", "updateWidget()");
-        Intent intent = new Intent(mContext, Widget.class);
-        intent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-        // Use an array and EXTRA_APPWIDGET_IDS instead of AppWidgetManager.EXTRA_APPWIDGET_ID,
-        // since it seems the onUpdate() is only fired on that:
-        int[] ids = AppWidgetManager.getInstance(mContext).getAppWidgetIds(new ComponentName(mContext, Widget.class));
-        intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
-        mContext.sendBroadcast(intent);
     }
 }
