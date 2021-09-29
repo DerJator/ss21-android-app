@@ -2,6 +2,7 @@ package com.example.schuldenmanager.debt_overview;
 
 import android.app.Activity;
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -62,9 +63,9 @@ public class DebtOverviewAdapter extends RecyclerView.Adapter<DebtOverviewViewho
         return namesAndDebtSums.size();
     }
 
-    public void updateData(){
-        new Thread(() -> {
-            namesAndDebtSums = MainActivity.dataManager.getNamesAndSumsOfDebts();
+    public void updateData(ArrayList<NameSumContainer> nameSums){
+        new Thread(() -> { //Somehow only seems to work with Thread?
+            namesAndDebtSums = nameSums;
             mainActivity.runOnUiThread(this);
         }).start();
     }

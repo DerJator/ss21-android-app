@@ -34,13 +34,19 @@
                 android:layout_height="wrap_content"
                 android:id="@+id/debt_detail_list_item_reason"
                 android:gravity="start"
-                android:textSize="20sp"/>
+                android:textSize="16sp"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="start"
                 android:id="@+id/debt_detail_list_item_date"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:id="@+id/debt_detail_list_item_deadline"/>
 
         </LinearLayout>
 

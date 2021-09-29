@@ -4,14 +4,15 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:gravity="center">
+    android:gravity="center"
+    android:background="@color/cardview_light_background">
 
-        <TextView
-            android:id="@+id/widget_latest_deadline"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/latest_deadline"
-            android:gravity="center"/>
+    <TextView
+        android:id="@+id/widget_latest_deadline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/latest_deadline"
+        android:gravity="center"/>
 
     <LinearLayout
         android:layout_width="match_parent"

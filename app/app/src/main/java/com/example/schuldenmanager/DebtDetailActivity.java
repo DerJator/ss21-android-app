@@ -10,12 +10,10 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
-import com.example.schuldenmanager.debt_overview.DebtOverviewFragment;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -26,7 +24,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
     private DebtDetailListAdapter debtEntryArrayAdapter;
     private final DataManager dataManager = MainActivity.dataManager;
 
-    public static final String ADD_DEBT_EXTRA_KEY = "AddDebtName";
+    public static final String ADD_DEBT_NAME_KEY = "AddDebtNameKey";
     private String name;
 
     @Override
@@ -64,7 +62,6 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         ImageButton deleteBtn = findViewById(R.id.debt_detail_delete_btn);
         ListView debtEntriesLV = findViewById(R.id.debt_detail_list_view);
         FloatingActionButton backButton = findViewById(R.id.back_button);
-        FloatingActionButton settlementButton = findViewById(R.id.settlement_button);
         FloatingActionButton addToThisNameButton = findViewById(R.id.add_to_this_name_button);
 
         nameTV.setText(name);
@@ -77,8 +74,6 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
         addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN, true ) );
         backButton.setOnClickListener(v -> initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false ) );
-        settlementButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Hier Verrechnen adden", Toast.LENGTH_SHORT).show();});
     }
 
 
@@ -87,7 +82,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         Intent intent = getIntent();
         if(intent.getExtras() != null){
             Bundle extras = intent.getExtras();
-            retVal = extras.getString(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
+            retVal = extras.getString(DebtDetailActivity.ADD_DEBT_NAME_KEY);
         } else{
             // sollte nicht passieren, passiert beim starten von AddDebtActivity aus.
             retVal = "Fehler";
@@ -157,9 +152,9 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     //Initiates and starts Intent to a certain Fragment of the MainActivity
     private void initIntentToScreen( int screenId, boolean withName ) {
-            Intent intent = new Intent(this, MainActivity.class);
-            if( withName ) intent.putExtra(ADD_DEBT_EXTRA_KEY, name);
-            intent.putExtra(MainActivity.SCREEN_KEY, screenId);
-            startActivity(intent);
+        Intent intent = new Intent(this, MainActivity.class);
+        if( withName ) intent.putExtra(ADD_DEBT_NAME_KEY, name);
+        intent.putExtra(MainActivity.SCREEN_KEY, screenId);
+        startActivity(intent);
     }
 }

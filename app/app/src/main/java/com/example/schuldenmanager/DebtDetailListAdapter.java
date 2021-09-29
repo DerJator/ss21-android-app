@@ -15,12 +15,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
+import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
 
 import java.lang.reflect.Array;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 
 public class DebtDetailListAdapter extends ArrayAdapter {
 
@@ -54,6 +56,7 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         TextView amountTV = customItem.findViewById(R.id.debt_detail_list_item_amount);
         TextView reasonTV = customItem.findViewById(R.id.debt_detail_list_item_reason);
         TextView dateTV = customItem.findViewById(R.id.debt_detail_list_item_date);
+        TextView deadlineTV = customItem.findViewById(R.id.debt_detail_list_item_deadline);
         ImageButton deleteBtn = customItem.findViewById(R.id.debt_detail_list_item_delete_btn);
         ImageButton bluetoothBtn = customItem.findViewById(R.id.bluetooth_send_button);
         bluetoothBtn.setEnabled(MainActivity.bluetoothAdapter != null); // if bluetooth not available, disable button
@@ -69,9 +72,13 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         reasonTV.setText(entry.reason);
         DateFormat dateFormat = new SimpleDateFormat( context.getString(R.string.date_format) );
         dateTV.setText(dateFormat.format(entry.date));
+        if(entry.deadline.compareTo(DataManager.NULL_DATE) != 0){
+            deadlineTV.setText("Deadline: " + dateFormat.format((entry.deadline)));
+        }else{
+            deadlineTV.setText("Deadline: - ");
+        }
+
         deleteBtn.setOnClickListener(v -> {
-            // TODO
-            Log.d("DebtDetailListItem", "deletebtn clicked for position " + position);
             debtEntryDeleteButtonListener.onSingleItemDeleteButtonClicked(position);
         });
         bluetoothBtn.setOnClickListener(v -> {

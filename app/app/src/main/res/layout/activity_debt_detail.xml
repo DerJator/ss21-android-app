@@ -73,13 +73,6 @@
             android:layout_alignParentStart="true"
             />
         <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/settlement_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:layout_centerHorizontal="true"
-            />
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/add_to_this_name_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

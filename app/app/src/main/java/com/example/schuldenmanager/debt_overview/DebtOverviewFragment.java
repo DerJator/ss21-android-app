@@ -15,26 +15,53 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.schuldenmanager.DebtDetailActivity;
+import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
+import com.example.schuldenmanager.database.NameSumContainer;
+
+import java.util.ArrayList;
 
 
 public class DebtOverviewFragment extends Fragment implements DebtOverviewViewholder.OverviewListListener {
 
     private DebtOverviewAdapter adapter;
     private View layout;
+    private Activity activity;
+    private ArrayList<NameSumContainer> nameSums;
+  
+
+    //Static initializer for BalanceFragment, because creating a new non-standard constructor should be avoided
+    public static DebtOverviewFragment getInstance(ArrayList<NameSumContainer> nameSums) {
+        DebtOverviewFragment newFragment = new DebtOverviewFragment();
+        Bundle startData = new Bundle();
+        startData.putParcelableArrayList(MainActivity.NAMES_AND_SUMS_KEY, nameSums);
+
+        return newFragment;
+    }
+  
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         layout = inflater.inflate(R.layout.fragment_debt_overview, null);
         initUI();
+        handleInfoFromActivity();
         return layout;
     }
+
 
     @Override
     public void onResume() {
         super.onResume();
-        adapter.updateData();
+        handleInfoFromActivity();
     }
+
+
+    @Override
+    public void onAttach(Context context){
+        super.onAttach(context);
+        activity = (Activity) context;
+    }
+
 
     private void initUI(){
         RecyclerView recyclerView = layout.findViewById(R.id.nameRecyclerView);
@@ -45,10 +72,20 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
 
     }
 
+
+    private void handleInfoFromActivity(){
+        Bundle data = getArguments();
+        if( data != null ){
+            nameSums = data.getParcelableArrayList(MainActivity.NAMES_AND_SUMS_KEY);
+            adapter.updateData(nameSums);
+        }
+    }
+
+
     @Override
     public void onListElementClicked(String name) {
-        Intent intent = new Intent(getActivity(), DebtDetailActivity.class);
-        intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
+        Intent intent = new Intent(activity, DebtDetailActivity.class);
+        intent.putExtra(DebtDetailActivity.ADD_DEBT_NAME_KEY, name);
         startActivity(intent);
     }
 

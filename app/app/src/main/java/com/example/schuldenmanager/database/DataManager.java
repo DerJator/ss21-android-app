@@ -1,9 +1,15 @@
 package com.example.schuldenmanager.database;
 
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 
 import androidx.room.Room;
+
+import com.example.schuldenmanager.Widget;
+import com.example.schuldenmanager.WidgetUpdater;
 
 import net.sqlcipher.database.SQLiteDatabase;
 import net.sqlcipher.database.SupportFactory;
@@ -14,15 +20,19 @@ import java.util.Date;
 public class DataManager {
     public final static Date NULL_DATE = new Date(0);
     private ArrayList<DebtEntry> data;
-    // TODO: Datenbank
 
     private DebtEntryDAO debtEntryDAO;
     private DateComparator comparator;
+    private Context mContext;
+
+    private WidgetUpdater widgetUpdater;
 
     public DataManager(Context context){
         comparator = new DateComparator();
         // get data from Database
         initDatabase(context);
+        mContext = context;
+        widgetUpdater = new WidgetUpdater(mContext);
     }
 
     private void initDatabase(Context context) {
@@ -48,6 +58,7 @@ public class DataManager {
         }).start();
         data.add(newDebt);
         sortData();
+        widgetUpdater.updateWidget(getData());
     }
 
     public void remove(DebtEntry remDebt){
@@ -55,6 +66,7 @@ public class DataManager {
             debtEntryDAO.delete(remDebt);
         }).start();
         data.remove(remDebt);
+        widgetUpdater.updateWidget(getData());
     }
 
     public ArrayList<DebtEntry> getData(){

@@ -2,8 +2,11 @@ package com.example.schuldenmanager.fragments;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
-import android.util.Log;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.style.StyleSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,7 +24,6 @@ import com.example.schuldenmanager.database.NameSumContainer;
 import org.eazegraph.lib.charts.PieChart;
 import org.eazegraph.lib.models.PieModel;
 
-import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -36,13 +38,26 @@ public class BalanceFragment extends Fragment {
     private PieChart pieChart;
     private TextView nextDeadlineText;
     private ArrayList<NameSumContainer> namesAndSums;
+    private int balance;
+
+    //Static initializer for BalanceFragment, because creating a new non-standard constructor should be avoided
+    public static BalanceFragment newInstance( int balance ) {
+        BalanceFragment newFragment = new BalanceFragment();
+        Bundle startData = new Bundle();
+        startData.putInt(MainActivity.BALANCE_KEY, balance);
+        newFragment.setArguments( startData );
+
+        return newFragment;
+    }
 
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         layout = inflater.inflate(R.layout.fragment_balance, null);
-        updateNamesAndSums();
         initUI();
+        updateNamesAndSums();
+        refreshBalance();
+        setupDeadlineInfo();
         return layout;
     }
 
@@ -70,15 +85,13 @@ public class BalanceFragment extends Fragment {
         pieChart.clearChart();
         pieChart.setInnerValueColor(Color.WHITE);
         pieChart.setInnerPaddingColor(Color.WHITE);
+
         if(!namesAndSums.isEmpty()) {
             pieChart.setVisibility(View.VISIBLE);
             for (NameSumContainer nameSum : namesAndSums) {
                 amount = nameSum.sumOfDebts;
-                if (amount < 0) {
-                    negativeDebtsSum += abs(amount);
-                } else {
-                    positiveDebtsSum += amount;
-                }
+                if (amount < 0) { negativeDebtsSum += abs(amount); }
+                else { positiveDebtsSum += amount; }
             }
             PieModel pieSlicePos = new PieModel("Positive Debts", positiveDebtsSum, getContext().getColor(R.color.green));
             PieModel pieSliceNeg = new PieModel("Negative Debts", negativeDebtsSum, getContext().getColor(R.color.red));
@@ -92,49 +105,67 @@ public class BalanceFragment extends Fragment {
 
 
     private void refreshBalance() {
-        int balance = 0;
-        for(DebtEntry entry: MainActivity.dataManager.getData()) {
-            balance += entry.amount;
+        //get balance from Bundle
+        Bundle bundle = getArguments();
+        if( bundle != null && bundle.containsKey( MainActivity.BALANCE_KEY)) {
+            balance = (int) bundle.getSerializable(MainActivity.BALANCE_KEY);
+            balanceAmount.setTextColor( getContext().getColor(Money.getMoneyColor( balance ) ));
+            balanceAmount.setText( Money.getMoneyString(balance, true, false) );
         }
-        balanceAmount.setTextColor( getContext().getColor(Money.getMoneyColor( balance ) ));
-        balanceAmount.setText( Money.getMoneyString(balance, true, false) );
     }
 
 
     private void setupDeadlineInfo() {
         SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format) );
-        if(getArguments() != null) {
+
+        Bundle bundle = getArguments();
+        if( bundle != null && bundle.containsKey(MainActivity.NEXT_DEBT_KEY) ) {
+            //Get data and setup variables
+            DebtEntry nextDebt = (DebtEntry) bundle.getSerializable(MainActivity.NEXT_DEBT_KEY);
             Date today = Calendar.getInstance().getTime();
-            DebtEntry nextDebt = (DebtEntry) getArguments().getSerializable(MainActivity.FRAGMENT_DEBT_KEY);
             Date deadline = nextDebt.deadline;
             String date = formatter.format( nextDebt.deadline );
-            String nextDebtor = nextDebt.name;
-            String formulation = "";
-            String fromTo = "";
             String debtAmount = Money.getMoneyString( nextDebt.amount, false, false );
-
-            if( nextDebt.amount < 0 ) {
-                fromTo = "Gläubiger*in";
-            } else {
-                fromTo = "Schuldner*in";
-            }
+            String fromTo;
+            SpannableStringBuilder infoText = new SpannableStringBuilder();
 
             nextDeadlineText.setTextColor( getActivity().getColor( R.color.gray ));
-            if( deadline.compareTo(today) >0 ) {
-                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline ist am " + date + " fällig. \n\n" + fromTo + " ist " + nextDebt.name;
-            } else if( deadline.equals(today) ) {
-                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline ist heute fällig! \n\n" + fromTo + " ist " + nextDebt.name;
-            } else if( deadline.compareTo(today) < 0 ) {
-                formulation = "Die nächste Schuld über " + debtAmount + " mit Deadline war am " + date + " fällig. \n\n" + fromTo + " ist " + nextDebt.name;
+
+            //Check if debtor or creditor
+            if( nextDebt.amount < 0 ) { fromTo = getString(R.string.name_glaeubiger); }
+            else { fromTo = getString(R.string.name_schuldner); }
+
+            //Adapt formulation based on the date of the deadline
+            String formulation = "";
+            if( deadline.compareTo(today) > 0 ) { formulation = "ist"; }
+            else if( deadline.compareTo(today) < 0 ) {
+                formulation = "war";
                 nextDeadlineText.setTextColor( getActivity().getColor( R.color.red ));
             }
+
+            //Build info text with some bold highlights
+            infoText.append("Die nächste Schuld über ");
+            int boldStart = infoText.length();
+            infoText.append(debtAmount)
+                    .setSpan( new StyleSpan(Typeface.BOLD), boldStart, infoText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE );
+            infoText.append(" mit Deadline " + formulation + " am ");
+            boldStart = infoText.length();
+            infoText.append(date)
+                    .setSpan( new StyleSpan(Typeface.BOLD), boldStart, infoText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE );
+            infoText.append(" fällig. \n\n" + fromTo + " ist " );
+            boldStart = infoText.length();
+            infoText.append(nextDebt.name)
+                    .setSpan( new StyleSpan(Typeface.BOLD), boldStart, infoText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE );
+
+            nextDeadlineText.setText( infoText );
+
+            //Set Listener to get to DetailActivity
             nextDeadlineText.setOnClickListener( (v) ->
             {
                 Intent intent = new Intent(getActivity(), DebtDetailActivity.class);
-                intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, nextDebt.name);
+                intent.putExtra(DebtDetailActivity.ADD_DEBT_NAME_KEY, nextDebt.name);
                 startActivity(intent);
             });
-            nextDeadlineText.setText( formulation );
         }
     }
 
