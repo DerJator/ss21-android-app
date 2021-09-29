@@ -4,10 +4,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -32,6 +36,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         name = getName();
         initDebtEntries();
         initUI();
+        initBluetoothButton();
     }
 
     @Override
@@ -83,6 +88,23 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
             retVal = "Fehler";
         }
         return retVal;
+    }
+
+    private void initBluetoothButton(){
+        ImageButton bluetoothButton = findViewById(R.id.bluetooth_send_all_button);
+        if (MainActivity.bluetoothAdapter == null){
+            bluetoothButton.setEnabled(false);
+            return;
+        }
+        bluetoothButton.setOnClickListener(v -> {
+            onBluetoothButtonClick();
+        });
+    }
+
+    private void onBluetoothButtonClick(){
+        Intent intent = new Intent(DebtDetailActivity.this, BluetoothSendingDialogActivity.class);
+        intent.putExtra(BluetoothSendingDialogActivity.SEND_DEBT_CODE, debtEntries);
+        startActivity(intent);
     }
 
     private void updateUI() {

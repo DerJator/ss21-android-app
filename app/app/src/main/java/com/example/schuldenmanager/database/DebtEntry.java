@@ -24,19 +24,19 @@ public class DebtEntry implements Serializable {
     public UUID uuid;
 
     @ColumnInfo(name = "amount")
-    public final int amount;
+    public int amount;
 
     @ColumnInfo(name = "reason")
-    public final String reason;
+    public String reason;
 
     @ColumnInfo(name = "date")
-    public final Date date;
+    public Date date;
 
     @ColumnInfo(name = "name")
-    public final String name;
+    public String name;
 
     @ColumnInfo(name = "deadline")
-    public final Date deadline;
+    public Date deadline;
 
     @Ignore
     public static final DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -51,7 +51,7 @@ public class DebtEntry implements Serializable {
     }
 
     @Ignore
-    public String toJSON(){
+    public JSONObject toJSON(){
         JSONObject jsonObject = new JSONObject();
         try {
             jsonObject.put("amount", amount);
@@ -62,15 +62,14 @@ public class DebtEntry implements Serializable {
 
         } catch (JSONException e) {
             e.printStackTrace();
-            return "";
+            return null;
         }
-        return jsonObject.toString();
+        return jsonObject;
     }
 
     @Ignore
-    public static DebtEntry fromJSON(String jsonString){
+    public static DebtEntry fromJSON(JSONObject jsonObject){
         try {
-            JSONObject jsonObject = new JSONObject(jsonString);
             Date date = dateFormat.parse(jsonObject.getString("date"));
             Date deadline = dateFormat.parse(jsonObject.getString("deadline"));
             return new DebtEntry(

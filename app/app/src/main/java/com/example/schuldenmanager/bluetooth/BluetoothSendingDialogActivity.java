@@ -20,8 +20,11 @@ import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.DebtEntry;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.ArrayList;
 
 public class BluetoothSendingDialogActivity extends AbstractDialogActivity implements BluetoothDeviceListAdapter.DeviceListener {
 
@@ -30,6 +33,7 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
     private BluetoothDeviceListAdapter adapter;
     private JSONObject debtEntryJSON;
     private BluetoothConnectThread bluetoothConnectThread;
+    private ArrayList<DebtEntry> debtEntries;
 
     // Create a BroadcastReceiver for ACTION_FOUND.
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
@@ -80,14 +84,9 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
     }
 
     private void handleIntent(){
-        Bundle bundle = getIntent().getExtras();
-        if(bundle != null){
-            try {
-                debtEntryJSON = new JSONObject(bundle.getString(SEND_DEBT_CODE));
-                debtEntryJSON.put("amount", -debtEntryJSON.getInt("amount"));
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
+        debtEntries = (ArrayList<DebtEntry>) getIntent().getSerializableExtra(SEND_DEBT_CODE);
+        for(DebtEntry debtEntry: debtEntries){
+            debtEntry.amount *= -1;
         }
     }
 
@@ -150,33 +149,47 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
 
         DialogInterface.OnClickListener dialogClickListener = (dialog, which) -> {
             if(which == DialogInterface.BUTTON_POSITIVE){
-                try {
-                    startConnectThread(bluetoothDevice);
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
+                startConnectThread(bluetoothDevice);
             }
         };
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        try {
-            builder.setMessage("Willst du den Schuldeneintrag \"" + debtEntryJSON.getString("reason") + "\" mit " + name + " teilen?")
-                    .setPositiveButton("Ja", dialogClickListener)
-                    .setNegativeButton("Nein", dialogClickListener)
-                    .show();
-        } catch (JSONException e) {
-            e.printStackTrace();
+        String dialogMessage = "Willst du ";
+        if(debtEntries.size() == 1){
+            dialogMessage += "den Schuldeneintrag " + debtEntries.get(0).reason;
+        } else {
+            dialogMessage += "alle Schuldeneinträge von " + debtEntries.get(0).name;
         }
+        dialogMessage += " mit " + name + " teilen?";
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage(dialogMessage)
+                .setPositiveButton("Ja", dialogClickListener)
+                .setNegativeButton("Nein", dialogClickListener)
+                .show();
     }
 
-    private void startConnectThread(BluetoothDevice bluetoothDevice) throws JSONException {
+    private void startConnectThread(BluetoothDevice bluetoothDevice) {
         String ownName = nameEntry.getText().toString();
         if(ownName.equals("")){
             ownName = "Unbekannt";
         }
-        debtEntryJSON.put("name", nameEntry.getText().toString());
-        BluetoothConnectThread connectThread = new BluetoothConnectThread(bluetoothDevice, debtEntryJSON.toString(), this);
-        connectThread.start();
+
+        for(DebtEntry debtEntry: debtEntries){
+            debtEntry.name = nameEntry.getText().toString();
+        }
+
+        bluetoothConnectThread = new BluetoothConnectThread(bluetoothDevice,
+                convertDebtEntriesToJSON(debtEntries),
+                this);
+        bluetoothConnectThread.start();
+    }
+
+    private String convertDebtEntriesToJSON(ArrayList<DebtEntry> debtEntries){
+        JSONArray jsonArray = new JSONArray();
+        for(DebtEntry debtEntry: debtEntries){
+            jsonArray.put(debtEntry.toJSON());
+        }
+        return jsonArray.toString();
     }
 
     @Override
