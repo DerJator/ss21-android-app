@@ -3,6 +3,9 @@ package com.example.schuldenmanager;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -56,7 +59,6 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         TextView amountTV = customItem.findViewById(R.id.debt_detail_list_item_amount);
         TextView reasonTV = customItem.findViewById(R.id.debt_detail_list_item_reason);
         TextView dateTV = customItem.findViewById(R.id.debt_detail_list_item_date);
-        TextView deadlineTV = customItem.findViewById(R.id.debt_detail_list_item_deadline);
         ImageButton deleteBtn = customItem.findViewById(R.id.debt_detail_list_item_delete_btn);
         ImageButton bluetoothBtn = customItem.findViewById(R.id.bluetooth_send_button);
         bluetoothBtn.setEnabled(MainActivity.bluetoothAdapter != null); // if bluetooth not available, disable button
@@ -70,13 +72,16 @@ public class DebtDetailListAdapter extends ArrayAdapter {
             amountTV.setTextColor(context.getColor(R.color.green));
         }
         reasonTV.setText(entry.reason);
-        DateFormat dateFormat = new SimpleDateFormat( context.getString(R.string.date_format) );
-        dateTV.setText(dateFormat.format(entry.date));
-        if(entry.deadline.compareTo(DataManager.NULL_DATE) != 0){
-            deadlineTV.setText("Deadline: " + dateFormat.format((entry.deadline)));
-        }else{
-            deadlineTV.setText("Deadline: - ");
+        DateFormat dateFormatter = new SimpleDateFormat( context.getString(R.string.date_format) );
+        SpannableStringBuilder dateString = new SpannableStringBuilder( dateFormatter.format(entry.date) );
+
+        if(entry.deadline.compareTo(DataManager.NULL_DATE) != 0) {
+            int colorStart = dateString.length();
+            dateString.append(" -> ");
+            dateString.append(dateFormatter.format(entry.deadline));
+            dateString.setSpan(new ForegroundColorSpan(getContext().getColor(R.color.red)), colorStart, dateString.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
+        dateTV.setText(dateString);
 
         deleteBtn.setOnClickListener(v -> {
             debtEntryDeleteButtonListener.onSingleItemDeleteButtonClicked(position);
