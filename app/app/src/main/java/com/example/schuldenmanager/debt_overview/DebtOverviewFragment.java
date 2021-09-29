@@ -8,7 +8,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,9 +17,7 @@ import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.NameSumContainer;
 
-import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.jar.Attributes;
 
 
 public class DebtOverviewFragment extends Fragment implements DebtOverviewViewholder.OverviewListListener {
@@ -34,7 +31,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
     public static DebtOverviewFragment getInstance(ArrayList<NameSumContainer> nameSums) {
         DebtOverviewFragment newFragment = new DebtOverviewFragment();
         Bundle startData = new Bundle();
-        startData.putParcelableArrayList(MainActivity.FRAGMENT_OVERVIEW_KEY, nameSums);
+        startData.putParcelableArrayList(MainActivity.NAMES_AND_SUMS_KEY, nameSums);
 
         return newFragment;
     }
@@ -76,7 +73,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
     private void handleInfoFromActivity(){
         Bundle data = getArguments();
         if( data != null ){
-            nameSums = data.getParcelableArrayList(MainActivity.FRAGMENT_OVERVIEW_KEY);
+            nameSums = data.getParcelableArrayList(MainActivity.NAMES_AND_SUMS_KEY);
             adapter.updateData(nameSums);
         }
     }
@@ -85,7 +82,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
     @Override
     public void onListElementClicked(String name) {
         Intent intent = new Intent(activity, DebtDetailActivity.class);
-        intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
+        intent.putExtra(DebtDetailActivity.ADD_DEBT_NAME_KEY, name);
         startActivity(intent);
     }
 

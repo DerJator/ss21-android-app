@@ -6,14 +6,11 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
-import android.appwidget.AppWidgetManager;
 import android.bluetooth.BluetoothAdapter;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
-import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -36,9 +33,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     public static DataManager dataManager;
     public static final String SCREEN_KEY = "ScreenChoice";
-    public static final String FRAGMENT_DEBT_KEY = "FragmentDebtKey";
-    public static final String FRAGMENT_OVERVIEW_KEY = "OverviewKey";
-    public static final String FRAGMENT_BALANCE_KEY = "BalanceKey";
+    public static final String NEXT_DEBT_KEY = "NextDebtKey";
+    public static final String NAMES_AND_SUMS_KEY = "NamesAndSumsKey";
+    public static final String BALANCE_KEY = "BalanceKey";
     public static final int ADD_DEBT_SCREEN = 0;
     public static final int BALANCE_SCREEN = 1;
     public static final int OVERVIEW_SCREEN = 2;
@@ -153,8 +150,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     //Send information to the BalanceFragment
     private void sendInfoToBalanceFragment() {
         Bundle bundle = new Bundle();
-        bundle.putSerializable(FRAGMENT_DEBT_KEY, nextDebt);
-        bundle.putSerializable(FRAGMENT_BALANCE_KEY, balance);
+        bundle.putSerializable(NEXT_DEBT_KEY, nextDebt);
+        bundle.putSerializable(BALANCE_KEY, balance);
         balanceFragment.setArguments(bundle);
     }
 
@@ -162,7 +159,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     //Send names and debts to the OverviewFragment
     public void sendInfoToOverview() {
         Bundle overviewBundle = new Bundle();
-        overviewBundle.putParcelableArrayList(FRAGMENT_OVERVIEW_KEY, namesAndSums);
+        overviewBundle.putParcelableArrayList(NAMES_AND_SUMS_KEY, namesAndSums);
         overviewFragment.setArguments( overviewBundle );
     }
 
