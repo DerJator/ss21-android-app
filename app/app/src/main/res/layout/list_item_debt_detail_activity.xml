@@ -24,13 +24,15 @@
         <LinearLayout
             android:id="@+id/vertical_layout"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="46"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingVertical="5dp"
+                android:paddingEnd="5dp"
                 android:id="@+id/debt_detail_list_item_reason"
                 android:gravity="start"
                 android:textSize="22sp"/>
@@ -46,15 +48,17 @@
         <ImageButton
             android:id="@+id/bluetooth_send_button"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="13"
+            android:layout_gravity="center_vertical"
             android:src="@drawable/ic_baseline_bluetooth_24"/>
 
         <ImageButton
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:id="@+id/debt_detail_list_item_delete_btn"
             android:layout_weight="13"
+            android:layout_gravity="center_vertical"
             android:src="@drawable/ic_delete"/>
 
     </LinearLayout>
