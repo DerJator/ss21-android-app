@@ -135,11 +135,4 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         intent.putExtra(MainActivity.SCREEN_KEY, screenId);
         startActivity(intent);
     }
-
-    @Override
-    protected void onStop() {
-        MainActivity.widgetUpdater.updateWidget(getApplicationContext());
-        super.onStop();
-
-    }
 }

@@ -24,8 +24,10 @@ public class Widget extends AppWidgetProvider {
 
     private final static DataManager dataManager = MainActivity.dataManager;
 
-    static void updateAppWidget(Context context, AppWidgetManager appWidgetManager,
-                                int appWidgetId) {
+    static void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
+        //Log.d("Widget", "updateAppWidget()");
+        //Funktioniert leider nicht wenn man es auslagert um den Code nicht doppelt zu haben
+        //WidgetUpdater widgetUpdater = new WidgetUpdater(context);
 
         // Construct the RemoteViews object
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget);
@@ -38,14 +40,19 @@ public class Widget extends AppWidgetProvider {
         views.setOnClickPendingIntent(R.id.widget_add_btn, pendingIntent);
         // get latest deadline
         ArrayList<DebtEntry> entries = dataManager.getData();
+
+        //widgetUpdater.updateWidget(entries);
+
         DebtEntry latest_deadline_entry = null;
         for(DebtEntry entry : entries){
             if(latest_deadline_entry == null){
                 latest_deadline_entry = entry;
-            } else if (latest_deadline_entry.deadline.after(entry.deadline)){
+            } else if ((latest_deadline_entry.deadline.after(entry.deadline) && entry.deadline.compareTo(DataManager.NULL_DATE) != 0)
+                    || latest_deadline_entry.deadline.compareTo(DataManager.NULL_DATE) == 0){
                 latest_deadline_entry = entry;
             }
         }
+
         if((latest_deadline_entry != null) && (latest_deadline_entry.deadline.compareTo(DataManager.NULL_DATE) != 0)){
             Log.d("amount: ", "" + latest_deadline_entry.amount);
             views.setTextViewText(R.id.widget_reason, latest_deadline_entry.reason);
@@ -58,6 +65,11 @@ public class Widget extends AppWidgetProvider {
             views.setTextViewText(R.id.widget_name, latest_deadline_entry.name);
             DateFormat dateFormat = new SimpleDateFormat( context.getString(R.string.date_format) );
             views.setTextViewText(R.id.widget_latest_deadline, "aktuellste deadline: " + dateFormat.format(latest_deadline_entry.deadline));
+        }else{
+            views.setTextViewText(R.id.widget_latest_deadline, "");
+            views.setTextViewText(R.id.widget_amount, "");
+            views.setTextViewText(R.id.widget_reason, "");
+            views.setTextViewText(R.id.widget_name, "Keine Schuld fällig");
         }
 
         // Instruct the widget manager to update the widget
