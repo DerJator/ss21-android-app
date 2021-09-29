@@ -7,9 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
-import android.util.Log;
 import android.view.Gravity;
-import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -41,8 +39,7 @@ public class AddDebtFragment extends Fragment {
     private View layout;
     private String name = "";
     private boolean datePickerVisible = false;
-    private Date debtDate;
-    private Date deadline;
+    private Date debtDate, deadline;
     private Calendar calendar;
     private TextView nameLabel;
     private AutoCompleteTextView nameInput;
@@ -54,6 +51,7 @@ public class AddDebtFragment extends Fragment {
     private SwitchCompat ownOrOtherDebtSwitch;
     private EditText[] editTexts;
     private Button addDeadlineButton;
+    private Context activityContext;
 
     private final DataManager dataManager = MainActivity.dataManager;
 
@@ -105,18 +103,20 @@ public class AddDebtFragment extends Fragment {
     }
 
     private void handleIntentExtra() {
-        Bundle extras = getActivity().getIntent().getExtras();
-        if(extras != null){
-            if(extras.containsKey(DebtDetailActivity.ADD_DEBT_EXTRA_KEY)) {
-                name = (String) extras.get(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
-                nameInput.setText(name);
+        if(getActivity() != null) {
+            Bundle extras = getActivity().getIntent().getExtras();
+            if (extras != null) {
+                if (extras.containsKey(DebtDetailActivity.ADD_DEBT_NAME_KEY)) {
+                    name = (String) extras.get(DebtDetailActivity.ADD_DEBT_NAME_KEY);
+                    nameInput.setText(name);
+                }
             }
         }
     }
 
     private void setupIntent() {
         Intent intent = new Intent( getActivity(), DebtDetailActivity.class );
-        intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, name);
+        intent.putExtra(DebtDetailActivity.ADD_DEBT_NAME_KEY, name);
         startActivity(intent);
     }
 

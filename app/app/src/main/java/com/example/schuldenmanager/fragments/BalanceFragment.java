@@ -5,10 +5,8 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Spannable;
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.style.StyleSpan;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,7 +24,6 @@ import com.example.schuldenmanager.database.NameSumContainer;
 import org.eazegraph.lib.charts.PieChart;
 import org.eazegraph.lib.models.PieModel;
 
-import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -47,7 +44,7 @@ public class BalanceFragment extends Fragment {
     public static BalanceFragment newInstance( int balance ) {
         BalanceFragment newFragment = new BalanceFragment();
         Bundle startData = new Bundle();
-        startData.putInt(MainActivity.FRAGMENT_BALANCE_KEY, balance);
+        startData.putInt(MainActivity.BALANCE_KEY, balance);
         newFragment.setArguments( startData );
 
         return newFragment;
@@ -112,20 +109,21 @@ public class BalanceFragment extends Fragment {
     private void refreshBalance() {
         //get balance from Bundle
         Bundle bundle = getArguments();
-        if( bundle != null) {
-            balance = (int) bundle.getSerializable(MainActivity.FRAGMENT_BALANCE_KEY);
+        if( bundle != null && bundle.containsKey( MainActivity.BALANCE_KEY)) {
+            balance = (int) bundle.getSerializable(MainActivity.BALANCE_KEY);
+            balanceAmount.setTextColor( getContext().getColor(Money.getMoneyColor( balance ) ));
+            balanceAmount.setText( Money.getMoneyString(balance, true, false) );
         }
-        balanceAmount.setTextColor( getContext().getColor(Money.getMoneyColor( balance ) ));
-        balanceAmount.setText( Money.getMoneyString(balance, true, false) );
     }
 
 
     private void setupDeadlineInfo() {
         SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format) );
 
-        if(getArguments() != null) {
+        Bundle bundle = getArguments();
+        if( bundle != null && bundle.containsKey(MainActivity.NEXT_DEBT_KEY) ) {
             //Get data and setup variables
-            DebtEntry nextDebt = (DebtEntry) getArguments().getSerializable(MainActivity.FRAGMENT_DEBT_KEY);
+            DebtEntry nextDebt = (DebtEntry) bundle.getSerializable(MainActivity.NEXT_DEBT_KEY);
             Date today = Calendar.getInstance().getTime();
             Date deadline = nextDebt.deadline;
             String date = formatter.format( nextDebt.deadline );
@@ -167,7 +165,7 @@ public class BalanceFragment extends Fragment {
             nextDeadlineText.setOnClickListener( (v) ->
             {
                 Intent intent = new Intent(getActivity(), DebtDetailActivity.class);
-                intent.putExtra(DebtDetailActivity.ADD_DEBT_EXTRA_KEY, nextDebt.name);
+                intent.putExtra(DebtDetailActivity.ADD_DEBT_NAME_KEY, nextDebt.name);
                 startActivity(intent);
             });
         }
