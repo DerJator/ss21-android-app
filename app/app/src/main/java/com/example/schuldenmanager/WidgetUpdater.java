@@ -37,7 +37,7 @@ public class WidgetUpdater {
                 latest_deadline_entry = entry;
             }
         }
-        Log.d("WidgetUpdater", "latest_deadline.deadline: " + latest_deadline_entry.deadline);
+        // Log.d("WidgetUpdater", "latest_deadline.deadline: " + latest_deadline_entry.deadline);
         if((latest_deadline_entry != null) && (latest_deadline_entry.deadline.compareTo(DataManager.NULL_DATE) != 0)){
             Log.d("amount: ", "" + latest_deadline_entry.amount);
             views.setTextViewText(R.id.widget_reason, latest_deadline_entry.reason);
