@@ -1,5 +1,6 @@
 package com.example.schuldenmanager;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -216,6 +217,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             super(fa);
         }
 
+        @NonNull
         @Override
         public Fragment createFragment(int position) {
             Fragment returnedFragment;

@@ -95,9 +95,10 @@ public class AddDebtFragment extends Fragment {
             hideKeyboard();
         });
         datePicker.setMinDate(debtDate.getTime());
-        datePicker.setOnDateChangedListener(
-                (view, year, month, day) -> { deadline = new Date(year - 1900, month, day); }
-        );
+        datePicker.setOnDateChangedListener( (view, year, month, day) -> {
+            calendar.set(year, month, day);
+            deadline = calendar.getTime();
+        });
 
         initBluetoothButton();
     }

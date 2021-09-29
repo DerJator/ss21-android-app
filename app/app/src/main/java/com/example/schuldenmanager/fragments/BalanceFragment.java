@@ -85,15 +85,13 @@ public class BalanceFragment extends Fragment {
         pieChart.clearChart();
         pieChart.setInnerValueColor(Color.WHITE);
         pieChart.setInnerPaddingColor(Color.WHITE);
+
         if(!namesAndSums.isEmpty()) {
             pieChart.setVisibility(View.VISIBLE);
             for (NameSumContainer nameSum : namesAndSums) {
                 amount = nameSum.sumOfDebts;
-                if (amount < 0) {
-                    negativeDebtsSum += abs(amount);
-                } else {
-                    positiveDebtsSum += amount;
-                }
+                if (amount < 0) { negativeDebtsSum += abs(amount); }
+                else { positiveDebtsSum += amount; }
             }
             PieModel pieSlicePos = new PieModel("Positive Debts", positiveDebtsSum, getContext().getColor(R.color.green));
             PieModel pieSliceNeg = new PieModel("Negative Debts", negativeDebtsSum, getContext().getColor(R.color.red));
