@@ -18,8 +18,10 @@
             android:id="@+id/debt_detail_list_item_amount"
             android:layout_weight="28"
             android:gravity="end|center_vertical"
-            android:paddingRight="15dp"
-            android:textSize="22sp"/>
+            android:layout_marginEnd="15dp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="14sp"
+            android:autoSizeMaxTextSize="22sp"/>
 
         <LinearLayout
             android:id="@+id/vertical_layout"
@@ -31,15 +33,17 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="5dp"
-                android:paddingEnd="5dp"
+                android:layout_marginVertical="2dp"
+                android:layout_marginEnd="2dp"
                 android:id="@+id/debt_detail_list_item_reason"
                 android:gravity="start"
-                android:textSize="22sp"/>
+                android:textSize="19sp"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="2dp"
+                android:layout_marginEnd="2dp"
                 android:gravity="start"
                 android:id="@+id/debt_detail_list_item_date"/>
 

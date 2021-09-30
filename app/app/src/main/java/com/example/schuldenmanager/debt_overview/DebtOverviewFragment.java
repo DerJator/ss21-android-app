@@ -2,6 +2,7 @@ package com.example.schuldenmanager.debt_overview;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -69,7 +70,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
 
         adapter = new DebtOverviewAdapter(getActivity(), this);
         recyclerView.setAdapter(adapter);
-
+        recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
     }
 
 
