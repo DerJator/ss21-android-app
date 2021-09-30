@@ -73,11 +73,12 @@ public class DebtDetailListAdapter extends ArrayAdapter {
         }
         reasonTV.setText(entry.reason);
         DateFormat dateFormatter = new SimpleDateFormat( context.getString(R.string.date_format) );
-        SpannableStringBuilder dateString = new SpannableStringBuilder( dateFormatter.format(entry.date) );
+        SpannableStringBuilder dateString = new SpannableStringBuilder( "\uD83D\uDCC6 " );
+        dateString.append(dateFormatter.format(entry.date));
 
         if(entry.deadline.compareTo(DataManager.NULL_DATE) != 0) {
             int colorStart = dateString.length();
-            dateString.append(" -> ");
+            dateString.append("\n\uD83D\uDD51 ");
             dateString.append(dateFormatter.format(entry.deadline));
             dateString.setSpan(new ForegroundColorSpan(getContext().getColor(R.color.red)), colorStart, dateString.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
