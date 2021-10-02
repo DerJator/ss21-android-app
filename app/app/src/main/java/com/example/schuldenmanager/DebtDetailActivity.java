@@ -3,17 +3,18 @@ package com.example.schuldenmanager;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import com.example.schuldenmanager.bluetooth.BluetoothSendingDialogActivity;
 import com.example.schuldenmanager.database.DataManager;
 import com.example.schuldenmanager.database.DebtEntry;
-import com.example.schuldenmanager.debt_overview.DebtOverviewActivity;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 
@@ -23,7 +24,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
     private DebtDetailListAdapter debtEntryArrayAdapter;
     private final DataManager dataManager = MainActivity.dataManager;
 
-    public static final String ADD_DEBT_EXTRA_KEY = "AddDebtName";
+    public static final String ADD_DEBT_NAME_KEY = "AddDebtNameKey";
     private String name;
 
     @Override
@@ -35,6 +36,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         name = getName();
         initDebtEntries();
         initUI();
+        initBluetoothButton();
     }
 
     @Override
@@ -59,9 +61,8 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         TextView nameTV = findViewById(R.id.debt_detail_name);
         ImageButton deleteBtn = findViewById(R.id.debt_detail_delete_btn);
         ListView debtEntriesLV = findViewById(R.id.debt_detail_list_view);
-        Button addBtn = findViewById(R.id.add_debt_button);
-        Button balanceButton = findViewById(R.id.balance_button);
-        Button debtOverviewButton = findViewById(R.id.overview_button);
+        FloatingActionButton backButton = findViewById(R.id.back_button);
+        FloatingActionButton addToThisNameButton = findViewById(R.id.add_to_this_name_button);
 
         nameTV.setText(name);
 
@@ -71,16 +72,8 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         updateUI();
 
         deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
-
-        addBtn.setOnClickListener(v -> {
-            Log.d("DebtDetailActivity", "Addbtn clicked");
-            Intent i = new Intent(DebtDetailActivity.this, AddDebtActivity.class);
-            i.putExtra(ADD_DEBT_EXTRA_KEY, name);
-            startActivity(i);
-        });
-
-        balanceButton.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)));
-        debtOverviewButton.setOnClickListener(v -> startActivity(new Intent( this, DebtOverviewActivity.class)));
+        addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN, true ) );
+        backButton.setOnClickListener(v -> initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false ) );
     }
 
 
@@ -89,7 +82,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         Intent intent = getIntent();
         if(intent.getExtras() != null){
             Bundle extras = intent.getExtras();
-            retVal = extras.getString(DebtDetailActivity.ADD_DEBT_EXTRA_KEY);
+            retVal = extras.getString(DebtDetailActivity.ADD_DEBT_NAME_KEY);
         } else{
             // sollte nicht passieren, passiert beim starten von AddDebtActivity aus.
             retVal = "Fehler";
@@ -97,10 +90,29 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         return retVal;
     }
 
+    private void initBluetoothButton(){
+        ImageButton bluetoothButton = findViewById(R.id.bluetooth_send_all_button);
+        if (MainActivity.bluetoothAdapter == null){
+            bluetoothButton.setEnabled(false);
+            return;
+        }
+        bluetoothButton.setOnClickListener(v -> {
+            onBluetoothButtonClick();
+        });
+    }
+
+    private void onBluetoothButtonClick(){
+        Intent intent = new Intent(DebtDetailActivity.this, BluetoothSendingDialogActivity.class);
+        intent.putExtra(BluetoothSendingDialogActivity.SEND_DEBT_CODE, debtEntries);
+        startActivity(intent);
+    }
+
     private void updateUI() {
         TextView sumTV = findViewById(R.id.debt_detail_amount);
-        sumTV.setText(Money.getMoneyString(getSum(), false));
-        if(getSum() < 0){
+        boolean allEuroValues = Money.checkIfAllEuro( debtEntries );
+        int sumOfDebt = getSum();
+        sumTV.setText(Money.getMoneyString(sumOfDebt, true, allEuroValues));
+        if(sumOfDebt < 0){
             sumTV.setTextColor(getColor(R.color.red));
         }else{
             sumTV.setTextColor(getColor(R.color.green));
@@ -124,7 +136,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         }
         debtEntries.clear();
         updateUI();
-        if( debtEntries.isEmpty() ) changeToOverview();
+        if( debtEntries.isEmpty() ) initIntentToScreen(MainActivity.OVERVIEW_SCREEN, false);
     }
 
 
@@ -134,12 +146,15 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         debtEntries.remove(position);
         dataManager.remove(remEntry);
         updateUI();
-        if( debtEntries.isEmpty() ) changeToOverview();
+        if( debtEntries.isEmpty() ) initIntentToScreen(MainActivity.OVERVIEW_SCREEN, false);
     }
 
 
-    private void changeToOverview() {
-            Intent toOverview = new Intent(this, DebtOverviewActivity.class);
-            startActivity(toOverview);
+    //Initiates and starts Intent to a certain Fragment of the MainActivity
+    private void initIntentToScreen( int screenId, boolean withName ) {
+        Intent intent = new Intent(this, MainActivity.class);
+        if( withName ) intent.putExtra(ADD_DEBT_NAME_KEY, name);
+        intent.putExtra(MainActivity.SCREEN_KEY, screenId);
+        startActivity(intent);
     }
 }

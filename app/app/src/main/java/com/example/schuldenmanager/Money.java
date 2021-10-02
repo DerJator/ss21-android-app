@@ -2,30 +2,38 @@ package com.example.schuldenmanager;
 
 import android.util.Log;
 
+import com.example.schuldenmanager.database.DebtEntry;
+
+import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Money {
 
     //Convert integer amount in cent into String representing common syntax for money values
-    public static String getMoneyString( int amount, boolean withSign ){
-        String sign = "", zeroBuffer = "", decimalBuffer = "", centString = "", moneyString = "";
-        if(amount > 0) {
+    public static String getMoneyString( int amount, boolean withSign, boolean asEuro ){
+        String sign = "",moneyString = "";
+        if (amount > 0) {
             sign = "+";
-        } else if(amount < 0) {
+        } else if (amount < 0) {
             sign = "-";
             amount *= -1;
         }
-        int euros = amount / 100, cents = amount % 100;
-        if( cents == 0 ){
-            zeroBuffer = "0";
-        } else if( cents < 10 ){
-            decimalBuffer = "0";
-        }
-        centString = decimalBuffer + cents + zeroBuffer;
-        if(withSign) moneyString += sign.toString();
-        moneyString += euros + "," + centString + "€";
+        if (withSign) moneyString += sign;
 
+        if(!asEuro) {
+            String zeroBuffer = "", decimalBuffer = "", centString = "";
+            int euros = amount / 100, cents = amount % 100;
+            if (cents == 0) {
+                zeroBuffer = "0";
+            } else if (cents < 10) {
+                decimalBuffer = "0";
+            }
+            centString = decimalBuffer + cents + zeroBuffer;
+            moneyString += euros + "," + centString + "€";
+        } else {
+            moneyString += amount / 100 + "€";
+        }
         return moneyString;
     }
 
@@ -72,4 +80,28 @@ public class Money {
         }
         return trim;
     }
+
+
+    //Checks if all values are round euro values for aesthetics
+    public static boolean checkIfAllEuro( ArrayList<DebtEntry> dataList ) {
+        boolean allEuroValues = true;
+        for( DebtEntry entry : dataList) {
+            if(entry.amount % 100 != 0){
+                allEuroValues = false;
+                break;
+            }
+        }
+        return allEuroValues;
+    }
+
+    public static int getMoneyColor( int amount ){
+        if(amount > 0){
+            return R.color.green;
+        } else if(amount < 0){
+            return R.color.red;
+        } else {
+            return R.color.gray;
+        }
+    }
+
 }

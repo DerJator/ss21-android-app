@@ -15,8 +15,8 @@
     <string name="others_debts">Schulden Anderer</string>
     <string name="euro">€</string>
     <string name="cent">ct</string>
-    <string name="name_glaeubiger">Gläubiger</string>
-    <string name="name_schuldner">Schuldner</string>
+    <string name="name_glaeubiger">Gläubiger*in</string>
+    <string name="name_schuldner">Schuldner*in</string>
     <string name="insert_name_hint">Name eingeben</string>
     <string name="insert_debt_hint">Betrag eingeben in</string>
     <string name="insert_reason_hint">Grund eingeben</string>
@@ -24,4 +24,17 @@
     <string name="money_input_error">Bitte gültigen Eurobetrag eingeben!</string>
     <string name="empty_fields_error">Bitte alle Felder ausfüllen!</string>
     <string name="current_page">Aktuelle Seite</string>
+    <string name="deadline">Deadline</string>
+    <string name="add_deadline">Deadline hinzufügen</string>
+    <string name="remove_deadline">Deadline entfernen</string>
+    <string name="add_per_bluetooth_button">Per Bluetooth empfangen</string>
+    <string name="bluetooth_dialog_device_name">Name deines Geräts:</string>
+    <string name="bluetooth_dialog_mac_device">MAC-Adresse deines Geräts:</string>
+    <string name="bluetooth_dialog_username">Dein Name:</string>
+    <string name="bluetooth_zurueck_button_text">zurück</string>
+    <string name="bluetooth_scan_button_text">Nach Geräten scannen</string>
+    <string name="appwidget_text">EXAMPLE</string>
+    <string name="add_widget">Add widget</string>
+    <string name="latest_deadline">Nächste Deadline:</string>
+    <string name="date_format">dd.MM.YYYY</string>
 </resources>

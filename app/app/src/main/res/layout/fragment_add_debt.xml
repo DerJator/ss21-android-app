@@ -65,7 +65,7 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="20"
+            android:layout_weight="25"
             android:layout_marginHorizontal="5dp"
             android:text="@string/name_glaeubiger"
             android:id="@+id/add_debt_name_tv" />
@@ -73,12 +73,15 @@
         <AutoCompleteTextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="80"
+            android:layout_weight="75"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:gravity="end"
             android:hint="@string/insert_name_hint"
             android:completionThreshold="1"
+            android:singleLine="true"
+            android:imeOptions="actionNext"
+            android:nextFocusDown="@id/add_debt_betrag_edit_text"
             android:id="@+id/add_debt_name_view"
             app:layout_constraintLeft_toRightOf="@id/add_debt_name_tv" />
 
@@ -107,6 +110,9 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:hint="@string/insert_debt_hint"
+            android:singleLine="true"
+            android:imeOptions="actionNext"
+            android:nextFocusDown="@id/add_debt_reason_view"
             android:gravity="end"
             android:id="@+id/add_debt_betrag_edit_text" />
 
@@ -132,7 +138,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="20"
             android:layout_marginHorizontal="5dp"
-            android:id="@+id/add_debt_grund_tv"
+            android:id="@+id/add_debt_reason_text"
+            android:singleLine="true"
             android:text="@string/grund" />
 
         <AutoCompleteTextView
@@ -142,18 +149,57 @@
             android:layout_height="wrap_content"
             android:layout_weight="80"
             android:gravity="end"
+            android:singleLine="true"
+            android:imeOptions="actionDone"
             android:hint="@string/insert_reason_hint"
             android:id="@+id/add_debt_reason_view" />
 
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/linearLayout6"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="100"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout5"
+        >
+        <Button
+            android:id="@+id/add_deadline_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="40"
+            android:layout_margin="10dp"
+
+            android:text="@string/add_deadline"
+            android:textColor="@color/light_blue"
+
+            app:layout_constraintTop_toBottomOf="@id/linearLayout5"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <Button
+            android:id="@+id/get_per_bluetooth_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:layout_weight="60"
+
+            android:text="@string/add_per_bluetooth_button"
+            android:textColor="@color/light_blue"
+
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/linearLayout5" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/linearLayout5"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout6"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/add_debt_add_this_debt_button"
         android:layout_margin="5dp"
-        android:id="@+id/linearLayout6">
+        android:visibility="invisible"
+        android:id="@+id/linearLayoutDate">
 
         <TextView
             android:layout_width="wrap_content"
@@ -161,7 +207,7 @@
             android:layout_marginHorizontal="5dp"
             android:layout_gravity="center"
             android:id="@+id/add_debt_datum_tv"
-            android:text="@string/datum" />
+            android:text="@string/deadline" />
 
 
         <DatePicker
@@ -176,18 +222,14 @@
 
     <Button
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         android:layout_margin="5dp"
+        android:layout_height="wrap_content"
+
         android:text="@string/hinzuf_gen"
         android:textColor="@color/light_blue"
         android:id="@+id/add_debt_add_this_debt_button"
-        app:layout_constraintBottom_toTopOf="@id/ad_button_bar"/>
-
-    <include
-        android:id="@+id/ad_button_bar"
-        layout="@layout/button_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"/>
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
