@@ -33,3 +33,4 @@ _Beschreiben Sie hier die einzelnen Teammitglieder mit Namen, E-Mail-Adresse, Gi
     * Funktionalität der DebtDetailActivity und des AddDebtFragment
     * Widget
     * Notifications
+
