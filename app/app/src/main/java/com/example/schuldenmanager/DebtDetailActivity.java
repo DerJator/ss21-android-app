@@ -46,7 +46,13 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
     }
 
 
-    private void initDebtEntries() {
+    @Override
+    public void onBackPressed() {
+        //Funktion des back button
+    }
+
+
+        private void initDebtEntries() {
         ArrayList<DebtEntry> rem = new ArrayList<>();
         for(DebtEntry debtEntry : debtEntries){
             if(!debtEntry.name.equals(name)){
