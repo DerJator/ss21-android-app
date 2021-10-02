@@ -48,7 +48,7 @@ class NotificationHelper {
                 PendingIntent.FLAG_UPDATE_CURRENT);
 
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(mContext, channelID);
-        mBuilder.setSmallIcon(R.mipmap.ic_launcher);
+        mBuilder.setSmallIcon(R.mipmap.app_icon_foreground);
         mBuilder.setContentTitle("Schulden fällig")
                 .setContentText(entry.name + ": " + Money.getMoneyString(entry.amount, true,
                         true) + ", " + entry.reason)
