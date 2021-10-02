@@ -122,7 +122,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         pager.registerOnPageChangeCallback(callbackObject);
 
         //Select starting screen
-        pager.setCurrentItem(BALANCE_SCREEN);
+        pager.setCurrentItem(BALANCE_SCREEN, false);
     }
 
 
