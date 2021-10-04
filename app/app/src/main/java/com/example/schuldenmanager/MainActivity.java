@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
@@ -49,7 +50,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
-    private Button navToAddDebt, navToBalance, navToOverview;
+    private ImageButton navToAddDebt, navToBalance, navToOverview;
     private Fragment addDebtFragment, balanceFragment, overviewFragment;
     private DebtEntry nextDebt;
 
@@ -183,10 +184,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     private void setActiveButton(int currentPage) {
-        for( Button button : new Button[]{navToAddDebt, navToBalance, navToOverview} ){
-            button.setTextColor( getColor(R.color.light_blue) );
+        for( ImageButton button : new ImageButton[]{navToAddDebt, navToBalance, navToOverview} ){
+            //button.setTextColor( getColor(R.color.light_blue) );
         }
-        Button activeButton;
+        ImageButton activeButton;
         switch(currentPage) {
             case ADD_DEBT_SCREEN:
                 activeButton = navToAddDebt;
@@ -198,7 +199,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 activeButton = navToBalance;
                 break;
         }
-        activeButton.setTextColor( getColor(R.color.white) );
+        //activeButton.setTextColor( getColor(R.color.white) );
     }
 
 

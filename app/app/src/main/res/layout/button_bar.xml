@@ -6,28 +6,26 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="60dp"
         android:weightSum="3"
         android:id="@+id/buttonBar"
         android:background="@color/dark_accent"
         app:layout_constraintBottom_toBottomOf="parent">
 
-        <Button
+        <ImageButton
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginHorizontal="5dp"
+            android:layout_gravity="center"
             android:id="@+id/add_debt_button"
-            android:text="@string/addDebtButton"
-            android:textColor="@color/light_blue"
+            android:src="@drawable/ic_sharp_add_24"
+            android:scaleType="fitCenter"
             android:background="?android:attr/selectableItemBackground"
-            android:textStyle="bold"
-            android:textSize="30sp"
+            android:padding="10dp"
             android:layout_weight="1" />
 
-        <Button
+        <ImageButton
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginHorizontal="5dp"
             android:id="@+id/balance_button"
             android:text="@string/balanceButtonText"
             android:textColor="@color/light_blue"
@@ -35,11 +33,13 @@
             android:layout_weight="1"
              />
 
-        <Button
+        <ImageButton
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginHorizontal="5dp"
+            android:padding="10dp"
             android:id="@+id/overview_button"
+            android:src="@drawable/ic_sharp_format_list_numbered_rtl_30"
+            android:scaleType="fitCenter"
             android:text="@string/debtOverviewButtonText"
             android:textColor="@color/light_blue"
             android:background="?android:attr/selectableItemBackground"
