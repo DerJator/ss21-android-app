@@ -49,9 +49,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
-    private FragmentStateAdapter pagerAdapter;
     private Button navToAddDebt, navToBalance, navToOverview;
-    private ViewPager2.OnPageChangeCallback callbackObject;
     private Fragment addDebtFragment, balanceFragment, overviewFragment;
     private DebtEntry nextDebt;
 
@@ -107,9 +105,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         //set up pager
         pager = findViewById(R.id.pager);
-        pagerAdapter = new SlideAdapter(this);
+        FragmentStateAdapter pagerAdapter = new SlideAdapter(this);
         pager.setAdapter(pagerAdapter);
-        callbackObject = new ViewPager2.OnPageChangeCallback() {
+        ViewPager2.OnPageChangeCallback callbackObject = new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
                 super.onPageSelected(position);
