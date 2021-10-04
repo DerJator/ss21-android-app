@@ -51,7 +51,6 @@ public class AddDebtFragment extends Fragment {
     private SwitchCompat ownOrOtherDebtSwitch;
     private EditText[] editTexts;
     private Button addDeadlineButton;
-    private Context activityContext;
 
     private final DataManager dataManager = MainActivity.dataManager;
 
@@ -82,7 +81,7 @@ public class AddDebtFragment extends Fragment {
         amountInput.setOnFocusChangeListener(
             (v, hasFocus) -> { if(!hasFocus) correctMoneyInput(); }
         );
-        amountInput.setTextColor( getResources().getColor(R.color.red) );
+        amountInput.setTextColor( getResources().getColor(R.color.red, requireActivity().getTheme()) );
 
         addDeadlineButton.setOnClickListener( v -> {
             toggleDeadlineView();
@@ -94,7 +93,7 @@ public class AddDebtFragment extends Fragment {
             deadline = calendar.getTime();
         });
         addNewDebtButton.setOnClickListener( v -> { if( evalInput() ) setupIntent(); } );
-        
+
         initBluetoothButton();
     }
 
@@ -183,7 +182,9 @@ public class AddDebtFragment extends Fragment {
         } else {
             addDeadlineButton.setText(R.string.remove_deadline);
             dateLayout.setVisibility(View.VISIBLE);
-            datePicker.updateDate(debtDate.getYear(), debtDate.getMonth(), debtDate.getDay());
+            /*datePicker.updateDate(calendar.get(Calendar.YEAR),
+                                  calendar.get(Calendar.MONTH),
+                                  calendar.get(Calendar.DAY_OF_MONTH));*/
             deadline = debtDate;
         }
         datePickerVisible = !datePickerVisible;
@@ -212,7 +213,7 @@ public class AddDebtFragment extends Fragment {
             bluetoothButton.setEnabled(false);
         }
         bluetoothButton.setOnClickListener(v -> {
-            getActivity().startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class));
+            startActivity(new Intent(getActivity(), BluetoothReceiveDialogActivity.class));
             hideKeyboard();
         });
     }
@@ -221,8 +222,8 @@ public class AddDebtFragment extends Fragment {
     //Provides Views with lists for autocompletion
     private void setupAutocompletion() {
         ArrayList<DebtEntry> debtEntries = MainActivity.dataManager.getData();
-        ArrayList<String> debtorCreditorNames = new ArrayList<String>();
-        ArrayList<String> oldDebtReasons = new ArrayList<String>();
+        ArrayList<String> debtorCreditorNames = new ArrayList<>();
+        ArrayList<String> oldDebtReasons = new ArrayList<>();
         for(DebtEntry entry : debtEntries) {
             String currName = entry.name;
             String currReason = entry.reason;
@@ -233,9 +234,9 @@ public class AddDebtFragment extends Fragment {
                 oldDebtReasons.add( currReason );
             }
         }
-        ArrayAdapter<String> namesAdapter = new ArrayAdapter<String>(getActivity(), R.layout.support_simple_spinner_dropdown_item, debtorCreditorNames );
+        ArrayAdapter<String> namesAdapter = new ArrayAdapter<>(getActivity(), R.layout.support_simple_spinner_dropdown_item, debtorCreditorNames );
         nameInput.setAdapter( namesAdapter );
-        ArrayAdapter<String> reasonsAdapter = new ArrayAdapter<String>(getActivity(), R.layout.support_simple_spinner_dropdown_item, oldDebtReasons);
+        ArrayAdapter<String> reasonsAdapter = new ArrayAdapter<>(getActivity(), R.layout.support_simple_spinner_dropdown_item, oldDebtReasons);
         reasonInput.setAdapter( reasonsAdapter );
     }
 
@@ -249,7 +250,6 @@ public class AddDebtFragment extends Fragment {
         int sign;
         if ( ownOrOtherDebtSwitch.isChecked() ) { sign = 1; } // jemand anders schuldet einem was
         else { sign = -1; } // man selbst schuldet jemandem was
-
 
         String moneyString = correctMoneyInput();
         int amount = Money.getAmountInCent(moneyString);
@@ -268,7 +268,7 @@ public class AddDebtFragment extends Fragment {
         Toast toast;
         switch(error){
             case MONEY_AUTOCORRECTED:
-                toast = Toast.makeText(getActivity(), R.string.money_autocorrected_toast, Toast.LENGTH_SHORT);
+                toast = Toast.makeText(getActivity(), R.string.money_autocorrected_message, Toast.LENGTH_SHORT);
                 break;
             case EMPTY_FIELDS:
                 toast = Toast.makeText(getActivity(), R.string.empty_fields_error, Toast.LENGTH_SHORT);
@@ -295,10 +295,10 @@ public class AddDebtFragment extends Fragment {
     private void handleSwitchClick( TextView nameLabel, boolean isChecked ) {
         if(isChecked) {
             nameLabel.setText(R.string.name_schuldner);
-            amountInput.setTextColor( getResources().getColor(R.color.green) );
+            amountInput.setTextColor( getResources().getColor(R.color.green, requireActivity().getTheme()) );
         } else {
             nameLabel.setText(R.string.name_glaeubiger);
-            amountInput.setTextColor( getResources().getColor(R.color.red) );
+            amountInput.setTextColor( getResources().getColor(R.color.red, requireActivity().getTheme()) );
         }
     }
 
@@ -315,7 +315,7 @@ public class AddDebtFragment extends Fragment {
     public void hideKeyboard() {
         View view = this.getView();
         if( view != null) {
-            InputMethodManager inputManager = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+            InputMethodManager inputManager = (InputMethodManager) requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
             inputManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
     }
