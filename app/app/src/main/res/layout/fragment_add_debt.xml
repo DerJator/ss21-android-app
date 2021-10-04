@@ -112,7 +112,6 @@
             android:hint="@string/insert_debt_hint"
             android:singleLine="true"
             android:imeOptions="actionNext"
-            android:nextFocusDown="@id/add_debt_reason_view"
             android:gravity="end"
             android:id="@+id/add_debt_betrag_edit_text" />
 

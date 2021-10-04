@@ -48,14 +48,12 @@ public class Money {
         int amount = 0;
         if(euroMatcher.find()) {
             match += euroMatcher.group();
-            Log.d("Check€", match);
         }
         if(centMatcher.find()) {
             match += centMatcher.group();
         } else {
             match += "00";
         }
-        Log.d("CheckCt", match);
 
         return Integer.parseInt(match);
     }
@@ -70,13 +68,36 @@ public class Money {
     }
 
 
-    //Trims String containing money value to only have two decimal digits
+    //Trims String containing money value to be of the form E+.cc
     public static String trimMoneyString( String moneyString){
-        Pattern patternDecimal = Pattern.compile("\\d+([.,]\\d\\d)?");
-        Matcher matcher = patternDecimal.matcher(moneyString);
         String trim = "";
-        if(matcher.find()){
-            trim += matcher.group();
+        if( moneyString.charAt(0) != '.' ) {
+            Pattern patternDecimal = Pattern.compile("(?<!.)\\d+([.,]\\d\\d)?");
+            Matcher matcher = patternDecimal.matcher(moneyString);
+            if (matcher.find()) {
+                trim += matcher.group();
+                if(trim.length() == moneyString.length() - 2){
+                    trim += moneyString.substring( matcher.end(), matcher.end() + 2);
+                    trim += "0";
+                }
+            }
+        } else {
+            Pattern patternTwoDecimals = Pattern.compile("[.,]\\d\\d");
+            Matcher matcherTwo = patternTwoDecimals.matcher(moneyString);
+            trim = "0";
+            if( matcherTwo.find() ){
+                trim += matcherTwo.group();
+            } else {
+                Pattern patternSingleDecimals = Pattern.compile("[.,]\\d");
+                Matcher matcherSingle = patternSingleDecimals.matcher(moneyString);
+                if( matcherSingle.find() ){
+                    trim += matcherSingle.group() + "0";
+                } else {
+                    trim = "";
+                }
+            }
+
+
         }
         return trim;
     }

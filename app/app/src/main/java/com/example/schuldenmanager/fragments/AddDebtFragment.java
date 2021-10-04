@@ -79,13 +79,23 @@ public class AddDebtFragment extends Fragment {
 
         amountInput.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL );
         amountInput.setOnFocusChangeListener(
-                (v, hasFocus) -> { if(!hasFocus) checkCorrectMoneyInput(); }
+            (v, hasFocus) -> { if(!hasFocus) correctMoneyInput(); }
+        );
+        amountInput.setOnEditorActionListener(
+            (v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_NEXT) {
+                    if (correctMoneyInput().length() > 0) {
+                        reasonInput.requestFocus();
+                    }
+                }
+                return true;
+            }
         );
         amountInput.setTextColor( getResources().getColor(R.color.red) );
 
         reasonInput.setOnEditorActionListener(
             (v, actionId, event) -> {
-                if(actionId == EditorInfo.IME_ACTION_DONE) hideKeyboard();
+                if(actionId == EditorInfo.IME_ACTION_DONE) { hideKeyboard(); }
                 return true;
             });
 
@@ -103,6 +113,23 @@ public class AddDebtFragment extends Fragment {
         initBluetoothButton();
     }
 
+
+    //UI objects are saved in variables
+    private void getUIObjects() {
+        ownOrOtherDebtSwitch = layout.findViewById(R.id.add_debt_toggle_btn);
+        nameLabel = layout.findViewById(R.id.add_debt_name_tv);
+        nameInput = layout.findViewById(R.id.add_debt_name_view);
+        amountInput = layout.findViewById(R.id.add_debt_betrag_edit_text);
+        reasonInput = layout.findViewById(R.id.add_debt_reason_view);
+        editTexts = new EditText[]{nameInput, amountInput, reasonInput};
+        dateLayout = layout.findViewById(R.id.linearLayoutDate);
+        datePicker = layout.findViewById(R.id.date_picker);
+        addNewDebtButton = layout.findViewById(R.id.add_debt_add_this_debt_button);
+        addDeadlineButton = layout.findViewById(R.id.add_deadline_button);
+    }
+
+
+    //Get data from intent
     private void handleIntentExtra() {
         if(getActivity() != null) {
             Bundle extras = getActivity().getIntent().getExtras();
@@ -115,11 +142,13 @@ public class AddDebtFragment extends Fragment {
         }
     }
 
+
     private void setupIntent() {
         Intent intent = new Intent( getActivity(), DebtDetailActivity.class );
         intent.putExtra(DebtDetailActivity.ADD_DEBT_NAME_KEY, name);
         startActivity(intent);
     }
+
 
     private void toggleDeadlineView() {
         if( datePickerVisible ){
@@ -137,27 +166,18 @@ public class AddDebtFragment extends Fragment {
 
 
     //Check if EditText for money input has a correct value, if not trim it
-    private void checkCorrectMoneyInput() {
+    private String correctMoneyInput() {
         String text = amountInput.getText().toString();
-        if(!Money.isValid(text) ){
-            amountInput.setText(Money.trimMoneyString(text));
-            giveErrorToast(ErrorType.WRONG_MONEY);
+        if(text.length() > 0 && !Money.isValid(text) ){
+            text = Money.trimMoneyString(text);
+            amountInput.setText(text);
+            if(text.length() > 0) { giveErrorToast(ErrorType.MONEY_AUTOCORRECTED); }
+            else { giveErrorToast(ErrorType.WRONG_MONEY); }
+        } else {
+            if(text.length() == 0) { giveErrorToast(ErrorType.WRONG_MONEY); }
         }
-    }
 
-
-    //UI objects are saved in variables
-    private void getUIObjects() {
-        ownOrOtherDebtSwitch = layout.findViewById(R.id.add_debt_toggle_btn);
-        nameLabel = layout.findViewById(R.id.add_debt_name_tv);
-        nameInput = layout.findViewById(R.id.add_debt_name_view);
-        amountInput = layout.findViewById(R.id.add_debt_betrag_edit_text);
-        reasonInput = layout.findViewById(R.id.add_debt_reason_view);
-        editTexts = new EditText[]{nameInput, amountInput, reasonInput};
-        dateLayout = layout.findViewById(R.id.linearLayoutDate);
-        datePicker = layout.findViewById(R.id.date_picker);
-        addNewDebtButton = layout.findViewById(R.id.add_debt_add_this_debt_button);
-        addDeadlineButton = layout.findViewById(R.id.add_deadline_button);
+        return text;
     }
 
 
@@ -202,16 +222,13 @@ public class AddDebtFragment extends Fragment {
             return false;
         }
         int sign;
-
         if ( ownOrOtherDebtSwitch.isChecked() ) { sign = 1; } // jemand anders schuldet einem was
         else { sign = -1; } // man selbst schuldet jemandem was
 
-        String moneyString = amountInput.getText().toString();
-        if( !Money.isValid(moneyString)){
-            giveErrorToast(ErrorType.WRONG_MONEY);
-            return false;
-        }
+
+        String moneyString = correctMoneyInput();
         int amount = Money.getAmountInCent(moneyString);
+
         String reason = reasonInput.getText().toString();
         name = nameInput.getText().toString();
 
@@ -225,17 +242,21 @@ public class AddDebtFragment extends Fragment {
     public void giveErrorToast(ErrorType error) {
         Toast toast;
         switch(error){
-            case WRONG_MONEY:
-                toast = Toast.makeText(getActivity(), R.string.money_input_error, Toast.LENGTH_SHORT);
-                toast.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL, 0, 0);
-                toast.show();
+            case MONEY_AUTOCORRECTED:
+                toast = Toast.makeText(getActivity(), R.string.money_autocorrected_toast, Toast.LENGTH_SHORT);
                 break;
             case EMPTY_FIELDS:
                 toast = Toast.makeText(getActivity(), R.string.empty_fields_error, Toast.LENGTH_SHORT);
-                toast.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL, 0, 0);
-                toast.show();
+                break;
+            case WRONG_MONEY:
+                toast = Toast.makeText(getActivity(), R.string.money_input_error, Toast.LENGTH_SHORT);
+                break;
+            default:
+                toast = Toast.makeText(getActivity(), R.string.unnamed_error_message, Toast.LENGTH_SHORT);
                 break;
         }
+        toast.setGravity(Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL, 0, 0);
+        toast.show();
     }
 
 
@@ -268,8 +289,10 @@ public class AddDebtFragment extends Fragment {
         }
     }
 
+
     public enum ErrorType {
-        WRONG_MONEY,
-        EMPTY_FIELDS
+        MONEY_AUTOCORRECTED,
+        EMPTY_FIELDS,
+        WRONG_MONEY
     }
 }
