@@ -76,8 +76,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         super.onResume();
         refreshData();
         sendInfoToOverview();
-        //Find next deadline
-        Date nextDeadline = findNearestDeadline();
+        findNearestDeadline();
         sendInfoToBalanceFragment();
     }
 
@@ -142,7 +141,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     //Send information to the BalanceFragment
     private void sendInfoToBalanceFragment() {
         Bundle bundle = new Bundle();
-        if( nextDebt.deadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
+        if( nextDebt != null && nextDebt.deadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
             bundle.putSerializable(NEXT_DEBT_KEY, nextDebt);
         }
         bundle.putSerializable(BALANCE_KEY, balance);
