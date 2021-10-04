@@ -48,7 +48,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     @Override
     public void onBackPressed() {
-        //Funktion des back button
+        initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false );
     }
 
 
@@ -80,7 +80,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
         deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
         addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN, true ) );
-        backButton.setOnClickListener(v -> initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false ) );
+        backButton.setOnClickListener(v -> onBackPressed() );
     }
 
 
