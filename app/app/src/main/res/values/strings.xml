@@ -39,4 +39,6 @@
     <string name="date_format">dd.MM.YYYY</string>
     <string name="money_autocorrected_toast">Geldbetrag automatisch korrigiert</string>
     <string name="unnamed_error_message">Es ist ein Fehler aufgetreten</string>
+    <string name="empty_name_field_message">Bitte Namen eingeben</string>
+    <string name="empty_reason_field_message">Bitte Grund eingeben</string>
 </resources>

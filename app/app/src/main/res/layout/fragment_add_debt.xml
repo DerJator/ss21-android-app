@@ -81,7 +81,6 @@
             android:completionThreshold="1"
             android:singleLine="true"
             android:imeOptions="actionNext"
-            android:nextFocusDown="@id/add_debt_betrag_edit_text"
             android:id="@+id/add_debt_name_view"
             app:layout_constraintLeft_toRightOf="@id/add_debt_name_tv" />
 

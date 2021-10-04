@@ -60,6 +60,9 @@ public class AddDebtFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         layout = inflater.inflate(R.layout.fragment_add_debt, null);
+        calendar = Calendar.getInstance();
+        debtDate = calendar.getTime();
+        deadline = DataManager.NULL_DATE; //Initialise with NULL_DATE to avoid null object reference
         initUI();
         return layout;
     }
@@ -68,10 +71,8 @@ public class AddDebtFragment extends Fragment {
     private void initUI() {
         getUIObjects();
         handleIntentExtra();
-        calendar = Calendar.getInstance();
-        debtDate = calendar.getTime();
-        deadline = DataManager.NULL_DATE; //Initialise with NULL_DATE to avoid null object reference
         setupAutocompletion();
+        setupOnImeActionListeners();
 
         ownOrOtherDebtSwitch.setOnCheckedChangeListener(
                 (buttonView, isChecked) -> handleSwitchClick( nameLabel, isChecked )
@@ -81,25 +82,8 @@ public class AddDebtFragment extends Fragment {
         amountInput.setOnFocusChangeListener(
             (v, hasFocus) -> { if(!hasFocus) correctMoneyInput(); }
         );
-        amountInput.setOnEditorActionListener(
-            (v, actionId, event) -> {
-                if (actionId == EditorInfo.IME_ACTION_NEXT) {
-                    if (correctMoneyInput().length() > 0) {
-                        reasonInput.requestFocus();
-                    }
-                }
-                return true;
-            }
-        );
         amountInput.setTextColor( getResources().getColor(R.color.red) );
 
-        reasonInput.setOnEditorActionListener(
-            (v, actionId, event) -> {
-                if(actionId == EditorInfo.IME_ACTION_DONE) { hideKeyboard(); }
-                return true;
-            });
-
-        addNewDebtButton.setOnClickListener( v -> { if( evalInput() ) setupIntent(); } );
         addDeadlineButton.setOnClickListener( v -> {
             toggleDeadlineView();
             hideKeyboard();
@@ -109,7 +93,8 @@ public class AddDebtFragment extends Fragment {
             calendar.set(year, month, day);
             deadline = calendar.getTime();
         });
-
+        addNewDebtButton.setOnClickListener( v -> { if( evalInput() ) setupIntent(); } );
+        
         initBluetoothButton();
     }
 
@@ -126,6 +111,46 @@ public class AddDebtFragment extends Fragment {
         datePicker = layout.findViewById(R.id.date_picker);
         addNewDebtButton = layout.findViewById(R.id.add_debt_add_this_debt_button);
         addDeadlineButton = layout.findViewById(R.id.add_deadline_button);
+    }
+
+
+    //Set up listeners listening and reacting to the Ime button clicked
+    private void setupOnImeActionListeners() {
+        nameInput.setOnEditorActionListener(
+            (v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_NEXT) {
+                    if (nameInput.getText().toString().length() > 0) {
+                        amountInput.requestFocus();
+                    } else {
+                        giveErrorToast(ErrorType.NO_NAME);
+                    }
+                }
+                return true;
+            }
+        );
+        amountInput.setOnEditorActionListener(
+            (v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_NEXT) {
+                    if (correctMoneyInput().length() > 0) {
+                        reasonInput.requestFocus();
+                    }
+                }
+                return true;
+            }
+        );
+        reasonInput.setOnEditorActionListener(
+            (v, actionId, event) -> {
+                if(actionId == EditorInfo.IME_ACTION_DONE) {
+                    if(reasonInput.getText().toString().length() > 0){
+                        hideKeyboard();
+                        reasonInput.clearFocus();
+                    } else {
+                        giveErrorToast(ErrorType.NO_REASON);
+                    }
+                }
+                return true;
+            }
+        );
     }
 
 
@@ -251,6 +276,12 @@ public class AddDebtFragment extends Fragment {
             case WRONG_MONEY:
                 toast = Toast.makeText(getActivity(), R.string.money_input_error, Toast.LENGTH_SHORT);
                 break;
+            case NO_NAME:
+                toast = Toast.makeText(getActivity(), R.string.empty_name_field_message, Toast.LENGTH_SHORT);
+                break;
+            case NO_REASON:
+                toast = Toast.makeText(getActivity(), R.string.empty_reason_field_message, Toast.LENGTH_SHORT);
+                break;
             default:
                 toast = Toast.makeText(getActivity(), R.string.unnamed_error_message, Toast.LENGTH_SHORT);
                 break;
@@ -293,6 +324,8 @@ public class AddDebtFragment extends Fragment {
     public enum ErrorType {
         MONEY_AUTOCORRECTED,
         EMPTY_FIELDS,
-        WRONG_MONEY
+        WRONG_MONEY,
+        NO_NAME,
+        NO_REASON
     }
 }
