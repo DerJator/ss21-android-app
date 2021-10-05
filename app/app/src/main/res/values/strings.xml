@@ -44,4 +44,6 @@
     <string name="add_debt_screen_name">Add debt screen</string>
     <string name="balance_screen_name">Balance screen</string>
     <string name="debt_overview_screen_name">Debt overview screen</string>
+    <string name="add_debt">Schuld hinzufügen</string>
+    <string name="back">Zurück</string>
 </resources>
