@@ -21,7 +21,8 @@
             android:scaleType="fitCenter"
             android:background="?android:attr/selectableItemBackground"
             android:padding="8dp"
-            android:layout_weight="1"/>
+            android:layout_weight="1"
+            android:contentDescription="@string/add_debt_screen_name" />
 
         <ImageButton
             android:layout_width="0dp"
@@ -34,7 +35,7 @@
             android:background="?android:attr/selectableItemBackground"
             android:padding="10dp"
             android:layout_weight="1"
-             />
+            android:contentDescription="@string/balance_screen_name"/>
 
         <ImageButton
             android:layout_width="0dp"
@@ -46,7 +47,8 @@
             android:text="@string/debtOverviewButtonText"
             android:textColor="@color/light_blue"
             android:background="?android:attr/selectableItemBackground"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:contentDescription="@string/debt_overview_screen_name"/>
 
     </LinearLayout>
 

@@ -41,4 +41,7 @@
     <string name="unnamed_error_message">Es ist ein Fehler aufgetreten</string>
     <string name="empty_name_field_message">Bitte Namen eingeben</string>
     <string name="empty_reason_field_message">Bitte Grund eingeben</string>
+    <string name="add_debt_screen_name">Add debt screen</string>
+    <string name="balance_screen_name">Balance screen</string>
+    <string name="debt_overview_screen_name">Debt overview screen</string>
 </resources>
