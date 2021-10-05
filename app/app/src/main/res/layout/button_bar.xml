@@ -20,16 +20,19 @@
             android:src="@drawable/ic_sharp_add_24"
             android:scaleType="fitCenter"
             android:background="?android:attr/selectableItemBackground"
-            android:padding="10dp"
-            android:layout_weight="1" />
+            android:padding="8dp"
+            android:layout_weight="1"/>
 
         <ImageButton
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:id="@+id/balance_button"
+            android:src="@drawable/ic_sharp_pie_chart_24"
+            android:scaleType="fitCenter"
             android:text="@string/balanceButtonText"
             android:textColor="@color/light_blue"
             android:background="?android:attr/selectableItemBackground"
+            android:padding="10dp"
             android:layout_weight="1"
              />
 

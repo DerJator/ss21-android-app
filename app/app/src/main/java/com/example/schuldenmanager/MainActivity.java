@@ -185,7 +185,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private void setActiveButton(int currentPage) {
         for( ImageButton button : new ImageButton[]{navToAddDebt, navToBalance, navToOverview} ){
-            //button.setTextColor( getColor(R.color.light_blue) );
+            button.setColorFilter( getColor(R.color.light_blue) );
         }
         ImageButton activeButton;
         switch(currentPage) {
@@ -199,7 +199,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 activeButton = navToBalance;
                 break;
         }
-        //activeButton.setTextColor( getColor(R.color.white) );
+        activeButton.setColorFilter( getColor(R.color.white) );
     }
 
 
