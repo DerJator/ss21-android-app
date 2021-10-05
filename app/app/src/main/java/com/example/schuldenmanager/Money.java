@@ -71,6 +71,21 @@ public class Money {
     //Trims String containing money value to be of the form E+.cc
     public static String trimMoneyString( String moneyString){
         String trim = "";
+
+        //Remove zeros in the front
+        int zeroCounter = 0;
+        for(int i = 0; i < moneyString.length(); i++) {
+            if(moneyString.charAt(i) == '0') {
+                zeroCounter++;
+            } else {
+                break;
+            }
+        }
+        if(zeroCounter > 1){
+            moneyString = moneyString.substring(zeroCounter, moneyString.length());
+        }
+
+        //Try to find either a pure integer or a float number with two decimals
         if( moneyString.charAt(0) != '.' ) {
             Pattern patternDecimal = Pattern.compile("(?<!.)\\d+([.,]\\d\\d)?");
             Matcher matcher = patternDecimal.matcher(moneyString);
@@ -81,6 +96,9 @@ public class Money {
                     trim += "0";
                 }
             }
+        //If a point is the first character: See if two decimals follow, then add a zero in the front
+        //Else see if one decimal can be found, add zero in front and back
+        //If nothing matches, clear string
         } else {
             Pattern patternTwoDecimals = Pattern.compile("[.,]\\d\\d");
             Matcher matcherTwo = patternTwoDecimals.matcher(moneyString);
