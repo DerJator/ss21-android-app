@@ -46,7 +46,13 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
     }
 
 
-    private void initDebtEntries() {
+    @Override
+    public void onBackPressed() {
+        initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false );
+    }
+
+
+        private void initDebtEntries() {
         ArrayList<DebtEntry> rem = new ArrayList<>();
         for(DebtEntry debtEntry : debtEntries){
             if(!debtEntry.name.equals(name)){
@@ -74,7 +80,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
         deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
         addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN, true ) );
-        backButton.setOnClickListener(v -> initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false ) );
+        backButton.setOnClickListener(v -> onBackPressed() );
     }
 
 

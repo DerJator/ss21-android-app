@@ -39,8 +39,11 @@
             android:theme="@style/Theme.AppCompat.Dialog.Alert"
             />
 
-        <activity android:name=".DebtDetailActivity" />
-        <activity android:name=".MainActivity" android:windowSoftInputMode="adjustPan">
+        <activity android:name=".DebtDetailActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".MainActivity"
+            android:windowSoftInputMode="adjustPan"
+            android:screenOrientation="portrait" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
@@ -49,9 +50,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
-    private FragmentStateAdapter pagerAdapter;
-    private Button navToAddDebt, navToBalance, navToOverview;
-    private ViewPager2.OnPageChangeCallback callbackObject;
+    private ImageButton navToAddDebt, navToBalance, navToOverview;
     private Fragment addDebtFragment, balanceFragment, overviewFragment;
     private DebtEntry nextDebt;
 
@@ -76,11 +75,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         super.onResume();
         refreshData();
         sendInfoToOverview();
-        //Find next deadline
-        Date nextDeadline = findNearestDeadline();
-        if( nextDeadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
-            sendInfoToBalanceFragment();
-        }
+        findNearestDeadline();
+        sendInfoToBalanceFragment();
     }
 
 
@@ -110,9 +106,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         //set up pager
         pager = findViewById(R.id.pager);
-        pagerAdapter = new SlideAdapter(this);
+        FragmentStateAdapter pagerAdapter = new SlideAdapter(this);
         pager.setAdapter(pagerAdapter);
-        callbackObject = new ViewPager2.OnPageChangeCallback() {
+        ViewPager2.OnPageChangeCallback callbackObject = new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
                 super.onPageSelected(position);
@@ -144,7 +140,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     //Send information to the BalanceFragment
     private void sendInfoToBalanceFragment() {
         Bundle bundle = new Bundle();
-        bundle.putSerializable(NEXT_DEBT_KEY, nextDebt);
+        if( nextDebt != null && nextDebt.deadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
+            bundle.putSerializable(NEXT_DEBT_KEY, nextDebt);
+        }
         bundle.putSerializable(BALANCE_KEY, balance);
         balanceFragment.setArguments(bundle);
     }
@@ -186,10 +184,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     private void setActiveButton(int currentPage) {
-        for( Button button : new Button[]{navToAddDebt, navToBalance, navToOverview} ){
-            button.setTextColor( getColor(R.color.light_blue) );
+        for( ImageButton button : new ImageButton[]{navToAddDebt, navToBalance, navToOverview} ){
+            button.setColorFilter( getColor(R.color.light_blue) );
         }
-        Button activeButton;
+        ImageButton activeButton;
         switch(currentPage) {
             case ADD_DEBT_SCREEN:
                 activeButton = navToAddDebt;
@@ -201,7 +199,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 activeButton = navToBalance;
                 break;
         }
-        activeButton.setTextColor( getColor(R.color.white) );
+        activeButton.setColorFilter( getColor(R.color.white) );
     }
 
 

@@ -28,6 +28,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 
 import static java.lang.Math.abs;
 
@@ -38,7 +39,7 @@ public class BalanceFragment extends Fragment {
     private PieChart pieChart;
     private TextView nextDeadlineText;
     private ArrayList<NameSumContainer> namesAndSums;
-    private int balance;
+
 
     //Static initializer for BalanceFragment, because creating a new non-standard constructor should be avoided
     public static BalanceFragment newInstance( int balance ) {
@@ -61,9 +62,11 @@ public class BalanceFragment extends Fragment {
         return layout;
     }
 
+
     public void updateNamesAndSums() {
         namesAndSums = MainActivity.dataManager.getNamesAndSumsOfDebts();
     }
+
 
     @Override
     public void onResume() {
@@ -86,6 +89,8 @@ public class BalanceFragment extends Fragment {
         pieChart.setInnerValueColor(Color.WHITE);
         pieChart.setInnerPaddingColor(Color.WHITE);
 
+        /*If there are debts, sum positive and negative debt balances respectively to display them
+        in the pie chart */
         if(!namesAndSums.isEmpty()) {
             pieChart.setVisibility(View.VISIBLE);
             for (NameSumContainer nameSum : namesAndSums) {
@@ -93,8 +98,8 @@ public class BalanceFragment extends Fragment {
                 if (amount < 0) { negativeDebtsSum += abs(amount); }
                 else { positiveDebtsSum += amount; }
             }
-            PieModel pieSlicePos = new PieModel("Positive Debts", positiveDebtsSum, getContext().getColor(R.color.green));
-            PieModel pieSliceNeg = new PieModel("Negative Debts", negativeDebtsSum, getContext().getColor(R.color.red));
+            PieModel pieSlicePos = new PieModel("Positive Debts", positiveDebtsSum, requireContext().getColor(R.color.green));
+            PieModel pieSliceNeg = new PieModel("Negative Debts", negativeDebtsSum, requireContext().getColor(R.color.red));
             pieChart.addPieSlice(pieSlicePos);
             pieChart.addPieSlice(pieSliceNeg);
             pieChart.startAnimation();
@@ -108,15 +113,15 @@ public class BalanceFragment extends Fragment {
         //get balance from Bundle
         Bundle bundle = getArguments();
         if( bundle != null && bundle.containsKey( MainActivity.BALANCE_KEY)) {
-            balance = (int) bundle.getSerializable(MainActivity.BALANCE_KEY);
-            balanceAmount.setTextColor( getContext().getColor(Money.getMoneyColor( balance ) ));
+            int balance = (int) bundle.getSerializable(MainActivity.BALANCE_KEY);
+            balanceAmount.setTextColor( requireContext().getColor(Money.getMoneyColor(balance) ));
             balanceAmount.setText( Money.getMoneyString(balance, true, false) );
         }
     }
 
 
     private void setupDeadlineInfo() {
-        SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format) );
+        SimpleDateFormat formatter = new SimpleDateFormat(getString(R.string.date_format), Locale.GERMANY );
 
         Bundle bundle = getArguments();
         if( bundle != null && bundle.containsKey(MainActivity.NEXT_DEBT_KEY) ) {
@@ -126,21 +131,21 @@ public class BalanceFragment extends Fragment {
             Date deadline = nextDebt.deadline;
             String date = formatter.format( nextDebt.deadline );
             String debtAmount = Money.getMoneyString( nextDebt.amount, false, false );
-            String fromTo;
+            String debtorCreditor;
             SpannableStringBuilder infoText = new SpannableStringBuilder();
 
-            nextDeadlineText.setTextColor( getActivity().getColor( R.color.gray ));
+            nextDeadlineText.setTextColor( requireActivity().getColor( R.color.gray ));
 
             //Check if debtor or creditor
-            if( nextDebt.amount < 0 ) { fromTo = getString(R.string.name_glaeubiger); }
-            else { fromTo = getString(R.string.name_schuldner); }
+            if( nextDebt.amount < 0 ) { debtorCreditor = getString(R.string.name_glaeubiger); }
+            else { debtorCreditor = getString(R.string.name_schuldner); }
 
             //Adapt formulation based on the date of the deadline
             String formulation = "";
             if( deadline.compareTo(today) > 0 ) { formulation = "ist"; }
             else if( deadline.compareTo(today) < 0 ) {
                 formulation = "war";
-                nextDeadlineText.setTextColor( getActivity().getColor( R.color.red ));
+                nextDeadlineText.setTextColor( requireActivity().getColor( R.color.red ));
             }
 
             //Build info text with some bold highlights
@@ -152,7 +157,7 @@ public class BalanceFragment extends Fragment {
             boldStart = infoText.length();
             infoText.append(date)
                     .setSpan( new StyleSpan(Typeface.BOLD), boldStart, infoText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE );
-            infoText.append(" fällig. \n\n" + fromTo + " ist " );
+            infoText.append(" fällig. \n\n" + debtorCreditor + " ist " );
             boldStart = infoText.length();
             infoText.append(nextDebt.name)
                     .setSpan( new StyleSpan(Typeface.BOLD), boldStart, infoText.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE );
