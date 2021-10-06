@@ -17,6 +17,9 @@ import org.json.JSONException;
 
 import java.util.ArrayList;
 
+/*
+Diese Klasse ist für den Dialog verantwortlich, der kommt, wenn man einen Eintrag per Bluetooth empfangen will
+ */
 public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
 
     private RelativeLayout loadingPanelLayout;

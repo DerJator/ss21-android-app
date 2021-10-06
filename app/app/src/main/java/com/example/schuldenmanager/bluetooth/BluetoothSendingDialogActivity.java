@@ -23,12 +23,14 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/*
+Diese Klasse ist für den Dialog zuständig, der kommt, wenn man Einträge per Bluetooth verschicken will
+ */
 public class BluetoothSendingDialogActivity extends AbstractDialogActivity implements BluetoothDeviceListAdapter.DeviceListener {
 
     public static final String SEND_DEBT_CODE = "SEND_DEBT_CODE";
 
     private BluetoothDeviceListAdapter adapter;
-    private JSONObject debtEntryJSON;
     private BluetoothConnectThread bluetoothConnectThread;
     private ArrayList<DebtEntry> debtEntries;
 
@@ -157,7 +159,7 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
         dialog.show();
     }
 
-    public void onBluetoothMessageFailure(){
+    protected void onBluetoothMessageFailure(){
         DialogInterface.OnClickListener dialogClickListener = (dialog, which) -> {
             if(which == DialogInterface.BUTTON_NEUTRAL){
                 dialog.dismiss();

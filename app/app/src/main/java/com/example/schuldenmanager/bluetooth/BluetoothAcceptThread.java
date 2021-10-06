@@ -12,10 +12,13 @@ import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.util.UUID;
 
+/*
+Mit dieser Klasse wird ein Bluetooth-Server erstellt
+ */
 public class BluetoothAcceptThread extends Thread{
 
     private final BluetoothServerSocket mmServerSocket;
-    private AbstractDialogActivity dialogActivity;
+    private final AbstractDialogActivity dialogActivity;
     public static final String BLUETOOTH_ID_NAME = "SCHULDENMANAGER";
     public static final UUID BLUETOOTH_UUID = UUID.fromString("1584510a-acc1-4705-8f88-9189f9391f17");
     public static final String END_TOKEN = "<<<<END_TOKEN>>>>";
