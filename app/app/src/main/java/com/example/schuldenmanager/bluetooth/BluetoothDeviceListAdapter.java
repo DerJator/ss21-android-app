@@ -44,12 +44,7 @@ public class BluetoothDeviceListAdapter extends ArrayAdapter {
         }
         textView.setText(name);
 
-        customItem.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                deviceListener.onDeviceSelected(bluetoothDevice);
-            }
-        });
+        customItem.setOnClickListener(v -> deviceListener.onDeviceSelected(bluetoothDevice));
 
         return customItem;
     }
@@ -65,6 +60,10 @@ public class BluetoothDeviceListAdapter extends ArrayAdapter {
     }
 
     public void addDevice(BluetoothDevice device){
+        for(BluetoothDevice listedDevice: deviceList){
+            // a device must not appear twice in the list
+            if(listedDevice.getAddress().equals(device.getAddress())) return;
+        }
         this.deviceList.add(device);
         notifyDataSetChanged();
     }

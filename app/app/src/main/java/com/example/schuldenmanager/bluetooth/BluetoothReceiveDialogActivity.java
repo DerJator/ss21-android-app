@@ -1,21 +1,12 @@
 package com.example.schuldenmanager.bluetooth;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.os.Bundle;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.TextView;
 
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
@@ -23,9 +14,7 @@ import com.example.schuldenmanager.database.DebtEntry;
 
 import org.json.JSONArray;
 import org.json.JSONException;
-import org.json.JSONObject;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
@@ -68,7 +57,7 @@ public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
     }
 
     @Override
-    protected void onBluetoothMessageSuccess(String bluetoothMessage, String NameOfOtherDevice) {
+    protected void onBluetoothMessageSuccess(String bluetoothMessage) {
         try {
             JSONArray receivedData = new JSONArray(bluetoothMessage);
             ArrayList<DebtEntry> debtEntries = convertJSONArrayToDebtList(receivedData);

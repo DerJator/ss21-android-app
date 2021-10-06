@@ -5,13 +5,11 @@ import android.bluetooth.BluetoothSocket;
 import android.util.Log;
 
 import com.example.schuldenmanager.MainActivity;
-import com.example.schuldenmanager.database.DebtEntry;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
 import java.util.UUID;
 
 public class BluetoothAcceptThread extends Thread{
@@ -93,7 +91,7 @@ public class BluetoothAcceptThread extends Thread{
 
         dialogActivity.runOnUiThread(() -> {
             try {
-                dialogActivity.onBluetoothMessageSuccess(result.toString("UTF-8"), "");
+                dialogActivity.onBluetoothMessageSuccess(result.toString("UTF-8"));
             } catch (UnsupportedEncodingException e) {
                 e.printStackTrace();
             }

@@ -8,7 +8,6 @@ import com.example.schuldenmanager.MainActivity;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
 public class BluetoothConnectThread extends Thread {
@@ -85,9 +84,9 @@ public class BluetoothConnectThread extends Thread {
         }
 
         Log.d("ConnectThread", "Data sent successfully");
-        String name = mmDevice.getName();
-        if (name == null) name = mmDevice.getAddress();
-        dialogActivity.onBluetoothMessageSuccess(dataToSend, name);
+        dialogActivity.runOnUiThread(() -> {
+            dialogActivity.onBluetoothMessageSuccess(dataToSend);
+        });
     }
 
     // Closes the client socket and causes the thread to finish.
