@@ -1,5 +1,6 @@
 package com.example.schuldenmanager.debt_overview;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -40,7 +41,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
   
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         adapter = new DebtOverviewAdapter(getActivity(), this);
         handleInfoFromActivity();
         chooseLayout(inflater);
@@ -58,7 +59,7 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
 
 
     @Override
-    public void onAttach(Context context){
+    public void onAttach(@NonNull Context context){
         super.onAttach(context);
         activity = (Activity) context;
     }

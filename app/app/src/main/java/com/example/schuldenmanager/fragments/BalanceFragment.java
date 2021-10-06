@@ -54,12 +54,22 @@ public class BalanceFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        layout = inflater.inflate(R.layout.fragment_balance, null);
-        initUI();
         updateNamesAndSums();
+        chooseLayout(inflater);
+        initUI();
         refreshBalance();
         setupDeadlineInfo();
         return layout;
+    }
+
+
+    //If there are no entries, choose different layout
+    private void chooseLayout(LayoutInflater inflater) {
+        if(!namesAndSums.isEmpty()) {
+            layout = inflater.inflate(R.layout.fragment_balance, null);
+        } else {
+            layout = inflater.inflate(R.layout.fragment_balance_empty, null);
+        }
     }
 
 
@@ -85,13 +95,13 @@ public class BalanceFragment extends Fragment {
 
     private void setupPieChart() {
         int amount, positiveDebtsSum = 0, negativeDebtsSum = 0;
-        pieChart.clearChart();
-        pieChart.setInnerValueColor(Color.WHITE);
-        pieChart.setInnerPaddingColor(Color.WHITE);
 
         /*If there are debts, sum positive and negative debt balances respectively to display them
         in the pie chart */
         if(!namesAndSums.isEmpty()) {
+            pieChart.clearChart();
+            pieChart.setInnerValueColor(Color.WHITE);
+            pieChart.setInnerPaddingColor(Color.WHITE);
             pieChart.setVisibility(View.VISIBLE);
             for (NameSumContainer nameSum : namesAndSums) {
                 amount = nameSum.sumOfDebts;
@@ -103,8 +113,6 @@ public class BalanceFragment extends Fragment {
             pieChart.addPieSlice(pieSlicePos);
             pieChart.addPieSlice(pieSliceNeg);
             pieChart.startAnimation();
-        } else {
-            pieChart.setVisibility(View.INVISIBLE);
         }
     }
 
