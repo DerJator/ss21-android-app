@@ -46,4 +46,7 @@
     <string name="debt_overview_screen_name">Debt overview screen</string>
     <string name="add_debt">Schuld hinzufügen</string>
     <string name="back">Zurück</string>
+    <string name="no_entries">Keine Einträge vorhanden</string>
+    <string name="add_new_debt_here">Erstelle hier einen neuen Eintrag</string>
+    <string name="arrow_down">Pfeil nach unten</string>
 </resources>
