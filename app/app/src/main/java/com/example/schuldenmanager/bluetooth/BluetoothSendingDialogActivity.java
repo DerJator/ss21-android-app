@@ -157,10 +157,22 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
         dialog.show();
     }
 
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        finish();
+    public void onBluetoothMessageFailure(){
+        DialogInterface.OnClickListener dialogClickListener = (dialog, which) -> {
+            if(which == DialogInterface.BUTTON_NEUTRAL){
+                dialog.dismiss();
+                startDiscovery();
+            }
+        };
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog dialog =  builder.setMessage("Verbindung konnte nicht hergestellt werden!")
+                .setNeutralButton("Ok", dialogClickListener)
+                .create();
+        dialog.setOnCancelListener(dialog1 -> {
+            startDiscovery();
+        });
+        dialog.show();
     }
 
     @Override

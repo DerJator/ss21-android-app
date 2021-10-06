@@ -15,15 +15,17 @@ public class BluetoothConnectThread extends Thread {
     private final BluetoothDevice mmDevice;
 
     private String dataToSend;
-    private AbstractDialogActivity dialogActivity;
+    private BluetoothSendingDialogActivity dialogActivity;
 
-    public BluetoothConnectThread(BluetoothDevice device, String dataToSend, AbstractDialogActivity dialogActivity) {
+    public BluetoothConnectThread(BluetoothDevice device, String dataToSend, BluetoothSendingDialogActivity dialogActivity) {
         // Use a temporary object that is later assigned to mmSocket
         // because mmSocket is final.
         BluetoothSocket tmp = null;
         mmDevice = device;
         this.dataToSend = dataToSend;
         this.dialogActivity = dialogActivity;
+
+        Log.d("ConnectThread", "He");
 
         try {
             // Get a BluetoothSocket to connect with the given BluetoothDevice.
@@ -32,30 +34,37 @@ public class BluetoothConnectThread extends Thread {
         } catch (IOException e) {
             Log.e("ConnectThread", "Socket's create() method failed", e);
         }
+        Log.d("ConnectThread", "He");
         mmSocket = tmp;
+        Log.d("ConnectThread", "He");
     }
 
     public void run() {
         // Cancel discovery because it otherwise slows down the connection.
         MainActivity.bluetoothAdapter.cancelDiscovery();
-
+        Log.d("ConnectThread", "He");
         try {
             // Connect to the remote device through the socket. This call blocks
             // until it succeeds or throws an exception.
             mmSocket.connect();
         } catch (IOException connectException) {
             // Unable to connect; close the socket and return.
+            Log.d("ConnectThread", "Hem");
             try {
                 mmSocket.close();
             } catch (IOException closeException) {
                 Log.e("ConnectThread", "Could not close the client socket", closeException);
             }
+            Log.d("ConnectThread", "Hem");
+            dialogActivity.runOnUiThread(() -> {
+                dialogActivity.onBluetoothMessageFailure();
+            });
             return;
         }
 
         // The connection attempt succeeded. Perform work associated with
         // the connection in a separate thread.
-
+        Log.d("ConnectThread", "He");
         sendData();
     }
 
