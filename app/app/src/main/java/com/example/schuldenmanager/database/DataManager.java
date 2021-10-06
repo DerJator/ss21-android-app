@@ -99,7 +99,6 @@ public class DataManager {
                 data.remove(debt);
             }
             nullDeadlineDebts.sort(dateComparator);
-            data.sort(dateComparator);
             data.addAll( nullDeadlineDebts );
         } else {
             data.sort(dateComparator);
