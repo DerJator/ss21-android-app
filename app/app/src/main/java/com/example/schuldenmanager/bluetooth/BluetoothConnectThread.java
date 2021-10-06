@@ -8,17 +8,20 @@ import com.example.schuldenmanager.MainActivity;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
+
+/*
+Mit dieser Klasse wird eine Bluetooth-Verbindung zu einem Bluetooth-Server hergestellt
+ */
 public class BluetoothConnectThread extends Thread {
     private final BluetoothSocket mmSocket;
     private final BluetoothDevice mmDevice;
 
-    private String dataToSend;
-    private AbstractDialogActivity dialogActivity;
+    private final String dataToSend;
+    private final BluetoothSendingDialogActivity dialogActivity;
 
-    public BluetoothConnectThread(BluetoothDevice device, String dataToSend, AbstractDialogActivity dialogActivity) {
+    public BluetoothConnectThread(BluetoothDevice device, String dataToSend, BluetoothSendingDialogActivity dialogActivity) {
         // Use a temporary object that is later assigned to mmSocket
         // because mmSocket is final.
         BluetoothSocket tmp = null;
@@ -39,7 +42,6 @@ public class BluetoothConnectThread extends Thread {
     public void run() {
         // Cancel discovery because it otherwise slows down the connection.
         MainActivity.bluetoothAdapter.cancelDiscovery();
-
         try {
             // Connect to the remote device through the socket. This call blocks
             // until it succeeds or throws an exception.
@@ -51,12 +53,12 @@ public class BluetoothConnectThread extends Thread {
             } catch (IOException closeException) {
                 Log.e("ConnectThread", "Could not close the client socket", closeException);
             }
+            dialogActivity.runOnUiThread(dialogActivity::onBluetoothMessageFailure);
             return;
         }
 
         // The connection attempt succeeded. Perform work associated with
         // the connection in a separate thread.
-
         sendData();
     }
 
@@ -85,9 +87,9 @@ public class BluetoothConnectThread extends Thread {
         }
 
         Log.d("ConnectThread", "Data sent successfully");
-        String name = mmDevice.getName();
-        if (name == null) name = mmDevice.getAddress();
-        dialogActivity.onBluetoothMessageSuccess(dataToSend, name);
+        dialogActivity.runOnUiThread(() -> {
+            dialogActivity.onBluetoothMessageSuccess(dataToSend);
+        });
     }
 
     // Closes the client socket and causes the thread to finish.

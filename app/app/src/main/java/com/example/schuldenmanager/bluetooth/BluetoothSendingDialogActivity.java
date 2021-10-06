@@ -1,7 +1,5 @@
 package com.example.schuldenmanager.bluetooth;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
@@ -21,17 +19,18 @@ import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.DebtEntry;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+/*
+Diese Klasse ist für den Dialog zuständig, der kommt, wenn man Einträge per Bluetooth verschicken will
+ */
 public class BluetoothSendingDialogActivity extends AbstractDialogActivity implements BluetoothDeviceListAdapter.DeviceListener {
 
     public static final String SEND_DEBT_CODE = "SEND_DEBT_CODE";
 
     private BluetoothDeviceListAdapter adapter;
-    private JSONObject debtEntryJSON;
     private BluetoothConnectThread bluetoothConnectThread;
     private ArrayList<DebtEntry> debtEntries;
 
@@ -136,8 +135,46 @@ public class BluetoothSendingDialogActivity extends AbstractDialogActivity imple
     }
 
     @Override
-    protected void onBluetoothMessageSuccess(String bluetoothMessage, String NameOfOtherDevice) {
-        onBackButtonClick();
+    protected void onBluetoothMessageSuccess(String bluetoothMessage) {
+        DialogInterface.OnClickListener dialogClickListener = (dialog, which) -> {
+            if(which == DialogInterface.BUTTON_NEUTRAL){
+                onBackButtonClick();
+            }
+        };
+
+        String message;
+        if(debtEntries.size() == 1){
+            message = "Eintrag wurde erfolgreich verschickt!";
+        } else {
+            message = "Einträge wurden erfolgreich verschickt!";
+        }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog dialog = builder.setMessage(message)
+                .setNeutralButton("Ok", dialogClickListener)
+                .create();
+        dialog.setOnCancelListener(dialog1 -> {
+            finish();
+        });
+        dialog.show();
+    }
+
+    protected void onBluetoothMessageFailure(){
+        DialogInterface.OnClickListener dialogClickListener = (dialog, which) -> {
+            if(which == DialogInterface.BUTTON_NEUTRAL){
+                dialog.dismiss();
+                startDiscovery();
+            }
+        };
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        AlertDialog dialog =  builder.setMessage("Verbindung konnte nicht hergestellt werden!")
+                .setNeutralButton("Ok", dialogClickListener)
+                .create();
+        dialog.setOnCancelListener(dialog1 -> {
+            startDiscovery();
+        });
+        dialog.show();
     }
 
     @Override

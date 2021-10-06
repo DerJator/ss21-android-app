@@ -5,19 +5,20 @@ import android.bluetooth.BluetoothSocket;
 import android.util.Log;
 
 import com.example.schuldenmanager.MainActivity;
-import com.example.schuldenmanager.database.DebtEntry;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
 import java.util.UUID;
 
+/*
+Mit dieser Klasse wird ein Bluetooth-Server erstellt
+ */
 public class BluetoothAcceptThread extends Thread{
 
     private final BluetoothServerSocket mmServerSocket;
-    private AbstractDialogActivity dialogActivity;
+    private final AbstractDialogActivity dialogActivity;
     public static final String BLUETOOTH_ID_NAME = "SCHULDENMANAGER";
     public static final UUID BLUETOOTH_UUID = UUID.fromString("1584510a-acc1-4705-8f88-9189f9391f17");
     public static final String END_TOKEN = "<<<<END_TOKEN>>>>";
@@ -93,7 +94,7 @@ public class BluetoothAcceptThread extends Thread{
 
         dialogActivity.runOnUiThread(() -> {
             try {
-                dialogActivity.onBluetoothMessageSuccess(result.toString("UTF-8"), "");
+                dialogActivity.onBluetoothMessageSuccess(result.toString("UTF-8"));
             } catch (UnsupportedEncodingException e) {
                 e.printStackTrace();
             }
