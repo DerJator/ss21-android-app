@@ -31,32 +31,6 @@
         app:layout_constraintTop_toBottomOf="@id/balance_description"
         app:layout_constraintVertical_bias="0.5"/>
 
-    <TextView
-        android:id="@+id/add_new_entries_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="10dp"
-        app:layout_constraintBottom_toTopOf="@+id/linearLayoutArrow"
-        android:text="@string/add_new_debt_here"
-        android:textSize="18sp"/>
-
-
-    <LinearLayout
-        android:id="@+id/linearLayoutArrow"
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:weightSum="3">
-        <ImageView
-            android:id="@+id/arrow_down"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:src="@drawable/ic_sharp_arrow_downward_24"
-            app:tint="@color/dark_accent"
-            android:contentDescription="@string/arrow_down"/>
-
-    </LinearLayout>
 
 
 

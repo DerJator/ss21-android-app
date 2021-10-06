@@ -14,7 +14,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
@@ -66,14 +65,17 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         overviewFragment = DebtOverviewFragment.getInstance(namesAndSums);
         overviewFragment.onAttach(this);
         initUI();
+        updateAddNewDebtInfo();
         handleIntentExtra();
         myAlarm();
     }
+
 
     @Override
     protected void onResume() {
         super.onResume();
         refreshData();
+        updateAddNewDebtInfo();
         sendInfoToOverview();
         findNearestDeadline();
         sendInfoToBalanceFragment();
@@ -113,12 +115,26 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             public void onPageSelected(int position) {
                 super.onPageSelected(position);
                 setActiveButton(position);
+                updateAddNewDebtInfo();
             }
         };
         pager.registerOnPageChangeCallback(callbackObject);
 
         //Select starting screen
         pager.setCurrentItem(BALANCE_SCREEN, false);
+    }
+
+
+    //If there are no entries, make info where to add a new debt visible on Balance and OverviewActivity
+    private void updateAddNewDebtInfo() {
+        if(namesAndSums != null && namesAndSums.isEmpty() &&
+                pager.getCurrentItem() != ADD_DEBT_SCREEN) {
+            findViewById(R.id.linearLayoutArrow).setVisibility(View.VISIBLE);
+            findViewById(R.id.add_new_entries_text).setVisibility(View.VISIBLE);
+        } else {
+            findViewById(R.id.linearLayoutArrow).setVisibility(View.INVISIBLE);
+            findViewById(R.id.add_new_entries_text).setVisibility(View.INVISIBLE);
+        }
     }
 
 
