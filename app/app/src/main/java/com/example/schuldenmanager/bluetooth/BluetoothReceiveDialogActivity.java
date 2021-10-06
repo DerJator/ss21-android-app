@@ -88,10 +88,14 @@ public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
         }
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(dialogMessage)
+        AlertDialog dialog = builder.setMessage(dialogMessage)
                 .setPositiveButton("Speichern", dialogClickListener)
                 .setNegativeButton("Nicht Speichern", dialogClickListener)
-                .show();
+                .create();
+        dialog.setOnCancelListener(dialog1 -> {
+            finish();
+        });
+        dialog.show();
     }
 
     private ArrayList<DebtEntry> convertJSONArrayToDebtList(JSONArray jsonArray) throws JSONException {
