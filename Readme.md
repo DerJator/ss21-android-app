@@ -13,4 +13,4 @@ Man wird durch ein Widget, einen Infotext auf der Startseite der App und eine No
 - [_User Guide_ zur App](App.md)
 - [Das Team](Team.md)
 - [Link zum Trailer](docs/Schuldenmanager_Trailer.mp4)
-- [APK-Datei der fertigen Version]()
+- [APK-Datei der fertigen Version](apk/app-debug.apk)
