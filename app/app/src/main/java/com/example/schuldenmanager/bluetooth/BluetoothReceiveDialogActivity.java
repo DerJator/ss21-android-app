@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.view.View;
 import android.widget.RelativeLayout;
 
+import com.example.schuldenmanager.DebtDetailActivity;
 import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.R;
 import com.example.schuldenmanager.database.DebtEntry;
@@ -76,8 +77,10 @@ public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
                 for(DebtEntry debtEntry: debtEntries){
                     MainActivity.dataManager.add(debtEntry);
                 }
+                setupDetailIntent(debtEntries.get(0).name);
+            } else {
+                onBackButtonClick();
             }
-            onBackButtonClick();
         };
 
         String dialogMessage = debtEntries.get(0).name + " möchte mit dir ";
@@ -96,6 +99,12 @@ public class BluetoothReceiveDialogActivity extends AbstractDialogActivity {
             finish();
         });
         dialog.show();
+    }
+
+    private void setupDetailIntent(String name){
+        Intent intent = new Intent(this, DebtDetailActivity.class);
+        intent.putExtra(DebtDetailActivity.ADD_DEBT_NAME_KEY, name);
+        startActivity(intent);
     }
 
     private ArrayList<DebtEntry> convertJSONArrayToDebtList(JSONArray jsonArray) throws JSONException {
