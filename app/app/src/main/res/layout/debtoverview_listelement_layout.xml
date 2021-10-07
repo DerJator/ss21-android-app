@@ -8,7 +8,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="horizontal"
-        android:weightSum="100">
+        android:weightSum="100"
+        android:paddingHorizontal="5dp">
 
         <TextView
             android:id="@+id/debtor_name_textview"

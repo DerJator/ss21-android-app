@@ -14,7 +14,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import com.example.schuldenmanager.database.DataManager;
@@ -49,9 +49,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     private ViewPager2 pager;
     private static final int N_PAGES = 3;
-    private FragmentStateAdapter pagerAdapter;
-    private Button navToAddDebt, navToBalance, navToOverview;
-    private ViewPager2.OnPageChangeCallback callbackObject;
+    private ImageButton navToAddDebt, navToBalance, navToOverview;
     private Fragment addDebtFragment, balanceFragment, overviewFragment;
     private DebtEntry nextDebt;
 
@@ -67,20 +65,20 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         overviewFragment = DebtOverviewFragment.getInstance(namesAndSums);
         overviewFragment.onAttach(this);
         initUI();
+        updateAddNewDebtInfo();
         handleIntentExtra();
         myAlarm();
     }
+
 
     @Override
     protected void onResume() {
         super.onResume();
         refreshData();
+        updateAddNewDebtInfo();
         sendInfoToOverview();
-        //Find next deadline
-        Date nextDeadline = findNearestDeadline();
-        if( nextDeadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
-            sendInfoToBalanceFragment();
-        }
+        findNearestDeadline();
+        sendInfoToBalanceFragment();
     }
 
 
@@ -110,19 +108,33 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         //set up pager
         pager = findViewById(R.id.pager);
-        pagerAdapter = new SlideAdapter(this);
+        FragmentStateAdapter pagerAdapter = new SlideAdapter(this);
         pager.setAdapter(pagerAdapter);
-        callbackObject = new ViewPager2.OnPageChangeCallback() {
+        ViewPager2.OnPageChangeCallback callbackObject = new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
                 super.onPageSelected(position);
                 setActiveButton(position);
+                updateAddNewDebtInfo();
             }
         };
         pager.registerOnPageChangeCallback(callbackObject);
 
         //Select starting screen
-        pager.setCurrentItem(BALANCE_SCREEN);
+        pager.setCurrentItem(BALANCE_SCREEN, false);
+    }
+
+
+    //If there are no entries, make info where to add a new debt visible on Balance and OverviewActivity
+    private void updateAddNewDebtInfo() {
+        if(namesAndSums != null && namesAndSums.isEmpty() &&
+                pager.getCurrentItem() != ADD_DEBT_SCREEN) {
+            findViewById(R.id.linearLayoutArrow).setVisibility(View.VISIBLE);
+            findViewById(R.id.add_new_entries_text).setVisibility(View.VISIBLE);
+        } else {
+            findViewById(R.id.linearLayoutArrow).setVisibility(View.INVISIBLE);
+            findViewById(R.id.add_new_entries_text).setVisibility(View.INVISIBLE);
+        }
     }
 
 
@@ -144,7 +156,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     //Send information to the BalanceFragment
     private void sendInfoToBalanceFragment() {
         Bundle bundle = new Bundle();
-        bundle.putSerializable(NEXT_DEBT_KEY, nextDebt);
+        if( nextDebt != null && nextDebt.deadline.compareTo( DataManager.NULL_DATE ) != 0 ) {
+            bundle.putSerializable(NEXT_DEBT_KEY, nextDebt);
+        }
         bundle.putSerializable(BALANCE_KEY, balance);
         balanceFragment.setArguments(bundle);
     }
@@ -186,10 +200,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 
     private void setActiveButton(int currentPage) {
-        for( Button button : new Button[]{navToAddDebt, navToBalance, navToOverview} ){
-            button.setTextColor( getColor(R.color.light_blue) );
+        for( ImageButton button : new ImageButton[]{navToAddDebt, navToBalance, navToOverview} ){
+            button.setColorFilter( getColor(R.color.light_blue) );
         }
-        Button activeButton;
+        ImageButton activeButton;
         switch(currentPage) {
             case ADD_DEBT_SCREEN:
                 activeButton = navToAddDebt;
@@ -201,7 +215,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 activeButton = navToBalance;
                 break;
         }
-        activeButton.setTextColor( getColor(R.color.white) );
+        activeButton.setColorFilter( getColor(R.color.white) );
     }
 
 

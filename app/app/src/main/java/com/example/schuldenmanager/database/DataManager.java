@@ -1,34 +1,35 @@
 package com.example.schuldenmanager.database;
 
-import android.appwidget.AppWidgetManager;
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.util.Log;
 
 import androidx.room.Room;
 
-import com.example.schuldenmanager.Widget;
+import com.example.schuldenmanager.MainActivity;
 import com.example.schuldenmanager.WidgetUpdater;
 
 import net.sqlcipher.database.SQLiteDatabase;
 import net.sqlcipher.database.SupportFactory;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class DataManager {
     public final static Date NULL_DATE = new Date(0);
     private ArrayList<DebtEntry> data;
 
     private DebtEntryDAO debtEntryDAO;
-    private DateComparator comparator;
+    private final DateComparator dateComparator;
+    private final DeadlineComparator deadlineComparator;
     private Context mContext;
 
     private WidgetUpdater widgetUpdater;
 
     public DataManager(Context context){
-        comparator = new DateComparator();
+        dateComparator = new DateComparator();
+        deadlineComparator = new DeadlineComparator();
         // get data from Database
         initDatabase(context);
         mContext = context;
@@ -86,6 +87,21 @@ public class DataManager {
     }
 
     public void sortData(){
-        data.sort( comparator );
+        data.sort(deadlineComparator);
+        int nullCounter = 0;
+        for( DebtEntry debt : data) {
+            if( debt.deadline.compareTo(NULL_DATE) == 0 ){ nullCounter++; }
+        }
+
+        if(nullCounter > 0) {
+            ArrayList<DebtEntry> nullDeadlineDebts = new ArrayList<>(data.subList(0, nullCounter));
+            for (DebtEntry debt : nullDeadlineDebts) {
+                data.remove(debt);
+            }
+            nullDeadlineDebts.sort(dateComparator);
+            data.addAll( nullDeadlineDebts );
+        } else {
+            data.sort(dateComparator);
+        }
     }
 }

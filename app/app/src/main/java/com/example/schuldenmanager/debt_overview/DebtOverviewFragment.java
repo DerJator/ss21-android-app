@@ -10,7 +10,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -42,10 +41,12 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
   
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        layout = inflater.inflate(R.layout.fragment_debt_overview, null);
-        initUI();
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        adapter = new DebtOverviewAdapter(getActivity(), this);
         handleInfoFromActivity();
+        chooseLayout(inflater);
+        initUI();
+
         return layout;
     }
 
@@ -58,19 +59,30 @@ public class DebtOverviewFragment extends Fragment implements DebtOverviewViewho
 
 
     @Override
-    public void onAttach(Context context){
+    public void onAttach(@NonNull Context context){
         super.onAttach(context);
         activity = (Activity) context;
     }
 
 
+    //Choose different layout for the case of no entries
+    private void chooseLayout(LayoutInflater inflater) {
+        if( nameSums != null && nameSums.isEmpty() ) {
+            layout = inflater.inflate(R.layout.fragment_debt_overview_empty, null);
+        } else {
+            layout = inflater.inflate(R.layout.fragment_debt_overview, null);
+        }
+    }
+
+
     private void initUI(){
         RecyclerView recyclerView = layout.findViewById(R.id.nameRecyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+        if(recyclerView != null) {
+            recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
 
-        adapter = new DebtOverviewAdapter(getActivity(), this);
-        recyclerView.setAdapter(adapter);
-        recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
+            recyclerView.setAdapter(adapter);
+            recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
+        }
     }
 
 

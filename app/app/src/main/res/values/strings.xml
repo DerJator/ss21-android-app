@@ -35,6 +35,18 @@
     <string name="bluetooth_scan_button_text">Nach Geräten scannen</string>
     <string name="appwidget_text">EXAMPLE</string>
     <string name="add_widget">Add widget</string>
-    <string name="latest_deadline">Nächste Deadline:</string>
+    <string name="latest_deadline">Nächste Deadline: </string>
     <string name="date_format">dd.MM.YYYY</string>
+    <string name="money_autocorrected_message">Geldbetrag automatisch korrigiert</string>
+    <string name="unnamed_error_message">Es ist ein Fehler aufgetreten</string>
+    <string name="empty_name_field_message">Bitte Namen eingeben</string>
+    <string name="empty_reason_field_message">Bitte Grund eingeben</string>
+    <string name="add_debt_screen_name">Add debt screen</string>
+    <string name="balance_screen_name">Balance screen</string>
+    <string name="debt_overview_screen_name">Debt overview screen</string>
+    <string name="add_debt">Schuld hinzufügen</string>
+    <string name="back">Zurück</string>
+    <string name="no_entries">Keine Einträge vorhanden</string>
+    <string name="add_new_debt_here">Erstelle hier einen neuen Eintrag</string>
+    <string name="arrow_down">Pfeil nach unten</string>
 </resources>

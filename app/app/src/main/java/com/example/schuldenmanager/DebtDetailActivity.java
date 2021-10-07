@@ -22,7 +22,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
     private ArrayList<DebtEntry> debtEntries;
     private DebtDetailListAdapter debtEntryArrayAdapter;
-    private final DataManager dataManager = MainActivity.dataManager;
+    private DataManager dataManager;
 
     public static final String ADD_DEBT_NAME_KEY = "AddDebtNameKey";
     private String name;
@@ -31,7 +31,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_debt_detail);
-
+        dataManager = MainActivity.dataManager;
         debtEntries = new ArrayList<>( dataManager.getData() );
         name = getName();
         initDebtEntries();
@@ -45,7 +45,14 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
         name = getName();
     }
 
-    private void initDebtEntries() {
+
+    @Override
+    public void onBackPressed() {
+        initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false );
+    }
+
+
+        private void initDebtEntries() {
         ArrayList<DebtEntry> rem = new ArrayList<>();
         for(DebtEntry debtEntry : debtEntries){
             if(!debtEntry.name.equals(name)){
@@ -73,7 +80,7 @@ public class DebtDetailActivity extends AppCompatActivity implements DebtDetailL
 
         deleteBtn.setOnClickListener(v -> onAllItemsDeleteButtonClicked());
         addToThisNameButton.setOnClickListener(v -> initIntentToScreen( MainActivity.ADD_DEBT_SCREEN, true ) );
-        backButton.setOnClickListener(v -> initIntentToScreen( MainActivity.OVERVIEW_SCREEN, false ) );
+        backButton.setOnClickListener(v -> onBackPressed() );
     }
 
 

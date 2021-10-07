@@ -43,13 +43,13 @@ public class WidgetUpdater {
             views.setTextViewText(R.id.widget_reason, latest_deadline_entry.reason);
             views.setTextViewText(R.id.widget_amount, Money.getMoneyString(latest_deadline_entry.amount, false, false));
             if(latest_deadline_entry.amount > 0){
-                views.setTextColor(R.id.widget_amount, Color.GREEN);
+                views.setTextColor(R.id.widget_amount, mContext.getColor(R.color.green));
             }else{
-                views.setTextColor(R.id.widget_amount, Color.RED);
+                views.setTextColor(R.id.widget_amount, mContext.getColor(R.color.red));
             }
             views.setTextViewText(R.id.widget_name, latest_deadline_entry.name);
             DateFormat dateFormat = new SimpleDateFormat( mContext.getString(R.string.date_format) );
-            views.setTextViewText(R.id.widget_latest_deadline, "aktuellste deadline: " + dateFormat.format(latest_deadline_entry.deadline));
+            views.setTextViewText(R.id.widget_latest_deadline, mContext.getString(R.string.latest_deadline) + " " + dateFormat.format(latest_deadline_entry.deadline));
         }else{
             views.setTextViewText(R.id.widget_latest_deadline, "");
             views.setTextViewText(R.id.widget_amount, "");
