@@ -6,10 +6,12 @@ Die Schuldenmanager-App verwaltet eigene Schulden und Schulden anderer bei einem
 Falls zwei Personen die App haben, können sie über Bluetooth ihre gegenseitigen Schuldeneinträge in der App synchronisieren, um auf dem gleichen Stand zu bleiben.
 Man wird durch ein Widget, einen Infotext auf der Startseite der App und eine Notification auf die nächste Deadline hingewiesen. Die Notification wird ausgelöst, wenn die Deadline einer Schuld eingetreten ist.
 
+<img align="left" width="200" height="400" src="docs/trailer_gif.gif" style="margin:10px">
+<br clear="left"/>
 
 ## Übersicht über weitere Dokumente
 
 - [_User Guide_ zur App](App.md)
 - [Das Team](Team.md)
-- [Link zum Trailer]()
+- [Link zum Trailer](docs/Schuldenmanager_Trailer.mp4)
 - [APK-Datei der fertigen Version]()
